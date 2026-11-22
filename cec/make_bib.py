@@ -292,7 +292,61 @@ EXTRA += r"""
   year        = {2009}
 }
 """
-extra_keys = {"TurkesEtal2021", "StornPrice1997", "QinEtal2009", "HansenEtal2009", "AlanaziLehre2014", "OchoaEtal2012", "WoudaLan2023", "UchoaEtal2017", "SharmaEtal2019", "LiFialhoEtal2014", "BiedenkappEtal2020", "Rice1976", "KerschkeEtal2019", "BischlEtal2016", "LiEtAl2010", "MnihEtAl2015", "Williams1992", "DrakeEtal2020", "Talbi2021", "LaTorreEtal2021", "EibenSmit2011", "Lakens2017", "Goldberg1990", "SonneratEtal2021", "BartzBeielsteinEtal2020", "Russo2018", "DaCostaEtal2008"}
+EXTRA += r"""
+@article{OzcanEtal2008,
+  author    = {Ender {\"O}zcan and Burak Bilgin and Emin Erkan Korkmaz},
+  title     = {A comprehensive analysis of hyper-heuristics},
+  journal   = {Intelligent Data Analysis},
+  volume    = {12},
+  number    = {1},
+  pages     = {3--23},
+  year      = {2008},
+  doi       = {10.3233/IDA-2008-12102}
+}
+
+@article{LissovoiEtal2020,
+  author    = {Andrei Lissovoi and Pietro S. Oliveto and John Alasdair Warwicker},
+  title     = {Simple hyper-heuristics control the neighbourhood size of randomised local search optimally for {LeadingOnes}},
+  journal   = {Evolutionary Computation},
+  volume    = {28},
+  number    = {3},
+  pages     = {437--461},
+  year      = {2020},
+  doi       = {10.1162/evco_a_00258}
+}
+
+@inproceedings{DoerrEtal2018,
+  author    = {Benjamin Doerr and Andrei Lissovoi and Pietro S. Oliveto and John Alasdair Warwicker},
+  title     = {On the runtime analysis of selection hyper-heuristics with adaptive learning periods},
+  booktitle = {Proceedings of the Genetic and Evolutionary Computation Conference (GECCO 2018)},
+  pages     = {1015--1022},
+  year      = {2018},
+  doi       = {10.1145/3205455.3205611}
+}
+
+@article{FawcettHoos2016,
+  author    = {Chris Fawcett and Holger H. Hoos},
+  title     = {Analysing differences between algorithm configurations through ablation},
+  journal   = {Journal of Heuristics},
+  volume    = {22},
+  number    = {4},
+  pages     = {431--458},
+  year      = {2016},
+  doi       = {10.1007/s10732-014-9275-9}
+}
+
+@article{CampeloTakahashi2019,
+  author    = {Felipe Campelo and Fernanda Takahashi},
+  title     = {Sample size estimation for power and accuracy in the experimental comparison of algorithms},
+  journal   = {Journal of Heuristics},
+  volume    = {25},
+  number    = {2},
+  pages     = {305--338},
+  year      = {2019},
+  doi       = {10.1007/s10732-018-9396-7}
+}
+"""
+extra_keys = {"OzcanEtal2008", "LissovoiEtal2020", "DoerrEtal2018", "FawcettHoos2016", "CampeloTakahashi2019", "TurkesEtal2021", "StornPrice1997", "QinEtal2009", "HansenEtal2009", "AlanaziLehre2014", "OchoaEtal2012", "WoudaLan2023", "UchoaEtal2017", "SharmaEtal2019", "LiFialhoEtal2014", "BiedenkappEtal2020", "Rice1976", "KerschkeEtal2019", "BischlEtal2016", "LiEtAl2010", "MnihEtAl2015", "Williams1992", "DrakeEtal2020", "Talbi2021", "LaTorreEtal2021", "EibenSmit2011", "Lakens2017", "Goldberg1990", "SonneratEtal2021", "BartzBeielsteinEtal2020", "Russo2018", "DaCostaEtal2008"}
 missing = sorted(k for k in cited if k not in entries and k not in extra_keys)
 assert not missing, f"chaves citadas sem entrada: {missing}"
 out = "\n\n".join(entries[k] for k in sorted(cited) if k in entries) + "\n" + EXTRA
