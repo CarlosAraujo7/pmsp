@@ -86,7 +86,7 @@ OVERRIDES = {
     "Q otimista vs aleatorio: ganho minimo (0,004)": r"optimistic initialization stays level with random choice ($0.004$--$0.008$)",
     "Q otimista pior que o frio, S5 held-out (0,007)": RETIRED,
     "validada vence o Q otimista, minimo (0,067)": RETIRED,
-    "testes unitarios no total (1.598)": (r"$1{,}606$ unit tests in all", 1606, 0),
+    "testes unitarios no total (1.598)": RETIRED,   # contagem historica do v7 (1.606 em 21/11/2026); o numero de testes cresce a cada ciclo (1.684 em 26/11/2026) e o v9 cita a contagem atual por analysis/audit_cec_v9.py
     "condicao necessaria: celulas fora da descoberta (150)": RETIRED,
     "condicao necessaria: celulas abaixo de h* (71)": RETIRED,
     "condicao necessaria: nenhuma abaixo de h* ganha alem da margem (0)": RETIRED,

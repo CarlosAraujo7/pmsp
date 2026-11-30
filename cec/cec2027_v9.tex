@@ -1,0 +1,183 @@
+%% IEEE CEC 2027 submission draft (8 pages including references, IEEE conference format, double-anonymous review). Version 9, the main draft since 30/11/2026 (first written 26/11/2026): re-framing around an exactly solvable laboratory (Entries 292, 292b, 292c) and a ladder of offline competitors.
+%% It keeps the measured results of versions 7 and 8 (cec2027_paper.tex and cec2027_v8.tex, untouched except for the corrected Alanazi--Lehre citation) and adds: the laboratory, the schedule/mixture rungs and the learners tuned per function in DE (Entry 293).
+%% Build: bash cec/build_v9.sh   (draft)   |   bash cec/build_v9.sh anon   (anonymous version). Red text marks what is still to be decided or verified.
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\newif\ifdraftmarks \draftmarkstrue
+\newif\ifanon \anonfalse % CEC 2027 is double-anonymous: build with `bash cec/build_v9.sh anon`
+\newcommand{\todonote}[1]{\ifdraftmarks\textcolor{red}{\textbf{[#1]}}\fi}
+\newcommand{\Cmax}{C_{\max}}
+\hyphenation{learn-heu-ris-tics}
+
+\begin{document}
+
+\title{When Does Online Operator Learning Pay? A Budget-Fair Audit with an Exactly Solvable Laboratory}
+
+\ifanon
+\author{\IEEEauthorblockN{Anonymous Authors}}
+\else
+\author{\IEEEauthorblockN{Carlos Vinicio Dantas Ara\'ujo\IEEEauthorrefmark{1}\todonote{add advisor/coauthor}}
+\IEEEauthorblockA{Graduate Program in Computer Science, State University of Cear\'a (UECE), Fortaleza, Brazil\\
+\IEEEauthorrefmark{1}carlos.vinicio@aluno.uece.br}}
+\fi
+
+\maketitle
+
+\begin{abstract}
+Learning-guided metaheuristics are usually reported to beat their non-learning versions, but such comparisons confound the learned policy with the search structure, the budget and offline knowledge.
+We propose a budget-fair audit whose competitors form a ladder of offline policy classes (a random control and an offline-validated action, mixture and schedule), with explicit estimands, a strict decision rule and an order-invariance test.
+In an exactly solvable laboratory, a hyper-heuristic over local-search operators on LeadingOnes, where theory says that learning should pay, the audit recovers the exact values: online learners gain up to $3.6$ points over random choice and $6.0$ over the validated action, yet a schedule validated on separate runs captures $97$--$100\%$ of the headroom and beats every learner by $6.6$--$7.0$ points.
+Learners approach it only with per-run heterogeneity that offline knowledge cannot resolve and growing information: the paired gap to the best learner falls from $2.9$ to $1.0$ points as the size grows sixteenfold, without a crossover.
+In iterated greedy for scheduling, ALNS and differential evolution on BBOB, online selection does not beat the offline-validated choice on average (in DE none of fourteen learners tuned per function gains over random choice, while a validated mixture or schedule adds $0.3$ decades to the validated strategy), and three measured mechanisms explain it: lock-in, depletion and misaligned credit.
+\end{abstract}
+
+\begin{IEEEkeywords}
+adaptive operator selection, hyper-heuristics, learnheuristics, experimental methodology, differential evolution
+\end{IEEEkeywords}
+
+\section{Introduction}
+Metaheuristics that learn while they search are a prominent line of work in evolutionary computation and operations research: adaptive operator selection (AOS)~\cite{FialhoEtal2010,AletiMoser2016}, selection hyper-heuristics~\cite{BurkeEtal2013} and \emph{learnheuristics}~\cite{CalvetEtal2017}.
+A typical design embeds a reinforcement-learning agent, often tabular Q-Learning~\cite{WatkinsDayan1992,SuttonBarto2018}, as a selector of operators or strategies inside a host such as Iterated Greedy (IG)~\cite{RuizStutzle2007} or differential evolution (DE)~\cite{StornPrice1997}, and reports that it beats the host without the agent~\cite{KarimiMamaghanEtal2023,MissaouiOSullivan2026,QinEtal2009}.
+Three confounds make that reading fragile: the \emph{search structure} that hosts the agent, the \emph{budget} (an agent changes the CPU time per iteration) and the \emph{offline tuning} of a competitor that most studies omit~\cite{KarafotiasEtal2015}.
+
+That an offline-validated choice beats online adaptation is not new: it was found for operator selection in the quadratic assignment problem~\cite{FrancescaEtal2011,YuanEtal2014}, the adaptive layer of ALNS adds little~\cite{TurkesEtal2021}, and runtime analyses show that classical learning mechanisms do not necessarily improve on random selection~\cite{AlanaziLehre2014} while a mechanism with a learning period controls a neighbourhood size optimally on LeadingOnes~\cite{LissovoiEtal2020}.
+What is missing is a measurement that attributes a gain to its source against the \emph{right} competitor, and a test of the regime where learning \emph{should} pay.
+\textbf{RQ1:} in a regime built so that theory says learning pays, does the audit recover the headroom, how much do learners capture, against which offline competitor, and which conditions matter?
+\textbf{RQ2:} do online learners beat random choice and the offline-validated choice in practical hosts (scheduling, ALNS, DE), with a sparse and a dense learning signal?
+\textbf{RQ3:} which mechanisms keep them from paying, and can they be measured?
+Our contributions are (i) a budget-fair audit with explicit estimands (the \emph{capture} and the \emph{offline premium}), a ladder of offline competitors, a strict decision rule and a reusable order-invariance test; (ii) an exactly solvable laboratory with a theory-backed positive control in which the conditions for learning to pay are manipulated; and (iii) evidence over six hosts and three measured mechanisms: lock-in, depletion and misalignment.
+
+\section{Related Work}
+Parameter-control surveys~\cite{KarafotiasEtal2015,AletiMoser2016} note that the static baseline is rarely tuned, and a theoretical account observes that tuning handles the dependence on the problem and instance but not on the optimisation state~\cite{DoerrDoerr2020}.
+Direct comparisons found the offline-tuned operator better~\cite{FrancescaEtal2011,YuanEtal2014}; selection hyper-heuristics have HyFlex~\cite{OchoaEtal2012} as a testbed, and runtime analyses show that the classical mechanisms (simple random, random gradient, greedy, permutation) perform alike~\cite{AlanaziLehre2014} while a learning period lets a simple rule control the neighbourhood size of local search optimally~\cite{DoerrEtal2018,LissovoiEtal2020}.
+Dynamic algorithm configuration trains a policy offline across instances~\cite{BiedenkappEtal2020,AdriaensenEtal2022}; it was reported to equal a tuned static configuration in distribution and to beat it under shift~\cite{MencaroniEtal2026}, and dynamic algorithm selection on BBOB shows large potential gains that depend on the switch~\cite{VermettenEtal2020}.
+In DE the best known adaptive design selects strategies with success-based credit~\cite{QinEtal2009}, and parameter-control methods have been benchmarked against an oracle~\cite{TanabeFukunaga2020}.
+AOS uses probability matching~\cite{Goldberg1990}, adaptive pursuit~\cite{Thierens2005}, bandits~\cite{AuerEtal2002,DaCostaEtal2008,GarivierMoulines2011} or reinforcement learning with a state~\cite{SharmaEtal2019}; offline configurators such as irace~\cite{LopezIbanezEtal2016} fix parameters before the run; algorithm-selection libraries score a selector by the share of the gap to the per-instance oracle that it closes~\cite{Rice1976,BischlEtal2016}.
+Guidelines standardise comparisons~\cite{BartzBeielsteinEtal2020}, and Q-Learning has been used to select operators in an IG~\cite{KarimiMamaghanEtal2023,MissaouiOSullivan2026}.
+None attributes a gain to its source through a ladder of offline competitors, or tests the regime where learning should pay with exact truth.
+
+\section{Method}
+\subsection{Hosts, instances and actions}
+\label{sec:hosts}
+\textbf{Laboratory (exact truth).} A hyper-heuristic chooses, at every iteration, a randomised local search that flips $k\in\{1,2\}$ random bits (RLS$_k$) on LeadingOnes with strict acceptance. The process is a Markov chain on the number $i$ of leading ones: after an improvement the level moves to $i+1+G$ with $P(G\ge g)=2^{-g}$, so the expected final level of any policy that depends on $(t,i)$ follows by a forward distribution, with no simulation. RLS$_2$ improves more often than RLS$_1$ up to $i\approx n/2$ and less afterwards, and, since the jump does not depend on $k$, the myopic policy that maximises the improvement probability at the current level is optimal for every horizon (checked against full dynamic programming and a bit-level simulation). Budgets are $T=cn^2$, performance is the final level in percent of $n$, and a hidden quality $q\in\{0.3,1,3\}$ per run may multiply the improvement probability of RLS$_2$.
+\textbf{Scheduling.} In P$||\Cmax$, $n$ jobs with times $p_j\sim U[1,100]$ go to $m$ identical machines; the bound is $\mathrm{LB}=\max(\max_jp_j,\lceil\sum_jp_j/m\rceil)$~\cite{Graham1969}. Twelve synthetic classes $(n,m)$ with $n/m$ from $3$ to $15$ ($100$ test and $30$ tuning instances each) sit close to the ceiling (random choice is at the bound in $7$--$96\%$ of the runs); the published families B, C and E of~\cite{OstojicEtAl2025} give $525$ tuning, $2{,}550$ discovery and $3{,}950$ held-out instances.
+The \textbf{IG} alternates destruction (removing $d$ jobs) and greedy reconstruction (non-increasing time onto the least-loaded machine) and accepts a candidate that does not worsen $\Cmax$; the actions are the destruction strategy and size ($5$, $15$ or $30$ actions); the reward is the improvement of the makespan truncated at zero.
+The \textbf{ILS} starts from LPT, applies one of four neighbourhood operators under best improvement and, after $50$ iterations without improvement, applies three random moves.
+Four further hosts reuse the selectors and the protocol: a permutation flowshop IG~\cite{RuizStutzle2007}, a steady-state genetic algorithm, the IG for \textbf{unrelated machines} (R$||\Cmax$, also on the published families of Fanjul-Peyro and Ruiz), and, as a third-party host, the ALNS of the \texttt{alns} library~\cite{WoudaLan2023} for the CVRP on eight synthetic classes and the $22$ X instances with $n\le200$~\cite{UchoaEtal2017}.
+\textbf{Differential evolution (dense signal).} A generational DE (population $100$, $1000$ generations) minimises the $24$ noiseless BBOB functions~\cite{HansenEtal2009} in $D=10$ (reference implementations of the \texttt{cma} package). One decision per generation chooses one of five strategies (rand/1/bin, best/1/bin, current-to-best/1/bin, rand/2/bin, current-to-rand/1; $F=0.5$, $CR=0.9$); the reward is the \emph{success rate} of the generation, the credit of SaDE-style methods~\cite{QinEtal2009} ($177$ to $12{,}910$ successes per action per run). Each function is a class: instances $1$--$5$ tune and $6$--$15$ test ($3$ seeds); the performance is $\log_{10}$ of the final error (floor $10^{-8}$) and a gain over random choice is in decades.
+
+\subsection{Learners}
+\label{sec:learners}
+Tabular Q-Learning ($\alpha=0.1$, $\gamma=0.9$, $\varepsilon$-greedy from $1.0$ to $0.05$ by $\times0.995$, zero-initialised table, ties broken by the lowest index, or at random at every decision)~\cite{WatkinsDayan1992}; UCB1~\cite{AuerEtal2002} and a policy gradient~\cite{Williams1992,SuttonBarto2018} with the reward divided by the largest seen so far; probability matching (PM), adaptive pursuit (AP), explore-then-commit (ETC), a sliding-window UCB~\cite{GarivierMoulines2011}, the generalised random gradient (GRG: use an operator until $\tau$ consecutive failures, then draw another~\cite{LissovoiEtal2020}), and on the scheduling hosts an ALNS-style roulette, Thompson sampling, DMAB~\cite{DaCostaEtal2008}, LinUCB~\cite{LiEtAl2010} and a DQN~\cite{MnihEtAl2015}.
+With $81$ states and $1000$ decisions a cell of the Q table of a five-action space is visited $2.5$ times on average.
+
+\subsection{The budget-fair audit}
+\label{sec:protocol}
+A \emph{class} is an $(n,m)$ pair, a published family by size tercile, a type of the R$||\Cmax$ benchmark, a BBOB function or a laboratory cell; a \emph{cell} is a class in one action space. The \emph{gain} of a method is the percentage reduction of the makespan (a decade of error in DE, a point of $n$ in the laboratory) over random choice of the same actions at equal iterations.
+(1)~\emph{Random control at a matched budget} over the same actions, iterations and instances.
+(2)~\emph{Equal CPU time:} the cost ratio $K$ of $1000$ iterations of two arms is measured on separate instances and the second arm receives $\mathrm{round}(1000K)$ iterations; a learner's gain at equal CPU time is a \emph{decision effect} plus a \emph{cost effect}.
+(3)~\emph{A ladder of offline competitors validated on separate runs:} a single action, a stationary mixture (a uniform mixture of the best few, or a tuned weight) and a schedule (the best switch time between two actions); each is chosen on tuning runs and evaluated on test runs, and the competitor of an online learner is the highest rung that the same tuning data afford. Tuning is priced.
+(4)~\emph{Cross-fitted headroom:} the gain of the best fixed action per instance, chosen on two seeds and evaluated on two fresh ones (a lower bound; the best of one seed is an upper bound). In the laboratory the exact headroom replaces it.
+(5)~\emph{Power and a positive control:} the minimum detectable gain by planting gains~\cite{CampeloTakahashi2019}, a planted reward bonus, and the exactly solvable laboratory.
+(6)~\emph{Statistics specified beforehand:} per instance $d=100(A-B)/B$ is tested in pairs (Wilcoxon, Holm) with a bootstrap $90\%$ interval and an equivalence margin~\cite{Lakens2017} of $\pm0.05$ ($\pm0.5$ points in the laboratory, where runs share the hidden quality and the initial level across methods, so differences are paired).
+A difference is \emph{beyond the margin} when it is Holm-significant and its interval lies wholly beyond the margin; parity is an interval inside it.
+\emph{Estimands.} The \emph{capture} of a learner is its gain divided by that of the validated action (or, in the laboratory, of the exact headroom), pooled as a ratio of sums with a class-level cluster bootstrap and a Fieller interval; the \emph{offline premium} is the difference between the competitor's gain and the learner's.
+Hypotheses, decision rules and predictions were recorded, with md5 hashes of the code, in a dated internal log before each battery (\emph{registered}); analyses that follow a result are \emph{post hoc}. All runs used one laptop (Intel Core i5-12450H, $16$~GB); the code is compiled (numba) and covered by unit tests.
+
+\section{Results}
+\begin{table*}[t]
+\caption{Answers to the research questions (gains in points of $n$ in the laboratory, percentage points of the makespan in scheduling, decades of the error in differential evolution).}
+\label{tab:answers}
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{10.6cm}p{2.9cm}l@{}}
+\toprule
+ & Answer & Status & Evidence \\
+\midrule
+RQ1 & Exact laboratory: headroom $9.6$ over random ($12$ over the best action); the learners that gain capture $14$--$33\%$ (the best, $44$--$64\%$ with hidden heterogeneity), a validated schedule $97$--$100\%$ and beats every learner by $6.6$--$7.0$; with hidden heterogeneity the paired gap falls from $2.9$ to $1.0$ as $n$ grows from $100$ to $1600$, without a crossover & registered; pairing post hoc & \ref{sec:lab}, Fig.~\ref{fig:lab} \\
+RQ2, sparse signal & On scheduling and routing hosts the validated action is beaten in $2$ of $69$ cells (by less than $0.02$); Q-Learning with random ties captures $0.157$ ($0.137$--$0.189$) of its gain; in a pool without class labels no single action beats random choice & registered; capture exploratory & \ref{sec:rq2} \\
+RQ2, dense signal & In DE the strategy validated per function gains $+1.14$ decades on average (up to $8.4$) and a validated mixture or schedule $+1.45$ and $+1.47$; none of fourteen learners tuned per function gains over random choice (best $-0.05$; six at parity, eight worse) and the validated strategy is ahead of each by $1.2$--$2.6$; aligned credit: parity at best & $3$ of $12$, $4$ of $8$ and $6$ of $9$ predictions & \ref{sec:de}, Tables~\ref{tab:de2}, \ref{tab:de} \\
+RQ3 & Lock-in ($17$ of $19$ cells; a bound explains $84\%$), depletion (a bandit overstates a fixed action $5.75$ times), misalignment ($5$ of $24$; in the laboratory a proxy credit puts every tuned learner below random choice) & order test registered; the model failed its gate & \ref{sec:mech} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_cec_lo.pdf}
+\caption{Laboratory. (a) Gain over random choice (points of $n$, $95\%$ interval of the difference) at $n=100$, $T=0.4n^2$: the validated schedule is level with the exact oracle (diamond); the best learners capture about a quarter of the headroom; the validated single action is below random choice. (b) Capture of the exact headroom against the size $n$ (information per run grows): the learners' capture rises, the schedule's does not move. (c) Level reached by offline knowledge validated at $q=1$ and transferred to $q=0.5$ and $q=2$, against the best learner (tuned at $q=1$), random choice and the exact optimum.}
+\label{fig:lab}
+\end{figure*}
+
+\subsection{RQ1: an exactly solvable laboratory}
+\label{sec:lab}
+\emph{Exact values.} At $n=100$, $T=4000$ the exact expected levels are $82.5$ for random choice, $80.0$ for RLS$_1$, $79.5$ for RLS$_2$, $82.6$ for the best mixture, $91.8$ for the best schedule and $92.2$ for the optimum: the best single action is $2.5$ points \emph{below} random choice because the best operator changes during the run, and the headroom is $9.6$ points. In all ten registered cells the simulated means of the random control, the fixed actions and the oracles match the exact values within four standard errors, and the schedule chosen on separate runs reaches $0.977$ ($n=100$) and $0.982$ ($n=200$) of the headroom over the best action against $0.970$ and $0.984$ exactly: the audit shows no winner's curse.
+\emph{Where learning pays, and against whom.} The random gradient (a learner that decides after every iteration) is level with random choice ($-0.03$ points), as the theory says; the learners with recency or a state do gain: AP and PM $+2.5$ ($0.26$ of the headroom), Q-Learning $+1.9$ to $+2.2$, GRG with its period tuned $+1.2$, and they beat the validated single action by $+3.8$ (GRG) to $+6.0$ (AP at $n=200$) points. But the validated schedule gains $+9.3$ ($0.97$), beats the best learner by $6.8$ points (paired interval $\pm0.13$) and every learner in all ten cells, from $0.9$ points at the ceiling to $7.0$ at $n=200$.
+\emph{Conditions, manipulated.} With no dynamic headroom ($T=0.1n^2$) no learner captures more than $0.24$ of the static gain; at the ceiling ($T=0.6n^2$) no learner gains more than $0.9$ points against an exact headroom of $1.9$. A proxy credit that counts non-worsening moves, as the success rate does in DE, puts \emph{every} tuned learner below random choice at $T=0.25n^2$ ($-0.3$ to $-6.4$, against $0.0$ to $+1.3$ with the aligned credit for all but ETC). Information matters: as $n$ grows from $100$ to $800$ the capture of the best learner rises from $0.27$ to $0.47$ and that of GRG from $0.14$ to $0.31$, while the schedule's stays at $0.97$--$1.00$. With arms that never change and are well separated (a lazy RLS$_1$), ETC recovers $0.82$ ($0.95$ tuned) of the static gain, so learning \emph{can} replace tuning when the structure matches the learner, but the same ETC ends $2.8$ points below random choice when the best arm moves.
+\emph{Hidden heterogeneity, size and shift.} With a hidden quality per run the informed oracle is $3.3$ points above the best class-level schedule; the schedule captures $0.68$--$0.71$ of the informed headroom at every size, the learners' capture rises (AP $0.44$, $0.48$, $0.52$, $0.64$ for $n=100$ to $800$), and the paired offline premium (schedule minus AP) falls $+2.95$, $+2.55$, $+1.89$, $+0.60$ points (90\% half-widths $0.11$--$0.18$): an eightfold increase of the information removes four fifths of the premium. A further doubling ($n=1600$, $10^6$ iterations per run) does not complete the crossover: the premium is $+1.05\pm0.19$ for AP and $+1.22\pm0.18$ for GRG, whose capture keeps rising ($0.24$, $0.30$, $0.32$, $0.51$, $0.59$) while the schedule's stays at $0.68$--$0.71$. Offline knowledge validated at $q=1$ and transferred is fragile in different ways: at $q=0.5$ the transferred schedule is $5.4$ points below the optimum (the transferred action is optimal), at $q=2$ the transferred single action is $16.6$ points below random choice while the schedule transfers; learners tuned at $q=1$ stay below the transferred schedule in both.
+
+\subsection{RQ2 on scheduling and routing hosts: sparse signal}
+\label{sec:rq2}
+\emph{IG against ILS.} With learning removed from both sides the IG beats the ILS in $10$ of $12$ classes by $0.49\%$; replacing the greedy reconstruction by random reinsertion costs $1.7$ points without a descent and $0.7$ with a full descent (the classical ILS; Table~\ref{tab:ablation}), more than forty times the largest gain of a learner ($0.039$); the plain IG beats the classical ILS by $0.65$ points at equal iterations and $0.79$ at equal CPU time ($0.45$ and $0.57$ when the ILS uses the best fixed kick size of each class, chosen on the test instances in its favour). \emph{Budget:} with a loop-based descent $93\%$ of its gain would have been budget, vectorized $30\%$, compiled $28\%$.
+\input{tab_ablation.tex}
+
+\emph{P$||\Cmax$.} At equal iterations none of the three original learners gains more than $0.016$ points; at equal CPU time Q-Learning wins in the two larger spaces ($0.059$ and $0.049$) only through the cost effect ($0.062$ and $0.053$; decision effect $-0.003$ and $-0.004$): it repeats the action listed first, the cheapest. The minimum detectable gain is $0.006$--$0.014$ points and planted gains of $0.02$ are found with $58$--$99.8\%$ power.
+\emph{Capture.} With ties broken at random Q-Learning gains beyond the margin in $20$ of the $69$ cells yet captures $0.157$ of the validated gain (cluster bootstrap $0.137$--$0.189$; Fieller $0.136$--$0.192$; Fig.~\ref{fig:class}): $0.06$, $0.16$, $0.17$ and $0.28$ in the synthetic, benchmark, family and published cells. The offline premium is $0.55$ points ($0.29$--$0.83$); the learner's gain follows the validated action's (rank correlation $0.78$, $0.77$ with disjoint halves), and the validated action beats it in $59$ of $69$ cells ($45$ beyond the margin) and is beaten in $2$, by less than $0.02$ points.
+\emph{Other hosts.} On a flowshop no learner beats random choice (validated action ahead in all ten pairs); on a genetic algorithm only Thompson sampling gains ($0.05$) and a validated mixture of the three best actions beats the single action by $0.11$ and $0.07$; on unrelated machines, with real headroom ($0.43$ and $1.60$), the validated action gains $0.95$ and $2.08$ and beats every learner ($0.77$--$2.52$). In the third-party ALNS the validated operator gains beyond the margin in $7$ of $8$ classes ($0.6$--$1.1$) and none of the five library selectors beats it ($0$ of $40$; best selectors capture $23$--$61\%$).
+\emph{Without a class label.} Pooling the twelve classes, one static action is worse than random choice ($-0.07$ points), and so is the best single action in hindsight ($-0.06$): uniform mixing is a strong hedge and the knowledge that pays is the class label ($+0.16$). irace~\cite{LopezIbanezEtal2016} with the tuning cost of the validated action is at parity on P$||\Cmax$ and $0.15$--$0.19$ behind on R$||\Cmax$; published AOS designs gain at most $14\%$ of the validated gain.
+\emph{A reading and its qualification.} On published instances the standard Q-Learning seemed to beat random choice ($+0.24$ in family C); five confirmatory tests held on $3{,}950$ held-out instances, yet it is the lock-in of Section~\ref{sec:mech}: with the list permuted once per run the same learner gains beyond the margin in none of the $69$ cells.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_cec7.pdf}
+\caption{Gain of Q-Learning over random choice at equal iterations against the gain of the validated action, per cell ($69$ cells; axes are linear within $\pm0.1$ and logarithmic beyond; the grey band is the margin $\pm0.05$, the dashed line equal gain). (a) The standard Q-Learning. (b) Ties broken at random at every decision; dotted: its pooled capture. (c) Share of the validated gain captured by each variant of the order of the actions on the R$||\Cmax$ benchmark ($7$ types, three action spaces).}
+\label{fig:class}
+\end{figure*}
+
+\subsection{RQ2 in differential evolution: dense signal}
+\label{sec:de}
+In DE the information is not scarce and the strategies differ by up to $9.2$ decades. The strategy validated per function gains $8.4$, $7.1$, $3.4$, $3.1$, $2.1$, $1.8$, $1.3$ and $1.2$ decades over random choice in eight functions (median $1.95$; Fig.~\ref{fig:de}). Over the $24$ functions its mean gain is $+1.14$ decades, carried by the two Rosenbrock functions ($+0.54$ without them), and in $5$ functions it loses at least $0.1$ decade to random choice, where the choice made on the five tuning instances did not transfer.
+\emph{The ladder.} A mixture or a one-switch schedule of the three best strategies of a function (the best of $28$ candidates on the tuning instances, kept only if it beats the validated strategy there) adds little (Table~\ref{tab:de2}): the mean gains are $+1.45$ and $+1.47$ decades, and the paired differences with the validated strategy are $+0.31$ and $+0.32$ (signed-rank $p=0.010$ and $0.013$; median difference $0.00$). The schedule is ahead by at least $0.1$ decade in $9$ functions and behind in none (the mixture in $10$ and behind in $1$), by $1.78$ decades at most (function $16$): DE has a dynamic headroom, but a small and concentrated one. Without the function label the best single strategy of the pool gains $+0.67$ on average, again carried by the Rosenbrock functions ($+0.03$ without them; it gains at least $0.1$ decade in $8$ functions and loses as much in $11$): the label is worth $+0.47$ decades on average (a gain of at least $0.1$ decade in $13$ functions and a loss in none).
+\emph{No online learner pays on average.} With fixed hyperparameters all seven learners are worse than random choice (Table~\ref{tab:de}): their median gain is negative ($-0.11$ to $-0.60$ decades), it is negative in $15$ to $20$ functions, a signed-rank test over the $24$ functions rejects a zero gain for all seven ($p<0.03$), and UCB1 and adaptive pursuit lose more than one decade in $9$ and $10$ functions.
+\emph{Tuning per function.} Fourteen learners (Q-Learning with random ties, UCB1, policy gradient, PM, AP, GRG and a sliding-window UCB, each with the success-rate credit and with the practical aligned credit) had their hyperparameters chosen per function on the tuning instances, from a grid of $3$ to $8$ points, as the offline policies were. None gains over random choice: the mean gain runs from $-0.05$ (policy gradient, aligned credit) to $-1.50$ (AP, success rate), six learners are not distinguishable from zero (signed-rank $p>0.13$), eight are worse ($p<0.05$), and the validated strategy is ahead of every one of them in the mean, by $1.2$ to $2.6$ decades ($p<0.06$), and by at least $0.1$ decade in $9$ to $19$ functions against $1$ to $6$ where the learner is ahead. The aligned credit raises the mean in six of the seven families (not in PM) yet turns none of them into a winner.
+\emph{Is the credit to blame?} Two credits aligned with the objective (the reduction of $\log_{10}$ of the incumbent's error, which uses $f_{\rm opt}$ and is an upper bound, and the incumbent's improvement relative to the population spread, which is practical) remove most of the damage: Q-Learning with random ties, the policy gradient and Q-Learning with the first-index rule end at parity ($0.00$, $0.00$, $-0.03$ decades), none gains (capture at most $0.007$), and UCB1, PM and AP stay worse ($p\le0.018$); the practical credit leaves them worse. The action of highest mean credit under random control is the validated one in $4$ of $24$ functions.
+\emph{An exception.} In function $12$ (Bent Cigar) five learners with the aligned credit gain $1.8$ to $2.3$ decades, more than the validated strategy ($1.3$) and close to the validated schedule ($2.4$): with an aligned credit and dense information adaptation can approach a schedule, but in one function out of $24$ and seen after the fact.
+
+\input{tab_de_ladder.tex}
+\input{tab_de.tex}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_cec_de.pdf}
+\caption{Differential evolution on the $24$ BBOB functions. (a) Gain over random choice, in decades of the final error, of the strategy validated per function, of Q-Learning with random ties and of UCB1 with the success-rate credit, and of Q-Learning with the credit aligned with the objective (log-incumbent, an upper bound), functions sorted by the validated gain; the axis is linear within $\pm0.1$ and logarithmic beyond, the grey band is the margin $\pm0.05$. (b) Share of the decisions that each learner places on the validated strategy, by credit (random choice: $0.20$).}
+\label{fig:de}
+\end{figure*}
+
+\subsection{RQ3: three measured mechanisms}
+\label{sec:mech}
+\emph{Lock-in.} The standard Q-Learning (zero table, non-negative reward, ties by the first index) repeats the action listed first: $55$--$73\%$ of its choices on the R$||\Cmax$ benchmark; reversing the list moves the lock-in and listing the validated action first recovers $81$--$86\%$ of its gain. With a sparse reward $72\%$ of the decisions are taken in a zero row, and in a zero row the greedy step picks index $0$, so $P(a_t=0)\ge\varepsilon_t/K+(1-\varepsilon_t)z_t$ ($z_t$ indicates a zero row): in $27{,}360$ runs the bound averages $0.631$ against an observed share of $0.751$ (it explains $84\%$ of the lock-in), and with random ties the share is $0.2003=1/K$. An \emph{order-invariance test} (a permutation test that shuffles the order labels within instances; part of the library) finds an order effect in $17$ of $19$ cells for the standard learner and none with random ties; a dense reward does not remove the lock-in ($0.63$ of the decisions on the first action in DE).
+\emph{Depletion.} The IG accepts only candidates that do not worsen the makespan, so the gain of a run is the sum of the rewards and is finite: the median is $0.58$ positive rewards per action per run ($5.3$ per run). A bandit model that ignores the trajectory, fitted to $34{,}500$ logged runs, overstates the gain of a fixed action $5.75$ times (rewards of an arm that decay with its use: rotting bandits~\cite{LevineEtal2017}); a learnability index derived from it does not predict the capture (rank correlations $-0.24$ and $-0.17$; the registered gate failed), and raising the horizon sixteenfold multiplies the successes per action only by $3.1$.
+\emph{Misalignment.} In DE the action with the highest success rate is the validated one in only $5$ of $24$ functions, UCB1 puts $17.9\%$ of its decisions on the validated action (random choice $20\%$), and the median capture of Q-Learning is $+0.19$ in the reward but $-0.18$ in the error. The laboratory reproduces the mechanism causally: the proxy credit flips the sign of every learner, the aligned one does not. A dense credit is a proxy; an aligned credit is sparse and depleting (IG) or does not decompose by action (DE): an \emph{information--alignment dilemma}.
+
+\section{Discussion, Limitations and Conclusion}
+\label{sec:limits}
+\emph{Where online learning pays, and where it does not.} It pays against weak competitors: in the laboratory, over random choice and over the validated action. It does not pay against the validated schedule in distribution, because knowledge of the class (here of the switch time) captures the headroom offline; learners reach it only when the optimum varies per run in a way the class label cannot resolve \emph{and} the information per run is large. In the practical hosts the conditions fail: the IG and ALNS have scarce and depleting information and no dynamic headroom (a class-level three-phase schedule ties the validated action on P$||\Cmax$ and loses $0.17$ points on R$||\Cmax$), and DE has dense information and a small dynamic headroom (a validated schedule adds $0.3$ decades to the validated strategy, ahead in $9$ of $24$ functions) but a credit that is misaligned or does not decompose by action: none of the fourteen learners tuned per function gains over random choice, and only in one function do learners with an aligned credit approach the schedule. What exploits offline knowledge has a price: tuning costs $600$ runs per class on the R$||\Cmax$ benchmark ($11.4$ times the test run), one tuning instance still yields $81\%$ of the gain, and a warm-started Q-Learning does not beat the static action ($1.86$ against $1.92$ points).
+\emph{A rule of use.} Before crediting a learner, compare it with random choice and with the highest rung of the ladder that the tuning data afford (action, mixture, schedule) at equal CPU time, pricing the tuning; report the capture and the offline premium with paired intervals; run the order-invariance test (break ties at random; permuting once per run is not enough); check that the credit is aligned with the objective; and check that the pipeline recovers a planted effect or an exactly known gain.
+
+\emph{Limitations.} (i) The equal-CPU comparison depends on $K$, measured on a laptop. (ii) The margin is a choice; the synthetic scheduling classes are near the ceiling, so the strongest practical evidence is on unrelated machines, the ALNS and DE. (iii) Hypotheses were recorded in a dated, hash-stamped internal log, not in a public registry; the batteries were sequential, so earlier results shaped later hypotheses, and $49$ of $95$ predictions of the last ten batteries held. (iv) The laboratory is a designed process with two operators and sizes up to $1600$, the pairing of the hidden-quality series is post hoc, and no crossover was observed up to $n=1600$ (what happens beyond is open). (v) The DE learners were tuned per function on a small grid ($15$ runs per point, five tuning instances), $F$ and $CR$ were fixed, $D=10$ and there are $10$ test instances per function, so the means over functions are carried by a few of them and the tests use the function as the unit; adapting $F$ and $CR$, deep policies and offline-trained dynamic policies are outside the study. (vi) Conclusions about ``Q-Learning'' are conclusions about an implementation (initial values, tie rule).
+Not yet externally reviewed. \todonote{decide: advisor as coauthor; Zenodo DOI; AI-use disclosure wording (author's decision)}
+
+\vspace{1mm}
+\noindent\textbf{Availability.} Code, instances, results, the research diary with hypotheses and md5 hashes, the protocol library (including the order-invariance test and the exact laboratory) and the scripts that recompute every number:
+\ifanon an anonymized repository (link in the submission system).\else\url{https://github.com/CarlosAraujo7/pmsp}. \todonote{funding statement: CAPES/FUNCAP/CNPq to confirm}\fi
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs_cec}
+
+\end{document}

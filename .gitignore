@@ -164,3 +164,14 @@ cec/cec2027_v8*.pdf
 cec/cec2027_v8_anon.tex
 cec/cec_v8.build.log
 results/logs291/
+
+# --- v9 draft of the CEC paper: build products (the sources cec2027_v9.tex and tab_*.tex are tracked); per-run laboratory levels (regenerable by the pipeline)
+cec/cec2027_v9*.aux
+cec/cec2027_v9*.bbl
+cec/cec2027_v9*.blg
+cec/cec2027_v9*.log
+cec/cec2027_v9*.out
+cec/cec2027_v9*.pdf
+cec/cec2027_v9_anon.tex
+cec/cec_v9.build.log
+results/entrada292_lo_runs_*.npz

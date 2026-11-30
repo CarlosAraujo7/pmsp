@@ -10,6 +10,8 @@ for m in re.finditer(r"^@\w+\{([^,\s]+),.*?^\}\s*$", src, flags=re.S | re.M):
 tex = (HERE / "cec2027_paper.tex").read_text(encoding="utf-8")
 if (HERE / "cec2027_v8.tex").exists():                                  # rascunho v8 (re-enquadramento): une as chaves citadas
     tex += "\n" + (HERE / "cec2027_v8.tex").read_text(encoding="utf-8")
+if (HERE / "cec2027_v9.tex").exists():                                  # rascunho v9 (laboratorio com verdade exata)
+    tex += "\n" + (HERE / "cec2027_v9.tex").read_text(encoding="utf-8")
 cited = set()
 for m in re.finditer(r"\\cite\{([^}]*)\}", tex):
     cited |= {k.strip() for k in m.group(1).split(",")}
@@ -346,7 +348,132 @@ EXTRA += r"""
   doi       = {10.1007/s10732-018-9396-7}
 }
 """
-extra_keys = {"OzcanEtal2008", "LissovoiEtal2020", "DoerrEtal2018", "FawcettHoos2016", "CampeloTakahashi2019", "TurkesEtal2021", "StornPrice1997", "QinEtal2009", "HansenEtal2009", "AlanaziLehre2014", "OchoaEtal2012", "WoudaLan2023", "UchoaEtal2017", "SharmaEtal2019", "LiFialhoEtal2014", "BiedenkappEtal2020", "Rice1976", "KerschkeEtal2019", "BischlEtal2016", "LiEtAl2010", "MnihEtAl2015", "Williams1992", "DrakeEtal2020", "Talbi2021", "LaTorreEtal2021", "EibenSmit2011", "Lakens2017", "Goldberg1990", "SonneratEtal2021", "BartzBeielsteinEtal2020", "Russo2018", "DaCostaEtal2008"}
+EXTRA += r"""
+@inproceedings{FrancescaEtal2011,
+  author    = {Gianpiero Francesca and Paola Pellegrini and Thomas St{\"u}tzle and Mauro Birattari},
+  title     = {Off-line and on-line tuning: a study on operator selection for a memetic algorithm applied to the {QAP}},
+  booktitle = {Evolutionary Computation in Combinatorial Optimization (EvoCOP 2011)},
+  pages     = {203--214},
+  year      = {2011},
+  doi       = {10.1007/978-3-642-20364-0_18}
+}
+
+@inproceedings{YuanEtal2014,
+  author    = {Zhi Yuan and Stephanus Daniel Handoko and Duc Thien Nguyen and Hoong Chuin Lau},
+  title     = {An empirical study of off-line configuration and on-line adaptation in operator selection},
+  booktitle = {Learning and Intelligent Optimization (LION 8)},
+  pages     = {62--76},
+  year      = {2014},
+  doi       = {10.1007/978-3-319-09584-4_7}
+}
+
+@article{TanabeFukunaga2020,
+  author    = {Ryoji Tanabe and Alex Fukunaga},
+  title     = {Reviewing and benchmarking parameter control methods in differential evolution},
+  journal   = {IEEE Transactions on Cybernetics},
+  volume    = {50},
+  number    = {3},
+  pages     = {1170--1184},
+  year      = {2020},
+  doi       = {10.1109/TCYB.2019.2892735}
+}
+
+@incollection{DoerrDoerr2020,
+  author    = {Benjamin Doerr and Carola Doerr},
+  title     = {Theory of parameter control for discrete black-box optimization: provable performance gains through dynamic parameter choices},
+  booktitle = {Theory of Evolutionary Computation},
+  publisher = {Springer},
+  pages     = {271--321},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-29414-4_6}
+}
+
+@article{AdriaensenEtal2022,
+  author    = {Steven Adriaensen and Andr{\'e} Biedenkapp and Gresa Shala and Noor Awad and Theresa Eimer and Marius Lindauer and Frank Hutter},
+  title     = {Automated dynamic algorithm configuration},
+  journal   = {Journal of Artificial Intelligence Research},
+  volume    = {75},
+  pages     = {1633--1699},
+  year      = {2022},
+  doi       = {10.1613/jair.1.13922}
+}
+
+@inproceedings{VermettenEtal2020,
+  author    = {Diederick Vermetten and Hao Wang and Thomas B{\"a}ck and Carola Doerr},
+  title     = {Towards dynamic algorithm selection for numerical black-box optimization: investigating {BBOB} as a use case},
+  booktitle = {Proceedings of the Genetic and Evolutionary Computation Conference (GECCO 2020)},
+  pages     = {654--662},
+  year      = {2020},
+  doi       = {10.1145/3377930.3390189}
+}
+
+@misc{MencaroniEtal2026,
+  author       = {Andrea Mencaroni and Robbert Reijnen and Yingqian Zhang and Dieter Claeys},
+  title        = {When does learning pay off? {A} study on {DRL}-based dynamic algorithm configuration for carbon-aware scheduling},
+  year         = {2026},
+  howpublished = {arXiv:2604.01886}
+}
+
+@inproceedings{GarivierMoulines2011,
+  author    = {Aur{\'e}lien Garivier and Eric Moulines},
+  title     = {On upper-confidence bound policies for switching bandit problems},
+  booktitle = {Algorithmic Learning Theory (ALT 2011)},
+  pages     = {174--188},
+  year      = {2011},
+  doi       = {10.1007/978-3-642-24412-4_16}
+}
+
+@inproceedings{LevineEtal2017,
+  author    = {Nir Levine and Koby Crammer and Shie Mannor},
+  title     = {Rotting bandits},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS 2017)},
+  year      = {2017}
+}
+
+@article{BrestEtal2006,
+  author    = {Janez Brest and Sa{\v s}o Greiner and Borko Bo{\v s}kovi{\'c} and Marjan Mernik and Viljem {\v Z}umer},
+  title     = {Self-adapting control parameters in differential evolution: a comparative study on numerical benchmark problems},
+  journal   = {IEEE Transactions on Evolutionary Computation},
+  volume    = {10},
+  number    = {6},
+  pages     = {646--657},
+  year      = {2006},
+  doi       = {10.1109/TEVC.2006.872133}
+}
+
+@article{ZhangSanderson2009,
+  author    = {Jingqiao Zhang and Arthur C. Sanderson},
+  title     = {{JADE}: adaptive differential evolution with optional external archive},
+  journal   = {IEEE Transactions on Evolutionary Computation},
+  volume    = {13},
+  number    = {5},
+  pages     = {945--958},
+  year      = {2009},
+  doi       = {10.1109/TEVC.2009.2014613}
+}
+
+@inproceedings{TanabeFukunaga2013,
+  author    = {Ryoji Tanabe and Alex Fukunaga},
+  title     = {Success-history based parameter adaptation for differential evolution},
+  booktitle = {2013 IEEE Congress on Evolutionary Computation (CEC)},
+  pages     = {71--78},
+  year      = {2013},
+  doi       = {10.1109/CEC.2013.6557555}
+}
+
+@article{Hooker1995,
+  author    = {John N. Hooker},
+  title     = {Testing heuristics: we have it all wrong},
+  journal   = {Journal of Heuristics},
+  volume    = {1},
+  number    = {1},
+  pages     = {33--42},
+  year      = {1995},
+  doi       = {10.1007/BF02430364}
+}
+"""
+
+extra_keys = {"FrancescaEtal2011", "YuanEtal2014", "TanabeFukunaga2020", "DoerrDoerr2020", "AdriaensenEtal2022", "VermettenEtal2020", "MencaroniEtal2026", "GarivierMoulines2011", "LevineEtal2017", "BrestEtal2006", "ZhangSanderson2009", "TanabeFukunaga2013", "Hooker1995", "OzcanEtal2008", "LissovoiEtal2020", "DoerrEtal2018", "FawcettHoos2016", "CampeloTakahashi2019", "TurkesEtal2021", "StornPrice1997", "QinEtal2009", "HansenEtal2009", "AlanaziLehre2014", "OchoaEtal2012", "WoudaLan2023", "UchoaEtal2017", "SharmaEtal2019", "LiFialhoEtal2014", "BiedenkappEtal2020", "Rice1976", "KerschkeEtal2019", "BischlEtal2016", "LiEtAl2010", "MnihEtAl2015", "Williams1992", "DrakeEtal2020", "Talbi2021", "LaTorreEtal2021", "EibenSmit2011", "Lakens2017", "Goldberg1990", "SonneratEtal2021", "BartzBeielsteinEtal2020", "Russo2018", "DaCostaEtal2008"}
 missing = sorted(k for k in cited if k not in entries and k not in extra_keys)
 assert not missing, f"chaves citadas sem entrada: {missing}"
 out = "\n\n".join(entries[k] for k in sorted(cited) if k in entries) + "\n" + EXTRA
