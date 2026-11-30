@@ -1,0 +1,60 @@
+acao agrupada (sem rotulo): arm0; acoes validadas por funcao: {'arm0': 9, 'arm2': 8, 'arm1': 4, 'arm4': 2, 'arm3': 1}
+metodo           ganho medio  mediana  #>=+0,1  #<=-0,1  p posto
+validated_single       1.143    0.037       10        5   0.0333
+mix_val                1.449    0.143       14        2   0.0007
+sched_val              1.466    0.102       12        2   0.0010
+ql_rt                 -0.217   -0.014        9       10   0.1909
+ucb                   -0.887   -0.415        1       17   0.0001
+pg                    -0.062   -0.024        3        8   0.1997
+pm                    -0.206   -0.100        1       12   0.0027
+ap                    -1.502   -0.418        1       18   0.0001
+ql_rt_rel             -0.163   -0.052        6       10   0.1361
+ucb_rel               -0.484   -0.134        4       13   0.0170
+pg_rel                -0.051   -0.004        2        9   0.1997
+pm_rel                -0.305   -0.136        1       12   0.0090
+ap_rel                -0.602   -0.111        5       12   0.0221
+grg_success           -0.478   -0.282        3       13   0.0416
+grg_rel               -0.204   -0.128        6       13   0.1875
+swucb_success         -0.569   -0.291        1       15   0.0001
+swucb_rel             -0.216   -0.007        4       10   0.1396
+pooled_single          0.673   -0.007        8       11   0.8791
+
+diferencas por funcao contra a acao unica validada (ganho do metodo menos o da acao):
+mix_val          media  +0.307 mediana  +0.004 | a favor do metodo (>=0,1): 10; a favor da acao:  1 | posto p = 0.0097
+sched_val        media  +0.324 mediana  +0.004 | a favor do metodo (>=0,1):  9; a favor da acao:  0 | posto p = 0.0131
+ql_rt            media  -1.360 mediana  -0.198 | a favor do metodo (>=0,1):  3; a favor da acao: 13 | posto p = 0.0186
+ucb              media  -2.029 mediana  -0.667 | a favor do metodo (>=0,1):  1; a favor da acao: 16 | posto p = 0.0003
+pg               media  -1.205 mediana  -0.042 | a favor do metodo (>=0,1):  4; a favor da acao: 10 | posto p = 0.0392
+pm               media  -1.349 mediana  -0.235 | a favor do metodo (>=0,1):  3; a favor da acao: 13 | posto p = 0.0067
+ap               media  -2.644 mediana  -2.799 | a favor do metodo (>=0,1):  2; a favor da acao: 16 | posto p = 0.0005
+ql_rt_rel        media  -1.306 mediana  -0.154 | a favor do metodo (>=0,1):  2; a favor da acao: 13 | posto p = 0.0055
+ucb_rel          media  -1.627 mediana  -0.326 | a favor do metodo (>=0,1):  3; a favor da acao: 13 | posto p = 0.0061
+pg_rel           media  -1.194 mediana  -0.017 | a favor do metodo (>=0,1):  5; a favor da acao:  9 | posto p = 0.0582
+pm_rel           media  -1.447 mediana  -0.098 | a favor do metodo (>=0,1):  3; a favor da acao: 12 | posto p = 0.0064
+ap_rel           media  -1.744 mediana  -0.292 | a favor do metodo (>=0,1):  3; a favor da acao: 12 | posto p = 0.0032
+grg_success      media  -1.620 mediana  -1.188 | a favor do metodo (>=0,1):  1; a favor da acao: 19 | posto p = 0.0001
+grg_rel          media  -1.347 mediana  -0.539 | a favor do metodo (>=0,1):  2; a favor da acao: 16 | posto p = 0.0001
+swucb_success    media  -1.712 mediana  -0.502 | a favor do metodo (>=0,1):  2; a favor da acao: 14 | posto p = 0.0004
+swucb_rel        media  -1.359 mediana  -0.031 | a favor do metodo (>=0,1):  6; a favor da acao: 11 | posto p = 0.0392
+
+===== PREVISOES =====
+L1  (40%) OK    o ganho medio da mistura validada passa o da acao unica validada em pelo menos 0,05 decada
+        +0.307
+L2  (50%) OK    o ganho medio do cronograma validado passa o da acao unica validada em pelo menos 0,10 decada
+        +0.324
+L3  (35%) OK    em pelo menos 8 das 24 funcoes o cronograma validado passa a acao unica validada em pelo menos 0,1 decada
+        9 funcoes
+L4  (75%) OK    nenhum dos catorze aprendizes ajustados tem ganho medio sobre o aleatorio acima de +0,10 decada
+        maior -0.051 (pg_rel)
+L5  (70%) FALHOU  para cada um dos catorze aprendizes ajustados, a acao unica validada o vence (por pelo menos 0,1 decada) em pelo menos 18 das 24 funcoes
+        {'ql_rt': 13, 'ucb': 16, 'pg': 10, 'pm': 13, 'ap': 16, 'ql_rt_rel': 13, 'ucb_rel': 13, 'pg_rel': 9, 'pm_rel': 12, 'ap_rel': 12, 'grg_success': 19, 'grg_rel': 16, 'swucb_success': 14, 'swucb_rel': 11}
+L6  (60%) OK    o credito alinhado praticavel (rel_incumbent) tem ganho medio maior que o credito por sucesso em pelo menos 4 das 7 familias
+        6 familias: ql_rt_rel -0.163 contra ql_rt -0.217; ucb_rel -0.484 contra ucb -0.887; pg_rel -0.051 contra pg -0.062; pm_rel -0.305 contra pm -0.206; ap_rel -0.602 contra ap -1.502; grg_rel -0.204 contra grg_success -0.478; swucb_rel -0.216 contra swucb_success -0.569
+L7  (70%) FALHOU  a acao unica agrupada (sem rotulo de funcao) tem ganho medio negativo sobre o aleatorio
+        +0.673
+L8  (90%) FALHOU  o rotulo da funcao vale pelo menos 1 decada em media (acao validada por funcao menos a agrupada)
+        +0.469
+L9  (40%) OK    em pelo menos uma funcao o cronograma validado passa a acao unica validada em pelo menos 1 decada
+        maior +1.778 (funcao 16)
+
+previsoes confirmadas: 6 de 9; probabilidade esperada: 5.3

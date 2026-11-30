@@ -1,0 +1,10 @@
+id,prob,text,ok,detail
+L1,0.4,"o ganho medio da mistura validada passa o da acao unica validada em pelo menos 0,05 decada",1,+0.307
+L2,0.5,"o ganho medio do cronograma validado passa o da acao unica validada em pelo menos 0,10 decada",1,+0.324
+L3,0.35,"em pelo menos 8 das 24 funcoes o cronograma validado passa a acao unica validada em pelo menos 0,1 decada",1,9 funcoes
+L4,0.75,"nenhum dos catorze aprendizes ajustados tem ganho medio sobre o aleatorio acima de +0,10 decada",1,maior -0.051 (pg_rel)
+L5,0.7,"para cada um dos catorze aprendizes ajustados, a acao unica validada o vence (por pelo menos 0,1 decada) em pelo menos 18 das 24 funcoes",0,"{'ql_rt': 13, 'ucb': 16, 'pg': 10, 'pm': 13, 'ap': 16, 'ql_rt_rel': 13, 'ucb_rel': 13, 'pg_rel': 9, 'pm_rel': 12, 'ap_rel': 12, 'grg_success': 19, 'grg_rel': 16, 'swucb_success': 14, 'swucb_rel': 11}"
+L6,0.6,o credito alinhado praticavel (rel_incumbent) tem ganho medio maior que o credito por sucesso em pelo menos 4 das 7 familias,1,6 familias: ql_rt_rel -0.163 contra ql_rt -0.217; ucb_rel -0.484 contra ucb -0.887; pg_rel -0.051 contra pg -0.062; pm_rel -0.305 contra pm -0.206; ap_rel -0.602 contra ap -1.502; grg_rel -0.204 contra grg_success -0.478; swucb_rel -0.216 contra swucb_success -0.569
+L7,0.7,a acao unica agrupada (sem rotulo de funcao) tem ganho medio negativo sobre o aleatorio,0,+0.673
+L8,0.9,o rotulo da funcao vale pelo menos 1 decada em media (acao validada por funcao menos a agrupada),0,+0.469
+L9,0.4,em pelo menos uma funcao o cronograma validado passa a acao unica validada em pelo menos 1 decada,1,maior +1.778 (funcao 16)
