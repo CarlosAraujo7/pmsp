@@ -1,0 +1,5 @@
+id,prob,text,ok,detail
+W1,0.5,"em X1600 o premio offline pareado (cronograma menos AP padrao) tem limite superior do IC90 abaixo de 0,5 (o AP alcanca o cronograma dentro da margem)",0,+1.05±0.19
+W2,0.6,"o premio offline pareado do AP padrao em X1600 e' pelo menos 0,2 menor que o de X800",0,X800 +0.60; X1600 +1.05
+W3,0.55,"a captura do GRG ajustado em X1600 e' >= 0,55",1,0.585 (X800 0.506)
+W4,0.3,"em X1600 o AP padrao vence o cronograma validado alem da margem (premio pareado < -0,5, limite inferior)",0,+1.05±0.19

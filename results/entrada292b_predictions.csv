@@ -1,0 +1,10 @@
+id,prob,text,ok,detail
+Z1,0.8,"com qualidade oculta a captura da folga informada pelo GRG ajustado cresce com n (100, 200, 400, 800) em passos de >= 0,01",1,"[0.242, 0.304, 0.323, 0.506]"
+Z2,0.7,"a captura do melhor entre PM e AP com qualidade oculta em n = 800 e' >= a de n = 100 mais 0,10",1,n=100 0.438; n=800 0.643
+Z3,0.35,com qualidade oculta em n = 800 pelo menos um aprendiz vence o cronograma validado alem da margem (cruzamento),0,"vencem: []; melhor aprendiz (87.4686875, 'ap_tuned'); cronograma 88.04"
+Z5,0.85,"a captura da folga informada pelo cronograma validado com qualidade oculta e' estavel em n (|n = 800 - n = 100| <= 0,10)",1,"[0.704, 0.705, 0.682, 0.692]"
+Z4,0.9,sem qualidade oculta em n = 800 o cronograma validado vence todos os aprendizes alem da margem,1,nao vencidos: []
+Z6,0.5,"o GRG ajustado captura >= 0,40 da folga sobre o aleatorio em H800",0,0.308
+S1,0.55,em SQ05 pelo menos um aprendiz com hiperparametros transferidos de H40 vence o cronograma transferido alem da margem,0,vencem: []; cronograma transferido 74.62 (exato 74.00)
+S2,0.8,em SQ05 a acao unica validada na propria classe vence todos os aprendizes transferidos alem da margem,1,nao vencidos: []
+C3b,0.4,em XN200 o UCB de janela com constante ajustada vence o UCB1 ajustado alem da margem,0,dif = 0.07

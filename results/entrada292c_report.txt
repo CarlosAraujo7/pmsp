@@ -1,0 +1,18 @@
+premio offline PAREADO = cronograma validado - aprendiz (pontos de n), IC90; captura = (media - aleatorio exato) / (oraculo informado exato - aleatorio exato)
+X40    n=  100 cronograma cap 0.704 | ap_def: premio +2.95±0.14 cap 0.432 | ap_tuned: premio +2.89±0.14 cap 0.438 | pm_def: premio +2.90±0.14 cap 0.436 | grg_tuned: premio +5.01±0.15 cap 0.242 | pg_tuned: premio +5.98±0.14 cap 0.152
+XN200  n=  200 cronograma cap 0.705 | ap_def: premio +2.55±0.11 cap 0.480 | ap_tuned: premio +2.55±0.11 cap 0.480 | pm_def: premio +2.51±0.11 cap 0.483 | grg_tuned: premio +4.55±0.12 cap 0.304 | pg_tuned: premio +5.57±0.12 cap 0.213
+X400   n=  400 cronograma cap 0.682 | ap_def: premio +1.89±0.17 cap 0.519 | ap_tuned: premio +1.88±0.17 cap 0.520 | pm_def: premio +2.08±0.18 cap 0.503 | grg_tuned: premio +4.18±0.24 cap 0.323 | pg_tuned: premio +4.59±0.18 cap 0.287
+X800   n=  800 cronograma cap 0.692 | ap_def: premio +0.60±0.18 cap 0.642 | ap_tuned: premio +0.58±0.18 cap 0.643 | pm_def: premio +2.50±0.19 cap 0.481 | grg_tuned: premio +2.20±0.24 cap 0.506 | pg_tuned: premio +3.19±0.19 cap 0.422
+X1600  n= 1600 cronograma cap 0.688 | ap_def: premio +1.05±0.19 cap 0.599 | ap_tuned: premio +1.05±0.19 cap 0.599 | pm_def: premio +4.16±0.16 cap 0.338 | grg_tuned: premio +1.22±0.18 cap 0.585 | pg_tuned: premio +1.62±0.13 cap 0.551
+
+===== PREVISOES =====
+W1  (50%) FALHOU  em X1600 o premio offline pareado (cronograma menos AP padrao) tem limite superior do IC90 abaixo de 0,5 (o AP alcanca o cronograma dentro da margem)
+        +1.05±0.19
+W2  (60%) FALHOU  o premio offline pareado do AP padrao em X1600 e' pelo menos 0,2 menor que o de X800
+        X800 +0.60; X1600 +1.05
+W3  (55%) OK    a captura do GRG ajustado em X1600 e' >= 0,55
+        0.585 (X800 0.506)
+W4  (30%) FALHOU  em X1600 o AP padrao vence o cronograma validado alem da margem (premio pareado < -0,5, limite inferior)
+        +1.05±0.19
+
+previsoes confirmadas: 1 de 4; probabilidade esperada: 1.9

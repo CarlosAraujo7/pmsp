@@ -1,0 +1,18 @@
+id,prob,text,ok,detail
+A1,0.97,"o simulador reproduz os valores exatos (aleatorio, bracos fixos, oraculos) a menos de 4 EP + 0,05 em todas as celulas",1,falhas: []
+A2,0.7,"o cronograma de uma troca validado no ajuste captura >= 70% (H25) e >= 90% (H40, N200) da folga dinamica sobre a melhor ação única",1,"[('H25', 0.765, 0.7), ('H40', 0.977, 0.9), ('N200', 0.982, 0.9)]"
+A3,0.9,em H40 e N200 o aleatorio vence a acao unica validada alem da margem,1,"[('H40', True, 2.54), ('N200', True, 2.44)]"
+B1,0.6,"o Random Gradient (tau = 1) esta' em paridade com o aleatorio em H25, H40 e N200",1,"[('H25', True, -0.05), ('H40', True, -0.03), ('N200', True, -0.03)]"
+B2,0.75,"o GRG ajustado vence o aleatorio alem da margem em H25, H40, N200, X25 e X40",1,"[('H25', True, 0.83), ('H40', True, 1.24), ('N200', True, 2.62), ('X25', True, 2.1), ('X40', True, 2.54)]"
+B3,0.85,o GRG ajustado vence a acao unica validada alem da margem em H40 e N200,1,"[('H40', True, 3.78), ('N200', True, 5.06)]"
+B4,0.65,o GRG ajustado captura >= 40% da folga exata sobre o aleatorio em H40 e N200,0,"[('H40', 0.135), ('N200', 0.243)]"
+B5,0.8,em H40 e N200 o cronograma validado vence o GRG ajustado alem da margem,1,"[('H40', True, 8.06), ('N200', True, 7.95)]"
+B6,0.4,em X25 ou X40 o GRG ajustado vence o cronograma validado alem da margem,0,"[('X25', False, -2.47), ('X40', False, -5.01)]"
+C1,0.7,em H40 e N200 nenhum dos sete aprendizes padrao (padrao ou ajustado) captura mais de 25% da folga sobre o aleatorio,0,"{'H40': (0.266, 'ap_tuned'), 'N200': (0.334, 'ap_tuned')}"
+C2,0.7,em H40 pelo menos 4 das 7 familias padrao ajustadas NAO vencem o aleatorio alem da margem,0,"2 familias: ['ucb', 'etc']"
+C3,0.45,em H40 o UCB de janela deslizante ajustado vence o UCB1 ajustado alem da margem,0,dif = -0.40
+D1,0.85,em H10 nenhum aprendiz vence o cronograma validado alem da margem e nenhum captura >= 80% do ganho estatico sobre o aleatorio,1,vencem: []; maior captura estatica 0.244 (ap_tuned)
+D2,0.9,"com o credito proxy (nao-pior) o GRG ajustado nao vence o aleatorio alem da margem e perde >= 2 pontos de ganho contra o credito alinhado (P25 vs H25, P40 vs H40)",0,"[('P25', True, 0.83, -1.78), ('P40', False, 1.24, 2.07)]"
+D3,0.75,em S40 nenhum aprendiz vence a acao validada alem da margem e o melhor captura <= 70% do ganho estatico sobre o aleatorio,0,vencem: []; maior captura estatica 0.951 (etc_tuned)
+D4,0.95,"em H60 (teto) nenhum aprendiz ganha mais de 1,5 ponto sobre o aleatorio",1,maior ganho 0.89 (pm_tuned)
+E1,0.65,"a captura do GRG ajustado em N200 e' >= a de H40 menos 0,05",1,N200 0.243; H40 0.135

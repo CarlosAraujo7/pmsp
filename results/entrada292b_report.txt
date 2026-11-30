@@ -1,0 +1,288 @@
+
+===== H40: n = 100, T = 4000, qualidade oculta = False; exato: aleatorio 82.53 | RLS1 80.02 RLS2 79.54 | oraculo de classe 92.18 informado 92.18
+metodo              media     EP  ganho/aleat.  captura  v.aleat v.estat v.sched
+rand                82.60  0.070    +0.00±0.16     0.01      .       +       -   
+mix_val             82.72  0.075    +0.12±0.17     0.02      =       +       -   
+sched_val           91.90  0.066    +9.30±0.16     0.97      +       +       .   
+rg                  82.57  0.070    -0.03±0.16     0.00      =       +       -   
+grg_def             80.69  0.079    -1.91±0.17    -0.19      -       =       -   
+grg_tuned           83.84  0.079    +1.24±0.17     0.14      +       +       -   
+ql_std_def          84.76  0.076    +2.16±0.17     0.23      +       +       -   
+ql_std_tuned        84.76  0.076    +2.16±0.17     0.23      +       +       -   
+ql_rt_def           84.48  0.075    +1.88±0.17     0.20      +       +       -   
+ql_rt_tuned         84.48  0.075    +1.88±0.17     0.20      +       +       -   
+ucb_def             82.78  0.070    +0.18±0.16     0.03      =       +       -   
+ucb_tuned           83.14  0.070    +0.53±0.16     0.06      =       +       -   
+pg_def              83.02  0.071    +0.42±0.16     0.05      =       +       -   
+pg_tuned            83.61  0.072    +1.01±0.16     0.11      +       +       -   
+pm_def              85.08  0.077    +2.48±0.17     0.26      +       +       -   
+pm_tuned            85.06  0.077    +2.46±0.17     0.26      +       +       -   
+ap_def              85.03  0.077    +2.43±0.17     0.26      +       +       -   
+ap_tuned            85.10  0.077    +2.50±0.17     0.27      +       +       -   
+etc_def             79.90  0.085    -2.70±0.18    -0.27      -       =       -   
+etc_tuned           79.83  0.078    -2.77±0.17    -0.28      -       =       -   
+swucb_def           82.69  0.070    +0.09±0.16     0.02      =       +       -   
+swucb_tuned         82.74  0.070    +0.14±0.16     0.02      =       +       -   
+static_val          80.06  0.096    -2.54±0.20    -0.26      -       .       -   
+
+===== X40: n = 100, T = 4000, qualidade oculta = True; exato: aleatorio 79.89 | RLS1 80.02 RLS2 72.16 | oraculo de classe 76.28 informado 90.73
+metodo              media     EP  ganho/aleat.  captura  v.aleat v.estat v.sched
+rand                79.97  0.136    +0.00±0.32     0.01      .       =       -   
+mix_val             83.49  0.107    +3.51±0.29     0.33      +       +       -   
+sched_val           87.52  0.105    +7.55±0.28     0.70      +       +       .   
+rg                  80.05  0.137    +0.07±0.32     0.01      =       =       -   
+grg_def             78.71  0.133    -1.26±0.31    -0.11      -       -       -   
+grg_tuned           82.51  0.127    +2.54±0.31     0.24      +       +       -   
+ql_std_def          83.43  0.122    +3.46±0.30     0.33      +       +       -   
+ql_std_tuned        83.43  0.122    +3.46±0.30     0.33      +       +       -   
+ql_rt_def           82.69  0.127    +2.71±0.31     0.26      +       +       -   
+ql_rt_tuned         82.69  0.127    +2.71±0.31     0.26      +       +       -   
+ucb_def             80.30  0.135    +0.33±0.32     0.04      =       =       -   
+ucb_tuned           81.20  0.131    +1.23±0.31     0.12      +       +       -   
+pg_def              80.67  0.134    +0.70±0.31     0.07      =       =       -   
+pg_tuned            81.54  0.130    +1.56±0.31     0.15      +       +       -   
+pm_def              84.62  0.119    +4.65±0.30     0.44      +       +       -   
+pm_tuned            84.62  0.119    +4.65±0.30     0.44      +       +       -   
+ap_def              84.57  0.119    +4.60±0.30     0.43      +       +       -   
+ap_tuned            84.63  0.119    +4.66±0.30     0.44      +       +       -   
+etc_def             82.43  0.111    +2.46±0.29     0.23      +       +       -   
+etc_tuned           82.43  0.111    +2.46±0.29     0.23      +       +       -   
+swucb_def           80.13  0.136    +0.16±0.32     0.02      =       =       -   
+swucb_tuned         80.21  0.136    +0.24±0.32     0.03      =       =       -   
+static_val          80.07  0.096    +0.09±0.27     0.02      =       .       -   
+
+===== N200: n = 200, T = 16000, qualidade oculta = False; exato: aleatorio 82.65 | RLS1 80.28 RLS2 79.67 | oraculo de classe 93.47 informado 93.47
+metodo              media     EP  ganho/aleat.  captura  v.aleat v.estat v.sched
+rand                82.66  0.051    +0.00±0.12     0.00      .       +       -   
+mix_val             82.80  0.056    +0.14±0.12     0.01      =       +       -   
+sched_val           93.23  0.051   +10.57±0.12     0.98      +       +       .   
+rg                  82.63  0.052    -0.03±0.12    -0.00      =       +       -   
+grg_def             81.63  0.065    -1.03±0.14    -0.09      -       +       -   
+grg_tuned           85.28  0.062    +2.62±0.13     0.24      +       +       -   
+ql_std_def          84.24  0.056    +1.58±0.13     0.15      +       +       -   
+ql_std_tuned        84.24  0.056    +1.58±0.13     0.15      +       +       -   
+ql_rt_def           84.29  0.056    +1.63±0.12     0.15      +       +       -   
+ql_rt_tuned         84.29  0.056    +1.63±0.12     0.15      +       +       -   
+ucb_def             82.77  0.052    +0.11±0.12     0.01      =       +       -   
+ucb_tuned           83.18  0.053    +0.52±0.12     0.05      =       +       -   
+pg_def              83.32  0.053    +0.66±0.12     0.06      +       +       -   
+pg_tuned            84.33  0.055    +1.67±0.12     0.16      +       +       -   
+pm_def              86.22  0.062    +3.56±0.13     0.33      +       +       -   
+pm_tuned            86.22  0.062    +3.56±0.13     0.33      +       +       -   
+ap_def              86.26  0.062    +3.60±0.13     0.33      +       +       -   
+ap_tuned            86.26  0.062    +3.60±0.13     0.33      +       +       -   
+etc_def             80.06  0.069    -2.60±0.14    -0.24      -       =       -   
+etc_tuned           80.17  0.073    -2.49±0.15    -0.23      -       =       -   
+swucb_def           82.64  0.052    -0.02±0.12    -0.00      =       +       -   
+swucb_tuned         82.64  0.052    -0.02±0.12    -0.00      =       +       -   
+static_val          80.22  0.074    -2.44±0.15    -0.23      -       .       -   
+
+===== XN200: n = 200, T = 16000, qualidade oculta = True; exato: aleatorio 79.93 | RLS1 80.28 RLS2 72.26 | oraculo de classe 76.58 informado 91.25
+metodo              media     EP  ganho/aleat.  captura  v.aleat v.estat v.sched
+rand                79.96  0.132    +0.00±0.31     0.00      .       =       -   
+mix_val             83.49  0.084    +3.53±0.26     0.31      +       +       -   
+sched_val           87.92  0.091    +7.96±0.26     0.71      +       +       .   
+rg                  79.96  0.132    -0.01±0.31     0.00      =       =       -   
+grg_def             80.66  0.112    +0.70±0.28     0.06      =       =       -   
+grg_tuned           83.37  0.118    +3.41±0.29     0.30      +       +       -   
+ql_std_def          82.19  0.121    +2.23±0.29     0.20      +       +       -   
+ql_std_tuned        82.19  0.121    +2.23±0.29     0.20      +       +       -   
+ql_rt_def           81.93  0.123    +1.97±0.30     0.18      +       +       -   
+ql_rt_tuned         81.93  0.123    +1.97±0.30     0.18      +       +       -   
+ucb_def             80.19  0.131    +0.23±0.31     0.02      =       =       -   
+ucb_tuned           80.94  0.126    +0.98±0.30     0.09      +       =       -   
+pg_def              80.93  0.127    +0.97±0.30     0.09      +       =       -   
+pg_tuned            82.34  0.119    +2.38±0.29     0.21      +       +       -   
+pm_def              85.40  0.106    +5.44±0.28     0.48      +       +       -   
+pm_tuned            85.40  0.106    +5.44±0.28     0.48      +       +       -   
+ap_def              85.36  0.106    +5.40±0.28     0.48      +       +       -   
+ap_tuned            85.36  0.106    +5.40±0.28     0.48      +       +       -   
+etc_def             82.04  0.091    +2.08±0.26     0.19      +       +       -   
+etc_tuned           82.71  0.101    +2.75±0.27     0.25      +       +       -   
+swucb_def           80.03  0.132    +0.07±0.31     0.01      =       =       -   
+swucb_tuned         81.01  0.127    +1.05±0.30     0.10      +       +       -   
+static_val          80.23  0.074    +0.27±0.25     0.03      =       .       -   
+
+===== X400: n = 400, T = 64000, qualidade oculta = True; exato: aleatorio 79.90 | RLS1 80.23 RLS2 72.31 | oraculo de classe 76.78 informado 91.53
+metodo              media     EP  ganho/aleat.  captura  v.aleat v.estat v.sched
+rand                79.46  0.290    +0.00±0.67    -0.04      .       =       -   
+mix_val             83.57  0.209    +4.10±0.59     0.32      +       +       -   
+sched_val           87.83  0.198    +8.36±0.58     0.68      +       +       .   
+rg                  79.45  0.289    -0.02±0.67    -0.04      =       =       -   
+grg_def             82.41  0.216    +2.94±0.59     0.22      +       +       -   
+grg_tuned           83.65  0.217    +4.19±0.60     0.32      +       +       -   
+ql_std_def          80.99  0.271    +1.52±0.65     0.09      +       =       -   
+ql_std_tuned        80.99  0.271    +1.52±0.65     0.09      +       =       -   
+ql_rt_def           80.87  0.273    +1.41±0.66     0.08      +       =       -   
+ql_rt_tuned         80.87  0.273    +1.41±0.66     0.08      +       =       -   
+ucb_def             79.61  0.287    +0.15±0.67    -0.02      =       =       -   
+ucb_tuned           80.32  0.278    +0.85±0.66     0.04      =       =       -   
+pg_def              81.13  0.269    +1.66±0.65     0.11      +       =       -   
+pg_tuned            83.24  0.242    +3.77±0.62     0.29      +       +       -   
+pm_def              85.74  0.215    +6.28±0.59     0.50      +       +       -   
+pm_tuned            85.74  0.215    +6.28±0.59     0.50      +       +       -   
+ap_def              85.94  0.213    +6.48±0.59     0.52      +       +       -   
+ap_tuned            85.94  0.211    +6.48±0.59     0.52      +       +       -   
+etc_def             81.46  0.155    +2.00±0.54     0.13      +       +       -   
+etc_tuned           82.14  0.177    +2.68±0.56     0.19      +       +       -   
+swucb_def           79.57  0.289    +0.10±0.67    -0.03      =       =       -   
+swucb_tuned         80.17  0.281    +0.71±0.66     0.02      =       =       -   
+static_val          80.14  0.121    +0.68±0.52     0.02      =       .       -   
+
+===== X800: n = 800, T = 256000, qualidade oculta = True; exato: aleatorio 79.87 | RLS1 80.12 RLS2 72.34 | oraculo de classe 76.86 informado 91.68
+metodo              media     EP  ganho/aleat.  captura  v.aleat v.estat v.sched
+rand                79.69  0.406    +0.00±0.94    -0.02      .       =       -   
+mix_val             83.82  0.287    +4.13±0.82     0.33      +       +       -   
+sched_val           88.04  0.269    +8.36±0.80     0.69      +       +       .   
+rg                  79.79  0.404    +0.10±0.94    -0.01      =       =       -   
+grg_def             84.68  0.271    +5.00±0.80     0.41      +       +       -   
+grg_tuned           85.84  0.285    +6.16±0.82     0.51      +       +       -   
+ql_std_def          80.40  0.392    +0.72±0.93     0.05      =       =       -   
+ql_std_tuned        80.40  0.392    +0.72±0.93     0.05      =       =       -   
+ql_rt_def           80.36  0.393    +0.68±0.93     0.04      =       =       -   
+ql_rt_tuned         80.36  0.393    +0.68±0.93     0.04      =       =       -   
+ucb_def             79.88  0.403    +0.19±0.94     0.00      =       =       -   
+ucb_tuned           80.37  0.392    +0.69±0.93     0.04      =       =       -   
+pg_def              82.33  0.352    +2.65±0.88     0.21      +       +       -   
+pg_tuned            84.85  0.305    +5.17±0.83     0.42      +       +       -   
+pm_def              85.55  0.298    +5.86±0.83     0.48      +       +       -   
+pm_tuned            86.11  0.287    +6.42±0.82     0.53      +       +       -   
+ap_def              87.45  0.257    +7.76±0.79     0.64      +       +       =   
+ap_tuned            87.47  0.256    +7.78±0.79     0.64      +       +       =   
+etc_def             80.89  0.156    +1.21±0.71     0.09      =       =       -   
+etc_tuned           81.53  0.187    +1.84±0.73     0.14      +       +       -   
+swucb_def           79.76  0.405    +0.08±0.94    -0.01      =       =       -   
+swucb_tuned         80.10  0.399    +0.42±0.94     0.02      =       =       -   
+static_val          80.23  0.119    +0.54±0.70     0.03      =       .       -   
+
+===== H400: n = 400, T = 64000, qualidade oculta = False; exato: aleatorio 82.64 | RLS1 80.23 RLS2 79.74 | oraculo de classe 94.36 informado 94.36
+metodo              media     EP  ganho/aleat.  captura  v.aleat v.estat v.sched
+rand                82.59  0.085    +0.00±0.20    -0.00      .       +       -   
+mix_val             82.77  0.090    +0.17±0.20     0.01      =       +       -   
+sched_val           94.20  0.088   +11.61±0.20     0.99      +       +       .   
+rg                  82.59  0.084    +0.00±0.20    -0.00      =       +       -   
+grg_def             82.91  0.128    +0.32±0.25     0.02      =       +       -   
+grg_tuned           86.15  0.104    +3.56±0.22     0.30      +       +       -   
+ql_std_def          83.66  0.089    +1.07±0.20     0.09      +       +       -   
+ql_std_tuned        83.66  0.089    +1.07±0.20     0.09      +       +       -   
+ql_rt_def           83.73  0.088    +1.14±0.20     0.09      +       +       -   
+ql_rt_tuned         83.73  0.088    +1.14±0.20     0.09      +       +       -   
+ucb_def             82.73  0.084    +0.14±0.20     0.01      =       +       -   
+ucb_tuned           83.09  0.085    +0.50±0.20     0.04      =       +       -   
+pg_def              83.70  0.087    +1.11±0.20     0.09      +       +       -   
+pg_tuned            85.22  0.096    +2.63±0.21     0.22      +       +       -   
+pm_def              87.38  0.110    +4.79±0.23     0.40      +       +       -   
+pm_tuned            87.33  0.110    +4.74±0.23     0.40      +       +       -   
+ap_def              87.58  0.109    +4.99±0.23     0.42      +       +       -   
+ap_tuned            87.49  0.109    +4.90±0.23     0.41      +       +       -   
+etc_def             80.11  0.117    -2.48±0.24    -0.22      -       =       -   
+etc_tuned           80.14  0.120    -2.45±0.24    -0.21      -       =       -   
+swucb_def           82.64  0.083    +0.04±0.20    -0.00      =       +       -   
+swucb_tuned         83.19  0.085    +0.60±0.20     0.05      =       +       -   
+static_val          80.15  0.121    -2.45±0.24    -0.21      -       .       -   
+
+===== H800: n = 800, T = 256000, qualidade oculta = False; exato: aleatorio 82.62 | RLS1 80.12 RLS2 79.78 | oraculo de classe 94.92 informado 94.92
+metodo              media     EP  ganho/aleat.  captura  v.aleat v.estat v.sched
+rand                82.57  0.081    +0.00±0.19    -0.00      .       +       -   
+mix_val             82.69  0.090    +0.12±0.20     0.01      =       +       -   
+sched_val           94.93  0.094   +12.36±0.20     1.00      +       +       .   
+rg                  82.67  0.082    +0.10±0.19     0.00      =       +       -   
+grg_def             84.69  0.170    +2.12±0.31     0.17      +       +       -   
+grg_tuned           86.41  0.111    +3.84±0.23     0.31      +       +       -   
+ql_std_def          83.13  0.084    +0.56±0.19     0.04      =       +       -   
+ql_std_tuned        83.13  0.084    +0.56±0.19     0.04      =       +       -   
+ql_rt_def           83.14  0.085    +0.58±0.19     0.04      =       +       -   
+ql_rt_tuned         83.14  0.085    +0.58±0.19     0.04      =       +       -   
+ucb_def             82.74  0.082    +0.18±0.19     0.01      =       +       -   
+ucb_tuned           83.02  0.082    +0.45±0.19     0.03      =       +       -   
+pg_def              84.31  0.091    +1.75±0.20     0.14      +       +       -   
+pg_tuned            86.44  0.104    +3.88±0.22     0.31      +       +       -   
+pm_def              87.44  0.110    +4.87±0.22     0.39      +       +       -   
+pm_tuned            87.65  0.114    +5.08±0.23     0.41      +       +       -   
+ap_def              88.41  0.115    +5.85±0.23     0.47      +       +       -   
+ap_tuned            88.35  0.115    +5.79±0.23     0.47      +       +       -   
+etc_def             80.20  0.117    -2.36±0.23    -0.20      -       =       -   
+etc_tuned           80.23  0.119    -2.34±0.24    -0.19      -       =       -   
+swucb_def           82.70  0.082    +0.13±0.19     0.01      =       +       -   
+swucb_tuned         82.91  0.083    +0.35±0.19     0.02      =       +       -   
+static_val          80.23  0.119    -2.34±0.24    -0.19      -       .       -   
+
+===== SQ2: n = 100, T = 4000, qualidade oculta = False; exato: aleatorio 96.63 | RLS1 80.02 RLS2 95.11 | oraculo de classe 99.78 informado 99.78 | transferidos: acao 80.02 mistura 95.93 cronograma 99.71
+metodo              media     EP  ganho/aleat.  captura  v.aleat v.estat v.sched
+rand                96.67  0.034    +0.00±0.08     0.01      .       +       -   
+mix_val             96.95  0.030    +0.28±0.07     0.10      =       +       -   
+sched_val           99.76  0.009    +3.09±0.06     1.00      +       +       .   
+rg                  96.69  0.034    +0.03±0.08     0.02      =       +       -   
+grg_tuned           97.78  0.029    +1.11±0.07     0.36      +       +       -   
+ql_std_tuned        97.34  0.031    +0.68±0.08     0.23      +       +       -   
+ql_rt_tuned         98.14  0.026    +1.48±0.07     0.48      +       +       -   
+ucb_tuned           97.44  0.029    +0.77±0.07     0.26      +       +       -   
+pg_tuned            97.59  0.029    +0.92±0.07     0.30      +       +       -   
+pm_tuned            98.31  0.025    +1.64±0.07     0.53      +       +       -   
+ap_tuned            98.33  0.025    +1.67±0.07     0.54      +       +       -   
+etc_tuned           90.68  0.073    -5.99±0.13    -1.89      -       -       -   
+swucb_tuned         98.00  0.026    +1.34±0.07     0.44      +       +       -   
+static_val          95.15  0.023    -1.52±0.07    -0.47      -       .       -   
+x_static            80.06  0.096   -16.61±0.17    -5.27      -       -       -   
+x_mix               95.98  0.039    -0.69±0.09    -0.21      -       +       -   
+x_sched             99.70  0.011    +3.04±0.06     0.98      +       +       =   
+x_grg_tuned         96.39  0.044    -0.27±0.09    -0.08      =       +       -   
+x_ql_std_tuned      97.24  0.033    +0.57±0.08     0.19      =       +       -   
+x_ql_rt_tuned       98.14  0.026    +1.48±0.07     0.48      +       +       -   
+x_ucb_tuned         97.44  0.029    +0.77±0.07     0.26      +       +       -   
+x_pg_tuned          97.59  0.029    +0.92±0.07     0.30      +       +       -   
+x_pm_tuned          98.31  0.025    +1.64±0.07     0.53      +       +       -   
+x_ap_tuned          98.33  0.025    +1.67±0.07     0.54      +       +       -   
+x_etc_tuned         90.68  0.073    -5.99±0.13    -1.89      -       -       -   
+x_swucb_tuned       96.89  0.032    +0.22±0.08     0.08      =       +       -   
+
+===== SQ05: n = 100, T = 4000, qualidade oculta = False; exato: aleatorio 66.47 | RLS1 80.02 RLS2 55.32 | oraculo de classe 80.02 informado 80.02 | transferidos: acao 80.02 mistura 69.04 cronograma 74.00
+metodo              media     EP  ganho/aleat.  captura  v.aleat v.estat v.sched
+rand                66.53  0.081    +0.00±0.19     0.00      .       -       -   
+mix_val             80.12  0.097   +13.59±0.21     1.01      +       =       =   
+sched_val           80.06  0.096   +13.53±0.21     1.00      +       =       .   
+rg                  66.51  0.080    -0.02±0.19     0.00      =       -       -   
+grg_tuned           69.89  0.100    +3.36±0.21     0.25      +       -       -   
+ql_std_tuned        71.20  0.096    +4.67±0.21     0.35      +       -       -   
+ql_rt_tuned         69.35  0.092    +2.83±0.20     0.21      +       -       -   
+ucb_tuned           67.66  0.084    +1.13±0.19     0.09      +       -       -   
+pg_tuned            67.66  0.084    +1.13±0.19     0.09      +       -       -   
+pm_tuned            71.46  0.102    +4.93±0.21     0.37      +       -       -   
+ap_tuned            71.44  0.102    +4.91±0.21     0.37      +       -       -   
+etc_tuned           78.92  0.101   +12.39±0.21     0.92      +       -       -   
+swucb_tuned         67.96  0.086    +1.43±0.19     0.11      +       -       -   
+static_val          80.06  0.096   +13.53±0.21     1.00      +       .       =   
+x_static            80.06  0.096   +13.53±0.21     1.00      +       =       =   
+x_mix               69.14  0.085    +2.61±0.19     0.20      +       -       -   
+x_sched             74.62  0.093    +8.10±0.20     0.60      +       -       -   
+x_grg_tuned         69.89  0.100    +3.36±0.21     0.25      +       -       -   
+x_ql_std_tuned      71.20  0.096    +4.67±0.21     0.35      +       -       -   
+x_ql_rt_tuned       69.35  0.092    +2.83±0.20     0.21      +       -       -   
+x_ucb_tuned         67.66  0.084    +1.13±0.19     0.09      +       -       -   
+x_pg_tuned          67.66  0.084    +1.13±0.19     0.09      +       -       -   
+x_pm_tuned          71.46  0.102    +4.93±0.21     0.37      +       -       -   
+x_ap_tuned          71.44  0.102    +4.91±0.21     0.37      +       -       -   
+x_etc_tuned         73.41  0.115    +6.88±0.23     0.51      +       -       -   
+x_swucb_tuned       66.69  0.081    +0.16±0.19     0.02      =       -       -   
+
+===== PREVISOES =====
+Z1  (80%) OK    com qualidade oculta a captura da folga informada pelo GRG ajustado cresce com n (100, 200, 400, 800) em passos de >= 0,01
+        [0.242, 0.304, 0.323, 0.506]
+Z2  (70%) OK    a captura do melhor entre PM e AP com qualidade oculta em n = 800 e' >= a de n = 100 mais 0,10
+        n=100 0.438; n=800 0.643
+Z3  (35%) FALHOU  com qualidade oculta em n = 800 pelo menos um aprendiz vence o cronograma validado alem da margem (cruzamento)
+        vencem: []; melhor aprendiz (87.4686875, 'ap_tuned'); cronograma 88.04
+Z5  (85%) OK    a captura da folga informada pelo cronograma validado com qualidade oculta e' estavel em n (|n = 800 - n = 100| <= 0,10)
+        [0.704, 0.705, 0.682, 0.692]
+Z4  (90%) OK    sem qualidade oculta em n = 800 o cronograma validado vence todos os aprendizes alem da margem
+        nao vencidos: []
+Z6  (50%) FALHOU  o GRG ajustado captura >= 0,40 da folga sobre o aleatorio em H800
+        0.308
+S1  (55%) FALHOU  em SQ05 pelo menos um aprendiz com hiperparametros transferidos de H40 vence o cronograma transferido alem da margem
+        vencem: []; cronograma transferido 74.62 (exato 74.00)
+S2  (80%) OK    em SQ05 a acao unica validada na propria classe vence todos os aprendizes transferidos alem da margem
+        nao vencidos: []
+C3b (40%) FALHOU  em XN200 o UCB de janela com constante ajustada vence o UCB1 ajustado alem da margem
+        dif = 0.07
+
+previsoes confirmadas: 5 de 9; probabilidade esperada: 5.8

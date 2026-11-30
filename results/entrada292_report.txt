@@ -1,0 +1,348 @@
+
+===== H10: n = 100, T = 1000, c = 0.1, credito = alinhado, qualidade oculta = False =====
+exato: aleatorio 27.98 | RLS1 21.00 RLS2 33.58 | mistura 33.58 (q=0.00) | cronograma 33.58 | dinamico de classe 33.58 informado 33.58
+metodo            media     EP  ganho/aleat. capt.alea capt.est.  v.aleat v.estat v.sched | part.braco1 (<n/2, >=n/2)
+rand              28.05  0.058    +0.00±0.14      0.01      0.01      .       -       -    | 0.50 0.50
+static_val        33.65  0.057    +5.60±0.13      1.01      1.01      +       .       =    | 1.00 1.00
+mix_val           33.67  0.057    +5.61±0.13      1.01      1.02      +       =       =    | 1.00 1.00
+sched_val         33.65  0.057    +5.60±0.13      1.01      1.01      +       =       .    | 1.00 1.00
+fixed0            21.04  0.055    -7.01±0.13     -1.24     -1.24      -       -       -    | 0.00 0.00
+fixed1            33.65  0.057    +5.60±0.13      1.01      1.01      +       =       =    | 1.00 1.00
+oracle_class      33.66  0.057    +5.60±0.13      1.01      1.01      +       =       =    | 1.00 0.00
+oracle_inf        33.66  0.057    +5.60±0.13      1.01      1.01      +       =       =    | 1.00 0.00
+rg                28.02  0.058    -0.04±0.14      0.01      0.01      =       -       -    | 0.50 0.50
+grg_def           27.35  0.071    -0.71±0.15     -0.11     -0.11      -       -       -    | 0.50 0.94
+grg_tuned         28.82  0.062    +0.77±0.14      0.15      0.15      +       -       -    | 0.59 0.62
+ql_std_def        28.61  0.058    +0.56±0.14      0.11      0.11      =       -       -    | 0.54 0.30
+ql_std_tuned      28.40  0.058    +0.34±0.14      0.07      0.07      =       -       -    | 0.53 0.48
+ql_rt_def         28.96  0.059    +0.91±0.14      0.18      0.18      +       -       -    | 0.58 0.59
+ql_rt_tuned       28.72  0.059    +0.66±0.14      0.13      0.13      +       -       -    | 0.56 0.51
+ucb_def           28.22  0.058    +0.17±0.13      0.04      0.04      =       -       -    | 0.51 0.51
+ucb_tuned         28.69  0.058    +0.64±0.14      0.13      0.13      +       -       -    | 0.55 0.54
+pg_def            28.42  0.058    +0.37±0.14      0.08      0.08      =       -       -    | 0.53 0.50
+pg_tuned          28.96  0.058    +0.90±0.14      0.17      0.17      +       -       -    | 0.58 0.50
+pm_def            29.33  0.059    +1.28±0.14      0.24      0.24      +       -       -    | 0.62 0.60
+pm_tuned          29.33  0.059    +1.28±0.14      0.24      0.24      +       -       -    | 0.62 0.60
+ap_def            29.32  0.059    +1.26±0.14      0.24      0.24      +       -       -    | 0.62 0.60
+ap_tuned          29.35  0.060    +1.29±0.14      0.24      0.24      +       -       -    | 0.62 0.59
+etc_def           24.78  0.070    -3.28±0.15     -0.57     -0.57      -       -       -    | 0.30 0.89
+etc_tuned         26.74  0.072    -1.31±0.15     -0.22     -0.22      -       -       -    | 0.45 0.95
+swucb_def         28.17  0.058    +0.12±0.13      0.03      0.03      =       -       -    | 0.51 0.50
+swucb_tuned       28.20  0.058    +0.15±0.13      0.04      0.04      =       -       -    | 0.51 0.50
+
+===== H25: n = 100, T = 2500, c = 0.25, credito = alinhado, qualidade oculta = False =====
+exato: aleatorio 59.49 | RLS1 51.00 RLS2 63.32 | mistura 63.32 (q=0.00) | cronograma 65.69 | dinamico de classe 66.41 informado 66.41
+metodo            media     EP  ganho/aleat. capt.alea capt.est.  v.aleat v.estat v.sched | part.braco1 (<n/2, >=n/2)
+rand              59.60  0.073    +0.00±0.17      0.02      0.03      .       -       -    | 0.50 0.50
+static_val        63.32  0.058    +3.72±0.15      0.55      1.00      +       .       -    | 1.00 1.00
+mix_val           63.36  0.058    +3.76±0.15      0.56      1.01      +       =       -    | 1.00 1.00
+sched_val         65.68  0.078    +6.08±0.18      0.89      1.62      +       +       .    | 0.87 0.16
+fixed0            51.00  0.086    -8.60±0.19     -1.23     -2.22      -       -       -    | 0.00 0.00
+fixed1            63.32  0.058    +3.72±0.15      0.55      1.00      +       =       -    | 1.00 1.00
+oracle_class      66.42  0.077    +6.81±0.17      1.00      1.81      +       +       +    | 1.00 0.00
+oracle_inf        66.42  0.077    +6.81±0.17      1.00      1.81      +       +       +    | 1.00 0.00
+rg                59.55  0.073    -0.05±0.17      0.01      0.01      =       -       -    | 0.50 0.50
+grg_def           57.33  0.084    -2.27±0.18     -0.31     -0.56      -       -       -    | 0.44 0.76
+grg_tuned         60.44  0.076    +0.83±0.17      0.14      0.25      +       -       -    | 0.57 0.49
+ql_std_def        59.92  0.077    +0.32±0.17      0.06      0.11      =       -       -    | 0.46 0.42
+ql_std_tuned      59.85  0.075    +0.25±0.17      0.05      0.09      =       -       -    | 0.49 0.46
+ql_rt_def         60.57  0.074    +0.97±0.17      0.16      0.28      +       -       -    | 0.57 0.49
+ql_rt_tuned       60.29  0.073    +0.68±0.17      0.11      0.21      +       -       -    | 0.55 0.49
+ucb_def           59.67  0.072    +0.07±0.17      0.03      0.05      =       -       -    | 0.51 0.50
+ucb_tuned         60.11  0.072    +0.51±0.17      0.09      0.16      =       -       -    | 0.55 0.52
+pg_def            59.89  0.072    +0.29±0.17      0.06      0.10      =       -       -    | 0.52 0.50
+pg_tuned          60.41  0.071    +0.81±0.17      0.13      0.24      +       -       -    | 0.56 0.51
+pm_def            60.90  0.073    +1.30±0.17      0.20      0.37      +       -       -    | 0.61 0.53
+pm_tuned          60.86  0.073    +1.26±0.17      0.20      0.36      +       -       -    | 0.61 0.53
+ap_def            60.89  0.073    +1.29±0.17      0.20      0.36      +       -       -    | 0.61 0.53
+ap_tuned          60.91  0.073    +1.31±0.17      0.20      0.37      +       -       -    | 0.61 0.53
+etc_def           54.60  0.089    -5.00±0.19     -0.71     -1.28      -       -       -    | 0.24 0.58
+etc_tuned         56.55  0.087    -3.05±0.19     -0.43     -0.77      -       -       -    | 0.38 0.73
+swucb_def         59.61  0.073    +0.01±0.17      0.02      0.03      =       -       -    | 0.50 0.50
+swucb_tuned       59.64  0.072    +0.03±0.17      0.02      0.04      =       -       -    | 0.51 0.50
+
+===== H40: n = 100, T = 4000, c = 0.4, credito = alinhado, qualidade oculta = False =====
+exato: aleatorio 82.53 | RLS1 80.02 RLS2 79.54 | mistura 82.65 (q=0.60) | cronograma 91.82 | dinamico de classe 92.18 informado 92.18
+metodo            media     EP  ganho/aleat. capt.alea capt.est.  v.aleat v.estat v.sched | part.braco1 (<n/2, >=n/2)
+rand              82.60  0.070    +0.00±0.16      0.01       nan      .       +       -    | 0.50 0.50
+static_val        80.06  0.096    -2.54±0.20     -0.26       nan      -       .       -    | 0.00 0.00
+mix_val           82.72  0.075    +0.12±0.17      0.02       nan      =       +       -    | 0.40 0.40
+sched_val         91.90  0.066    +9.30±0.16      0.97       nan      +       +       .    | 0.91 0.09
+fixed0            80.06  0.096    -2.54±0.20     -0.26       nan      -       =       -    | 0.00 0.00
+fixed1            79.56  0.048    -3.04±0.14     -0.31       nan      -       =       -    | 1.00 1.00
+oracle_class      92.26  0.064    +9.66±0.16      1.01       nan      +       +       =    | 1.00 0.00
+oracle_inf        92.26  0.064    +9.66±0.16      1.01       nan      +       +       =    | 1.00 0.00
+rg                82.57  0.070    -0.03±0.16      0.00       nan      =       +       -    | 0.50 0.50
+grg_def           80.69  0.079    -1.91±0.17     -0.19       nan      -       =       -    | 0.42 0.57
+grg_tuned         83.84  0.079    +1.24±0.17      0.14       nan      +       +       -    | 0.58 0.46
+ql_std_def        84.76  0.076    +2.16±0.17      0.23       nan      +       +       -    | 0.46 0.36
+ql_std_tuned      84.76  0.076    +2.16±0.17      0.23       nan      +       +       -    | 0.46 0.36
+ql_rt_def         84.48  0.075    +1.88±0.17      0.20       nan      +       +       -    | 0.57 0.43
+ql_rt_tuned       84.48  0.075    +1.88±0.17      0.20       nan      +       +       -    | 0.57 0.43
+ucb_def           82.78  0.070    +0.18±0.16      0.03       nan      =       +       -    | 0.51 0.50
+ucb_tuned         83.14  0.070    +0.53±0.16      0.06       nan      =       +       -    | 0.55 0.50
+pg_def            83.02  0.071    +0.42±0.16      0.05       nan      =       +       -    | 0.52 0.49
+pg_tuned          83.61  0.072    +1.01±0.16      0.11       nan      +       +       -    | 0.56 0.48
+pm_def            85.08  0.077    +2.48±0.17      0.26       nan      +       +       -    | 0.61 0.43
+pm_tuned          85.06  0.077    +2.46±0.17      0.26       nan      +       +       -    | 0.61 0.43
+ap_def            85.03  0.077    +2.43±0.17      0.26       nan      +       +       -    | 0.61 0.43
+ap_tuned          85.10  0.077    +2.50±0.17      0.27       nan      +       +       -    | 0.61 0.43
+etc_def           79.90  0.085    -2.70±0.18     -0.27       nan      -       =       -    | 0.22 0.39
+etc_tuned         79.83  0.078    -2.77±0.17     -0.28       nan      -       =       -    | 0.36 0.55
+swucb_def         82.69  0.070    +0.09±0.16      0.02       nan      =       +       -    | 0.50 0.50
+swucb_tuned       82.74  0.070    +0.14±0.16      0.02       nan      =       +       -    | 0.51 0.50
+
+===== H60: n = 100, T = 6000, c = 0.6, credito = alinhado, qualidade oculta = False =====
+exato: aleatorio 98.03 | RLS1 98.90 RLS2 90.32 | mistura 98.95 (q=0.90) | cronograma 99.91 | dinamico de classe 99.92 informado 99.92
+metodo            media     EP  ganho/aleat. capt.alea capt.est.  v.aleat v.estat v.sched | part.braco1 (<n/2, >=n/2)
+rand              98.10  0.028    +0.00±0.06      0.03       nan      .       -       -    | 0.50 0.50
+static_val        98.94  0.026    +0.84±0.06      0.48       nan      +       .       -    | 0.00 0.00
+mix_val           98.98  0.024    +0.89±0.06      0.50       nan      +       =       -    | 0.10 0.10
+sched_val         99.92  0.006    +1.82±0.05      1.00       nan      +       +       .    | 0.99 0.16
+fixed0            98.94  0.026    +0.84±0.06      0.48       nan      +       =       -    | 0.00 0.00
+fixed1            90.32  0.034    -7.77±0.07     -4.08       nan      -       -       -    | 1.00 1.00
+oracle_class      99.92  0.006    +1.83±0.05      1.00       nan      +       +       =    | 1.00 0.00
+oracle_inf        99.92  0.006    +1.83±0.05      1.00       nan      +       +       =    | 1.00 0.00
+rg                98.08  0.028    -0.02±0.07      0.02       nan      =       -       -    | 0.50 0.50
+grg_def           97.22  0.038    -0.88±0.08     -0.43       nan      -       -       -    | 0.42 0.48
+grg_tuned         98.45  0.027    +0.36±0.06      0.22       nan      =       =       -    | 0.57 0.45
+ql_std_def        98.95  0.023    +0.86±0.06      0.49       nan      +       =       -    | 0.46 0.38
+ql_std_tuned      98.95  0.023    +0.86±0.06      0.49       nan      +       =       -    | 0.46 0.38
+ql_rt_def         98.91  0.023    +0.81±0.06      0.46       nan      +       =       -    | 0.57 0.42
+ql_rt_tuned       98.91  0.023    +0.81±0.06      0.46       nan      +       =       -    | 0.57 0.42
+ucb_def           98.15  0.028    +0.06±0.06      0.06       nan      =       -       -    | 0.51 0.50
+ucb_tuned         98.35  0.027    +0.25±0.06      0.17       nan      =       -       -    | 0.55 0.49
+pg_def            98.31  0.027    +0.22±0.06      0.15       nan      =       -       -    | 0.52 0.48
+pg_tuned          98.60  0.026    +0.51±0.06      0.30       nan      =       =       -    | 0.56 0.43
+pm_def            98.98  0.024    +0.88±0.06      0.50       nan      +       =       -    | 0.61 0.39
+pm_tuned          98.98  0.024    +0.89±0.06      0.50       nan      +       =       -    | 0.61 0.38
+ap_def            98.95  0.024    +0.86±0.06      0.49       nan      +       =       -    | 0.61 0.39
+ap_tuned          98.96  0.024    +0.86±0.06      0.49       nan      +       =       -    | 0.61 0.39
+etc_def           96.45  0.040    -1.65±0.08     -0.84       nan      -       -       -    | 0.22 0.34
+etc_tuned         98.19  0.032    +0.09±0.07      0.08       nan      =       -       -    | 0.06 0.11
+swucb_def         98.12  0.028    +0.02±0.06      0.05       nan      =       -       -    | 0.50 0.50
+swucb_tuned       98.12  0.028    +0.02±0.06      0.05       nan      =       -       -    | 0.50 0.50
+
+===== P25: n = 100, T = 2500, c = 0.25, credito = proxy, qualidade oculta = False =====
+exato: aleatorio 59.49 | RLS1 51.00 RLS2 63.32 | mistura 63.32 (q=0.00) | cronograma 65.69 | dinamico de classe 66.41 informado 66.41
+metodo            media     EP  ganho/aleat. capt.alea capt.est.  v.aleat v.estat v.sched | part.braco1 (<n/2, >=n/2)
+rand              59.60  0.073    +0.00±0.17      0.02      0.03      .       -       -    | 0.50 0.50
+static_val        63.32  0.058    +3.72±0.15      0.55      1.00      +       .       -    | 1.00 1.00
+mix_val           63.36  0.058    +3.76±0.15      0.56      1.01      +       =       -    | 1.00 1.00
+sched_val         65.68  0.078    +6.08±0.18      0.89      1.62      +       +       .    | 0.87 0.16
+fixed0            51.00  0.086    -8.60±0.19     -1.23     -2.22      -       -       -    | 0.00 0.00
+fixed1            63.32  0.058    +3.72±0.15      0.55      1.00      +       =       -    | 1.00 1.00
+oracle_class      66.42  0.077    +6.81±0.17      1.00      1.81      +       +       +    | 1.00 0.00
+oracle_inf        66.42  0.077    +6.81±0.17      1.00      1.81      +       +       +    | 1.00 0.00
+rg                57.48  0.077    -2.12±0.17     -0.29     -0.52      -       -       -    | 0.36 0.41
+grg_def           57.11  0.086    -2.49±0.19     -0.34     -0.62      -       -       -    | 0.43 0.76
+grg_tuned         57.82  0.093    -1.78±0.19     -0.24     -0.44      -       -       -    | 0.43 0.55
+ql_std_def        55.65  0.086    -3.95±0.19     -0.56     -1.00      -       -       -    | 0.16 0.07
+ql_std_tuned      56.95  0.080    -2.65±0.18     -0.37     -0.66      -       -       -    | 0.27 0.21
+ql_rt_def         56.14  0.085    -3.46±0.18     -0.48     -0.88      -       -       -    | 0.24 0.14
+ql_rt_tuned       57.03  0.080    -2.57±0.18     -0.36     -0.64      -       -       -    | 0.27 0.21
+ucb_def           56.73  0.081    -2.87±0.18     -0.40     -0.72      -       -       -    | 0.24 0.16
+ucb_tuned         56.73  0.081    -2.87±0.18     -0.40     -0.72      -       -       -    | 0.24 0.16
+pg_def            55.62  0.085    -3.98±0.18     -0.56     -1.01      -       -       -    | 0.17 0.06
+pg_tuned          57.60  0.081    -2.00±0.18     -0.27     -0.50      -       -       -    | 0.29 0.15
+pm_def            59.17  0.078    -0.43±0.18     -0.05     -0.08      =       -       -    | 0.40 0.20
+pm_tuned          59.30  0.077    -0.31±0.17     -0.03     -0.05      =       -       -    | 0.43 0.31
+ap_def            56.15  0.081    -3.45±0.18     -0.48     -0.87      -       -       -    | 0.23 0.14
+ap_tuned          56.36  0.081    -3.24±0.18     -0.45     -0.82      -       -       -    | 0.24 0.15
+etc_def           52.58  0.088    -7.02±0.19     -1.00     -1.81      -       -       -    | 0.09 0.28
+etc_tuned         53.24  0.088    -6.36±0.19     -0.90     -1.63      -       -       -    | 0.12 0.32
+swucb_def         56.68  0.080    -2.92±0.18     -0.41     -0.73      -       -       -    | 0.24 0.16
+swucb_tuned       57.74  0.078    -1.86±0.18     -0.25     -0.46      -       -       -    | 0.32 0.27
+
+===== P40: n = 100, T = 4000, c = 0.4, credito = proxy, qualidade oculta = False =====
+exato: aleatorio 82.53 | RLS1 80.02 RLS2 79.54 | mistura 82.65 (q=0.60) | cronograma 91.82 | dinamico de classe 92.18 informado 92.18
+metodo            media     EP  ganho/aleat. capt.alea capt.est.  v.aleat v.estat v.sched | part.braco1 (<n/2, >=n/2)
+rand              82.60  0.070    +0.00±0.16      0.01       nan      .       +       -    | 0.50 0.50
+static_val        80.06  0.096    -2.54±0.20     -0.26       nan      -       .       -    | 0.00 0.00
+mix_val           82.72  0.075    +0.12±0.17      0.02       nan      =       +       -    | 0.40 0.40
+sched_val         91.90  0.066    +9.30±0.16      0.97       nan      +       +       .    | 0.91 0.09
+fixed0            80.06  0.096    -2.54±0.20     -0.26       nan      -       =       -    | 0.00 0.00
+fixed1            79.56  0.048    -3.04±0.14     -0.31       nan      -       =       -    | 1.00 1.00
+oracle_class      92.26  0.064    +9.66±0.16      1.01       nan      +       +       =    | 1.00 0.00
+oracle_inf        92.26  0.064    +9.66±0.16      1.01       nan      +       +       =    | 1.00 0.00
+rg                81.54  0.074    -1.06±0.17     -0.10       nan      -       +       -    | 0.36 0.43
+grg_def           79.78  0.076    -2.82±0.17     -0.29       nan      -       =       -    | 0.40 0.60
+grg_tuned         84.67  0.089    +2.07±0.19      0.22       nan      +       +       -    | 0.40 0.26
+ql_std_def        83.26  0.087    +0.66±0.18      0.08       nan      =       +       -    | 0.15 0.10
+ql_std_tuned      83.27  0.086    +0.67±0.18      0.08       nan      =       +       -    | 0.18 0.13
+ql_rt_def         83.27  0.086    +0.67±0.18      0.08       nan      =       +       -    | 0.24 0.15
+ql_rt_tuned       83.37  0.085    +0.77±0.18      0.09       nan      +       +       -    | 0.21 0.14
+ucb_def           83.69  0.083    +1.09±0.18      0.12       nan      +       +       -    | 0.23 0.16
+ucb_tuned         83.69  0.083    +1.09±0.18      0.12       nan      +       +       -    | 0.23 0.16
+pg_def            83.44  0.089    +0.84±0.19      0.09       nan      +       +       -    | 0.16 0.07
+pg_tuned          84.21  0.083    +1.61±0.18      0.17       nan      +       +       -    | 0.29 0.16
+pm_def            86.08  0.080    +3.48±0.18      0.37       nan      +       +       -    | 0.39 0.17
+pm_tuned          86.08  0.080    +3.48±0.18      0.37       nan      +       +       -    | 0.39 0.17
+ap_def            83.69  0.086    +1.09±0.18      0.12       nan      +       +       -    | 0.22 0.14
+ap_tuned          83.83  0.085    +1.23±0.18      0.13       nan      +       +       -    | 0.23 0.14
+etc_def           80.20  0.092    -2.40±0.19     -0.24       nan      -       =       -    | 0.08 0.15
+etc_tuned         80.47  0.090    -2.13±0.19     -0.21       nan      -       =       -    | 0.11 0.19
+swucb_def         83.06  0.080    +0.46±0.17      0.05       nan      =       +       -    | 0.23 0.20
+swucb_tuned       83.32  0.084    +0.72±0.18      0.08       nan      +       +       -    | 0.17 0.11
+
+===== X25: n = 100, T = 2500, c = 0.25, credito = alinhado, qualidade oculta = True =====
+exato: aleatorio 62.49 | RLS1 51.00 RLS2 61.40 | mistura 62.70 (q=0.40) | cronograma 67.13 | dinamico de classe 62.09 informado 71.77
+metodo            media     EP  ganho/aleat. capt.alea capt.est.  v.aleat v.estat v.sched | part.braco1 (<n/2, >=n/2)
+rand              62.66  0.164    +0.00±0.38      0.02       nan      .       +       -    | 0.50 0.50
+static_val        61.52  0.202    -1.14±0.43     -0.10       nan      -       .       -    | 1.00 1.00
+mix_val           62.80  0.174    +0.14±0.39      0.03       nan      =       +       -    | 0.60 0.60
+sched_val         67.23  0.175    +4.57±0.40      0.51       nan      +       +       .    | 0.59 0.21
+fixed0            51.01  0.086   -11.65±0.31     -1.24       nan      -       -       -    | 0.00 0.00
+fixed1            61.52  0.202    -1.14±0.43     -0.10       nan      -       =       -    | 1.00 1.00
+oracle_class      62.23  0.207    -0.43±0.43     -0.03       nan      =       =       -    | 1.00 0.33
+oracle_inf        71.88  0.155    +9.22±0.37      1.01       nan      +       +       +    | 0.50 0.31
+rg                62.73  0.165    +0.07±0.38      0.03       nan      =       +       -    | 0.50 0.50
+grg_def           57.20  0.156    -5.46±0.37     -0.57       nan      -       -       -    | 0.39 0.77
+grg_tuned         64.76  0.171    +2.10±0.39      0.24       nan      +       +       -    | 0.52 0.57
+ql_std_def        64.14  0.158    +1.48±0.37      0.18       nan      +       +       -    | 0.42 0.44
+ql_std_tuned      64.14  0.158    +1.48±0.37      0.18       nan      +       +       -    | 0.42 0.44
+ql_rt_def         65.22  0.169    +2.56±0.39      0.29       nan      +       +       -    | 0.51 0.55
+ql_rt_tuned       65.22  0.169    +2.56±0.39      0.29       nan      +       +       -    | 0.51 0.55
+ucb_def           63.12  0.167    +0.46±0.39      0.07       nan      =       +       -    | 0.51 0.52
+ucb_tuned         64.27  0.170    +1.61±0.39      0.19       nan      +       +       -    | 0.52 0.58
+pg_def            63.40  0.165    +0.74±0.38      0.10       nan      =       +       -    | 0.50 0.51
+pg_tuned          64.31  0.166    +1.65±0.38      0.20       nan      +       +       -    | 0.51 0.54
+pm_def            66.16  0.167    +3.50±0.39      0.40       nan      +       +       -    | 0.50 0.58
+pm_tuned          66.16  0.167    +3.50±0.39      0.40       nan      +       +       -    | 0.50 0.58
+ap_def            66.12  0.167    +3.46±0.39      0.39       nan      +       +       -    | 0.50 0.58
+ap_tuned          66.12  0.167    +3.46±0.39      0.39       nan      +       +       -    | 0.50 0.58
+etc_def           60.60  0.150    -2.06±0.37     -0.20       nan      -       -       -    | 0.21 0.76
+etc_tuned         63.40  0.159    +0.74±0.38      0.10       nan      =       +       -    | 0.32 0.84
+swucb_def         62.87  0.166    +0.21±0.38      0.04       nan      =       +       -    | 0.50 0.50
+swucb_tuned       63.00  0.166    +0.34±0.38      0.05       nan      =       +       -    | 0.51 0.50
+
+===== X40: n = 100, T = 4000, c = 0.4, credito = alinhado, qualidade oculta = True =====
+exato: aleatorio 79.89 | RLS1 80.02 RLS2 72.16 | mistura 83.37 (q=0.85) | cronograma 87.43 | dinamico de classe 76.28 informado 90.73
+metodo            media     EP  ganho/aleat. capt.alea capt.est.  v.aleat v.estat v.sched | part.braco1 (<n/2, >=n/2)
+rand              79.97  0.136    +0.00±0.32      0.01       nan      .       =       -    | 0.50 0.50
+static_val        80.07  0.096    +0.09±0.27      0.02       nan      =       .       -    | 0.00 0.00
+mix_val           83.49  0.107    +3.51±0.29      0.33       nan      +       +       -    | 0.20 0.20
+sched_val         87.52  0.105    +7.55±0.28      0.70       nan      +       +       .    | 0.41 0.03
+fixed0            80.07  0.096    +0.09±0.27      0.02       nan      =       =       -    | 0.00 0.00
+fixed1            72.28  0.182    -7.69±0.37     -0.70       nan      -       -       -    | 1.00 1.00
+oracle_class      76.40  0.198    -3.57±0.40     -0.32       nan      -       -       -    | 1.00 0.21
+oracle_inf        90.83  0.088   +10.85±0.27      1.01       nan      +       +       +    | 0.48 0.13
+rg                80.05  0.137    +0.07±0.32      0.01       nan      =       =       -    | 0.50 0.50
+grg_def           78.71  0.133    -1.26±0.31     -0.11       nan      -       -       -    | 0.40 0.49
+grg_tuned         82.51  0.127    +2.54±0.31      0.24       nan      +       +       -    | 0.46 0.51
+ql_std_def        83.43  0.122    +3.46±0.30      0.33       nan      +       +       -    | 0.41 0.39
+ql_std_tuned      83.43  0.122    +3.46±0.30      0.33       nan      +       +       -    | 0.41 0.39
+ql_rt_def         82.69  0.127    +2.71±0.31      0.26       nan      +       +       -    | 0.49 0.46
+ql_rt_tuned       82.69  0.127    +2.71±0.31      0.26       nan      +       +       -    | 0.49 0.46
+ucb_def           80.30  0.135    +0.33±0.32      0.04       nan      =       =       -    | 0.50 0.51
+ucb_tuned         81.20  0.131    +1.23±0.31      0.12       nan      +       +       -    | 0.51 0.53
+pg_def            80.67  0.134    +0.70±0.31      0.07       nan      =       =       -    | 0.50 0.50
+pg_tuned          81.54  0.130    +1.56±0.31      0.15       nan      +       +       -    | 0.50 0.49
+pm_def            84.62  0.119    +4.65±0.30      0.44       nan      +       +       -    | 0.48 0.43
+pm_tuned          84.62  0.119    +4.65±0.30      0.44       nan      +       +       -    | 0.48 0.43
+ap_def            84.57  0.119    +4.60±0.30      0.43       nan      +       +       -    | 0.48 0.44
+ap_tuned          84.63  0.119    +4.66±0.30      0.44       nan      +       +       -    | 0.48 0.44
+etc_def           82.43  0.111    +2.46±0.29      0.23       nan      +       +       -    | 0.21 0.50
+etc_tuned         82.43  0.111    +2.46±0.29      0.23       nan      +       +       -    | 0.21 0.50
+swucb_def         80.13  0.136    +0.16±0.32      0.02       nan      =       =       -    | 0.50 0.50
+swucb_tuned       80.21  0.136    +0.24±0.32      0.03       nan      =       =       -    | 0.50 0.50
+
+===== S40: n = 100, T = 4000, c = 0.4, credito = alinhado, qualidade oculta = False =====
+exato: aleatorio 60.97 | RLS1 80.02 RLS2 41.00 | mistura 80.02 (q=1.00) | cronograma 80.02 | dinamico de classe 80.02 informado 80.02
+metodo            media     EP  ganho/aleat. capt.alea capt.est.  v.aleat v.estat v.sched | part.braco1 (<n/2, >=n/2)
+rand              61.05  0.095    +0.00±0.22      0.00      0.00      .       -       -    | 0.50 0.50
+static_val        80.06  0.096   +19.02±0.22      1.00      1.00      +       .       =    | 0.00 0.00
+mix_val           80.12  0.097   +19.08±0.22      1.01      1.01      +       =       =    | 0.00 0.00
+sched_val         80.06  0.096   +19.02±0.22      1.00      1.00      +       =       .    | 0.00 0.00
+fixed0            80.06  0.096   +19.02±0.22      1.00      1.00      +       =       =    | 0.00 0.00
+fixed1            41.03  0.077   -20.02±0.20     -1.05     -1.05      -       -       -    | 1.00 1.00
+oracle_class      80.06  0.096   +19.02±0.22      1.00      1.00      +       =       =    | 0.00 0.00
+oracle_inf        80.06  0.096   +19.02±0.22      1.00      1.00      +       =       =    | 0.00 0.00
+rg                61.01  0.094    -0.04±0.22      0.00      0.00      =       -       -    | 0.50 0.50
+grg_def           65.63  0.142    +4.58±0.28      0.24      0.24      +       -       -    | 0.46 0.07
+grg_tuned         67.16  0.133    +6.11±0.27      0.32      0.32      +       -       -    | 0.41 0.10
+ql_std_def        67.31  0.105    +6.26±0.23      0.33      0.33      +       -       -    | 0.35 0.32
+ql_std_tuned      67.31  0.105    +6.26±0.23      0.33      0.33      +       -       -    | 0.35 0.32
+ql_rt_def         65.26  0.101    +4.22±0.23      0.23      0.23      +       -       -    | 0.40 0.37
+ql_rt_tuned       65.26  0.101    +4.22±0.23      0.23      0.23      +       -       -    | 0.40 0.37
+ucb_def           61.49  0.094    +0.44±0.22      0.03      0.03      =       -       -    | 0.49 0.48
+ucb_tuned         63.16  0.097    +2.12±0.22      0.12      0.12      +       -       -    | 0.45 0.43
+pg_def            62.27  0.094    +1.23±0.22      0.07      0.07      +       -       -    | 0.47 0.48
+pg_tuned          64.01  0.096    +2.97±0.22      0.16      0.16      +       -       -    | 0.42 0.43
+pm_def            68.71  0.108    +7.67±0.24      0.41      0.41      +       -       -    | 0.34 0.22
+pm_tuned          68.70  0.108    +7.66±0.24      0.41      0.41      +       -       -    | 0.34 0.22
+ap_def            68.68  0.108    +7.64±0.24      0.40      0.40      +       -       -    | 0.34 0.22
+ap_tuned          68.75  0.108    +7.71±0.24      0.41      0.41      +       -       -    | 0.34 0.22
+etc_def           76.59  0.119   +15.54±0.25      0.82      0.82      +       -       -    | 0.13 0.01
+etc_tuned         79.09  0.104   +18.04±0.23      0.95      0.95      +       -       -    | 0.04 0.00
+swucb_def         61.17  0.094    +0.13±0.22      0.01      0.01      =       -       -    | 0.49 0.50
+swucb_tuned       61.37  0.094    +0.33±0.22      0.02      0.02      =       -       -    | 0.49 0.49
+
+===== N200: n = 200, T = 16000, c = 0.4, credito = alinhado, qualidade oculta = False =====
+exato: aleatorio 82.65 | RLS1 80.28 RLS2 79.67 | mistura 82.81 (q=0.60) | cronograma 93.26 | dinamico de classe 93.47 informado 93.47
+metodo            media     EP  ganho/aleat. capt.alea capt.est.  v.aleat v.estat v.sched | part.braco1 (<n/2, >=n/2)
+rand              82.66  0.051    +0.00±0.12      0.00       nan      .       +       -    | 0.50 0.50
+static_val        80.22  0.074    -2.44±0.15     -0.23       nan      -       .       -    | 0.00 0.00
+mix_val           82.80  0.056    +0.14±0.12      0.01       nan      =       +       -    | 0.40 0.40
+sched_val         93.23  0.051   +10.57±0.12      0.98       nan      +       +       .    | 0.94 0.07
+fixed0            80.22  0.074    -2.44±0.15     -0.23       nan      -       =       -    | 0.00 0.00
+fixed1            79.68  0.034    -2.98±0.10     -0.28       nan      -       =       -    | 1.00 1.00
+oracle_class      93.44  0.050   +10.78±0.12      1.00       nan      +       +       =    | 1.00 0.00
+oracle_inf        93.44  0.050   +10.78±0.12      1.00       nan      +       +       =    | 1.00 0.00
+rg                82.63  0.052    -0.03±0.12     -0.00       nan      =       +       -    | 0.50 0.50
+grg_def           81.63  0.065    -1.03±0.14     -0.09       nan      -       +       -    | 0.44 0.55
+grg_tuned         85.28  0.062    +2.62±0.13      0.24       nan      +       +       -    | 0.62 0.42
+ql_std_def        84.24  0.056    +1.58±0.13      0.15       nan      +       +       -    | 0.52 0.42
+ql_std_tuned      84.24  0.056    +1.58±0.13      0.15       nan      +       +       -    | 0.52 0.42
+ql_rt_def         84.29  0.056    +1.63±0.12      0.15       nan      +       +       -    | 0.56 0.45
+ql_rt_tuned       84.29  0.056    +1.63±0.12      0.15       nan      +       +       -    | 0.56 0.45
+ucb_def           82.77  0.052    +0.11±0.12      0.01       nan      =       +       -    | 0.51 0.50
+ucb_tuned         83.18  0.053    +0.52±0.12      0.05       nan      =       +       -    | 0.54 0.50
+pg_def            83.32  0.053    +0.66±0.12      0.06       nan      +       +       -    | 0.54 0.49
+pg_tuned          84.33  0.055    +1.67±0.12      0.16       nan      +       +       -    | 0.59 0.48
+pm_def            86.22  0.062    +3.56±0.13      0.33       nan      +       +       -    | 0.64 0.40
+pm_tuned          86.22  0.062    +3.56±0.13      0.33       nan      +       +       -    | 0.64 0.40
+ap_def            86.26  0.062    +3.60±0.13      0.33       nan      +       +       -    | 0.64 0.40
+ap_tuned          86.26  0.062    +3.60±0.13      0.33       nan      +       +       -    | 0.64 0.40
+etc_def           80.06  0.069    -2.60±0.14     -0.24       nan      -       =       -    | 0.13 0.24
+etc_tuned         80.17  0.073    -2.49±0.15     -0.23       nan      -       =       -    | 0.03 0.07
+swucb_def         82.64  0.052    -0.02±0.12     -0.00       nan      =       +       -    | 0.50 0.50
+swucb_tuned       82.64  0.052    -0.02±0.12     -0.00       nan      =       +       -    | 0.50 0.50
+
+===== PREVISOES =====
+A1  (97%) OK    o simulador reproduz os valores exatos (aleatorio, bracos fixos, oraculos) a menos de 4 EP + 0,05 em todas as celulas
+        falhas: []
+A2  (70%) OK    o cronograma de uma troca validado no ajuste captura >= 70% (H25) e >= 90% (H40, N200) da folga dinamica sobre a melhor ação única
+        [('H25', 0.765, 0.7), ('H40', 0.977, 0.9), ('N200', 0.982, 0.9)]
+A3  (90%) OK    em H40 e N200 o aleatorio vence a acao unica validada alem da margem
+        [('H40', True, 2.54), ('N200', True, 2.44)]
+B1  (60%) OK    o Random Gradient (tau = 1) esta' em paridade com o aleatorio em H25, H40 e N200
+        [('H25', True, -0.05), ('H40', True, -0.03), ('N200', True, -0.03)]
+B2  (75%) OK    o GRG ajustado vence o aleatorio alem da margem em H25, H40, N200, X25 e X40
+        [('H25', True, 0.83), ('H40', True, 1.24), ('N200', True, 2.62), ('X25', True, 2.1), ('X40', True, 2.54)]
+B3  (85%) OK    o GRG ajustado vence a acao unica validada alem da margem em H40 e N200
+        [('H40', True, 3.78), ('N200', True, 5.06)]
+B4  (65%) FALHOU  o GRG ajustado captura >= 40% da folga exata sobre o aleatorio em H40 e N200
+        [('H40', 0.135), ('N200', 0.243)]
+B5  (80%) OK    em H40 e N200 o cronograma validado vence o GRG ajustado alem da margem
+        [('H40', True, 8.06), ('N200', True, 7.95)]
+B6  (40%) FALHOU  em X25 ou X40 o GRG ajustado vence o cronograma validado alem da margem
+        [('X25', False, -2.47), ('X40', False, -5.01)]
+C1  (70%) FALHOU  em H40 e N200 nenhum dos sete aprendizes padrao (padrao ou ajustado) captura mais de 25% da folga sobre o aleatorio
+        {'H40': (0.266, 'ap_tuned'), 'N200': (0.334, 'ap_tuned')}
+C2  (70%) FALHOU  em H40 pelo menos 4 das 7 familias padrao ajustadas NAO vencem o aleatorio alem da margem
+        2 familias: ['ucb', 'etc']
+C3  (45%) FALHOU  em H40 o UCB de janela deslizante ajustado vence o UCB1 ajustado alem da margem
+        dif = -0.40
+D1  (85%) OK    em H10 nenhum aprendiz vence o cronograma validado alem da margem e nenhum captura >= 80% do ganho estatico sobre o aleatorio
+        vencem: []; maior captura estatica 0.244 (ap_tuned)
+D2  (90%) FALHOU  com o credito proxy (nao-pior) o GRG ajustado nao vence o aleatorio alem da margem e perde >= 2 pontos de ganho contra o credito alinhado (P25 vs H25, P40 vs H40)
+        [('P25', True, 0.83, -1.78), ('P40', False, 1.24, 2.07)]
+D3  (75%) FALHOU  em S40 nenhum aprendiz vence a acao validada alem da margem e o melhor captura <= 70% do ganho estatico sobre o aleatorio
+        vencem: []; maior captura estatica 0.951 (etc_tuned)
+D4  (95%) OK    em H60 (teto) nenhum aprendiz ganha mais de 1,5 ponto sobre o aleatorio
+        maior ganho 0.89 (pm_tuned)
+E1  (65%) OK    a captura do GRG ajustado em N200 e' >= a de H40 menos 0,05
+        N200 0.243; H40 0.135
+
+previsoes confirmadas: 10 de 17; probabilidade esperada: 12.6
