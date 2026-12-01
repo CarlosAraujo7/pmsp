@@ -1,0 +1,11 @@
+PRATICOS = DE estrategias (24 funcoes), DE parametros (24), escalonamento P||Cmax (42 celulas com folga); lab = celulas com qualidade oculta (Entrada 295). Ganho liquido = aprendiz representativo menos o melhor competidor offline do mesmo espaco de acoes.
+       host  n_cells  margin  phi_median  phi_mean  net_mean  net_median  net_beyond  net_below  cells_without_potential  without_potential_net_beyond  cells_with_potential  with_potential_net_beyond  with_potential_net_mean  net_alt_mean
+        lab        8    0.50       3.486     3.151     1.771       1.911           7          0                        1                             0                     7                          7                    2.028        -1.614
+de_strategy       24    0.10       0.000     0.004    -1.683      -0.563           4         15                       24                             4                     0                          0                      NaN        -0.907
+      de_pc       24    0.10       0.000     0.143     0.016       0.000           7          3                       19                             5                     5                          2                    0.088        -0.112
+      sched       42    0.05       0.001     0.026    -0.071      -0.053           1         23                       30                             0                    12                          1                   -0.064        -0.076
+
+tres hospedeiros praticos (90 celulas): sem potencial (abaixo de uma margem) 73 celulas, com o aprendiz representativo alem da margem em 9 (12.3%); com potencial (pelo menos uma margem) 17 celulas, alem da margem em 3 (17.6%)
+controle de parametros (24 funcoes): Spearman(potencial, ganho liquido do SHADE sobre a distribuicao estatica) = +0.250
+
+REANALISE DESCRITIVA, sem previsoes registradas (as correlacoes entre hospedeiros seriam artefato: termos compartilhados e confundimento por hospedeiro). O potencial de DE e escalonamento e' um limite inferior proxy; nao inclui o erro de validacao do competidor offline nem a diversidade de parametros.

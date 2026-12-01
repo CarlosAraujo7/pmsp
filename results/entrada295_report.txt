@@ -1,0 +1,54 @@
+pareamento com o hospedeiro congelado (RLS_1 fixo e oraculo informado, repeticao a repeticao): X25: True; X40: True; XN200: True; X400: True; X800: True; X1600: True
+celula     n  aleat. cronogr. melhor gen.  Thompson   miope  oraculo |  Th-cron.  (+-IC90) | cap.cron. cap.gen. cap.Th. efic.Th. falta
+X10      100   32.50    38.69       36.87     39.38   39.70    41.49 |     +0.69      0.11 |     0.689    0.487   0.765    0.246  2.11
+X25      100   62.49    67.23       66.16     69.23   69.45    71.77 |     +2.00      0.13 |     0.511    0.396   0.726    0.441  2.54
+X40      100   79.89    87.52       84.63     88.63   88.87    90.73 |     +1.11      0.13 |     0.704    0.438   0.806    0.345  2.10
+X60      100   92.91    99.34       98.22     99.31   99.45    99.61 |     -0.03      0.04 |     0.960    0.793   0.956   -0.101  0.29
+XN200    200   79.93    87.92       85.40     89.74   89.37    91.25 |     +1.82      0.10 |     0.705    0.483   0.866    0.546  1.51
+X400     400   79.90    87.83       85.94     90.29   89.50    91.53 |     +2.47      0.17 |     0.682    0.520   0.894    0.666  1.24
+X800     800   79.87    88.04       87.47     90.85   89.95    91.68 |     +2.81      0.19 |     0.692    0.643   0.930    0.772  0.83
+X1600   1600   79.85    88.04       86.99     91.35   89.91    91.76 |     +3.31      0.16 |     0.688    0.599   0.965    0.889  0.41
+
+robustez (previa mal especificada e grade fina, sem os valores verdadeiros no suporte):
+  X40   thompson_ideal    media   88.63 | menos o cronograma  +1.11 +- 0.13 | captura 0.806
+  X40   myopic_ideal      media   88.87 | menos o cronograma  +1.35 +- 0.06 | captura 0.829
+  X40   thompson_misspec  media   88.45 | menos o cronograma  +0.93 +- 0.13 | captura 0.790
+  X40   myopic_misspec    media   87.25 | menos o cronograma  -0.27 +- 0.09 | captura 0.679
+  X40   thompson_fine     media   88.48 | menos o cronograma  +0.96 +- 0.13 | captura 0.793
+  X40   myopic_fine       media   87.89 | menos o cronograma  +0.37 +- 0.08 | captura 0.738
+  X400  thompson_ideal    media   90.29 | menos o cronograma  +2.47 +- 0.17 | captura 0.894
+  X400  myopic_ideal      media   89.50 | menos o cronograma  +1.67 +- 0.14 | captura 0.825
+  X400  thompson_misspec  media   90.09 | menos o cronograma  +2.26 +- 0.17 | captura 0.876
+  X400  myopic_misspec    media   87.72 | menos o cronograma  -0.11 +- 0.20 | captura 0.672
+  X400  thompson_fine     media   90.08 | menos o cronograma  +2.25 +- 0.17 | captura 0.875
+  X400  myopic_fine       media   88.47 | menos o cronograma  +0.64 +- 0.18 | captura 0.737
+
+===== PREVISOES =====
+B1  (90%) OK    em X40 o Thompson (previa ideal) passa o cronograma validado alem da margem (limite inferior do IC90 pareado > 0,5)
+        +1.11+-0.13
+B2  (85%) OK    em X40 o Bayes-miope (previa ideal) passa o cronograma validado alem da margem
+        +1.35+-0.06
+B3  (85%) OK    em XN200, X400 e X800 o Thompson passa o cronograma validado alem da margem nas tres
+        XN200 +1.82+-0.10; X400 +2.47+-0.17; X800 +2.81+-0.19
+B4  (85%) OK    em X1600 o Thompson passa o cronograma validado alem da margem
+        +3.31+-0.16
+B5  (75%) OK    a captura da folga informada pelo Thompson em X800 e' pelo menos 0,85
+        0.930
+B6  (65%) OK    a falta do Thompson para o oraculo informado exato diminui monotonicamente com n (X40, XN200, X400, X800, X1600)
+        2.10, 1.51, 1.24, 0.83, 0.41
+B7  (65%) OK    com a grade fina (suporte desconhecido) o Thompson passa o cronograma alem da margem em X40 e em X400
+        X40 +0.96+-0.13; X400 +2.25+-0.17
+B8  (60%) OK    com a previa mal especificada o Thompson passa o cronograma alem da margem em X40
+        +0.93+-0.13
+B9  (55%) FALHOU  a eficiencia do Thompson em X10 (c = 0,10) e' pelo menos 0,15 menor que em X40 (c = 0,40): a informacao limita o horizonte curto
+        X10 0.246, X40 0.345
+B10 (60%) OK    em X10 o Thompson passa o cronograma validado alem da margem
+        +0.69+-0.11
+B11 (85%) OK    em cada uma das sete celulas com qualidade oculta e folga (todas menos X60) a media do Thompson supera a do melhor aprendiz generico gravado
+        X10 39.38 contra pm_def 36.87; X25 69.23 contra pm_def 66.16; X40 88.63 contra ap_tuned 84.63; XN200 89.74 contra pm_def 85.40; X400 90.29 contra ap_tuned 85.94; X800 90.85 contra ap_tuned 87.47; X1600 91.35 contra ap_def 86.99
+B12 (80%) OK    em X800 o Thompson passa o Bayes-miope em pelo menos 0,3 ponto
+        +0.91+-0.23
+B13 (65%) OK    em X60 (perto do teto; folga exata de 0,3 ponto) o Thompson fica dentro da margem do cronograma validado (IC90 dentro de +-0,5)
+        -0.03+-0.04
+
+previsoes confirmadas: 12 de 13; probabilidade esperada: 9.6

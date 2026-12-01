@@ -1,0 +1,3 @@
+217553197c0952ed7b3a00832fb3f313 *analysis/report_entrada296_potential_audit.py
+8df82434c4d9ec877bdd31f58c1c96c2 *tests/test_potential_audit_entrada296.py
+a32dc750ed80dcd8bf6f115df4e87d7e *tests/test_lo_proposition_entrada295.py

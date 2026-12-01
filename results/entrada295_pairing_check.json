@@ -1,0 +1,31 @@
+{
+ "X25": {
+  "fixed0_equal": true,
+  "nrep_checked": 2000,
+  "oracle_equal": true
+ },
+ "X40": {
+  "fixed0_equal": true,
+  "nrep_checked": 2000,
+  "oracle_equal": true
+ },
+ "XN200": {
+  "fixed0_equal": true,
+  "nrep_checked": 2000,
+  "oracle_equal": true
+ },
+ "X400": {
+  "fixed0_equal": true,
+  "nrep_checked": 2000,
+  "oracle_equal": true
+ },
+ "X800": {
+  "fixed0_equal": true,
+  "nrep_checked": 2000,
+  "oracle_equal": true
+ },
+ "X1600": {
+  "fixed0_equal": true,
+  "nrep_checked": 2000
+ }
+}

@@ -175,3 +175,7 @@ cec/cec2027_v9*.pdf
 cec/cec2027_v9_anon.tex
 cec/cec_v9.build.log
 results/entrada292_lo_runs_*.npz
+
+# --- Entrada 295 (laboratorio com aprendiz com estrutura): niveis finais por execucao (regeneraveis pelo pipeline)
+results/entrada295_lo_runs_*.npz
+results/entrada295_lo_bayes_runs_*.npz

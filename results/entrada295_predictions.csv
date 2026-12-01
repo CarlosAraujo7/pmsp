@@ -1,0 +1,14 @@
+id,prob,text,ok,detail
+B1,0.9,"em X40 o Thompson (previa ideal) passa o cronograma validado alem da margem (limite inferior do IC90 pareado > 0,5)",1,+1.11+-0.13
+B2,0.85,em X40 o Bayes-miope (previa ideal) passa o cronograma validado alem da margem,1,+1.35+-0.06
+B3,0.85,"em XN200, X400 e X800 o Thompson passa o cronograma validado alem da margem nas tres",1,XN200 +1.82+-0.10; X400 +2.47+-0.17; X800 +2.81+-0.19
+B4,0.85,em X1600 o Thompson passa o cronograma validado alem da margem,1,+3.31+-0.16
+B5,0.75,"a captura da folga informada pelo Thompson em X800 e' pelo menos 0,85",1,0.930
+B6,0.65,"a falta do Thompson para o oraculo informado exato diminui monotonicamente com n (X40, XN200, X400, X800, X1600)",1,"2.10, 1.51, 1.24, 0.83, 0.41"
+B7,0.65,com a grade fina (suporte desconhecido) o Thompson passa o cronograma alem da margem em X40 e em X400,1,X40 +0.96+-0.13; X400 +2.25+-0.17
+B8,0.6,com a previa mal especificada o Thompson passa o cronograma alem da margem em X40,1,+0.93+-0.13
+B9,0.55,"a eficiencia do Thompson em X10 (c = 0,10) e' pelo menos 0,15 menor que em X40 (c = 0,40): a informacao limita o horizonte curto",0,"X10 0.246, X40 0.345"
+B10,0.6,em X10 o Thompson passa o cronograma validado alem da margem,1,+0.69+-0.11
+B11,0.85,em cada uma das sete celulas com qualidade oculta e folga (todas menos X60) a media do Thompson supera a do melhor aprendiz generico gravado,1,X10 39.38 contra pm_def 36.87; X25 69.23 contra pm_def 66.16; X40 88.63 contra ap_tuned 84.63; XN200 89.74 contra pm_def 85.40; X400 90.29 contra ap_tuned 85.94; X800 90.85 contra ap_tuned 87.47; X1600 91.35 contra ap_def 86.99
+B12,0.8,"em X800 o Thompson passa o Bayes-miope em pelo menos 0,3 ponto",1,+0.91+-0.23
+B13,0.65,"em X60 (perto do teto; folga exata de 0,3 ponto) o Thompson fica dentro da margem do cronograma validado (IC90 dentro de +-0,5)",1,-0.03+-0.04

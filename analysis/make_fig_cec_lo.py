@@ -59,7 +59,7 @@ a.set_title("(a) $n=100$, $T=0.4n^2$", loc="left", fontsize=7)
 ns = [100, 200, 400, 800, 1600]
 P16 = pd.read_csv(R / "entrada292c_premium.csv")
 for cells, ls, tag in ((["H40", "N200", "H400", "H800"], "-", "homog."), (["X40", "XN200", "X400", "X800", "X1600"], "--", "hidden $q$")):
-    for m, col, nm in (("sched_val", "#1f77b4", "validated schedule"), ("grg_tuned", "#2ca02c", "GRG (tuned)"), (None, "#d95f02", "PM / AP (best)")):
+    for m, col, nm in (("sched_val", "#1f77b4", "validated schedule"), ("grg_tuned", "#2ca02c", "GRG (tuned)"), (None, "#d95f02", "PM/AP (best)")):
         ys_ = []
         for cc in cells:
             if cc == "X1600":
@@ -78,19 +78,19 @@ for cells, ls, tag in ((["H40", "N200", "H400", "H800"], "-", "homog."), (["X40"
                 ys_.append(max(row(S, cc, k)["cap_rand"] for k in ("pm_def", "pm_tuned", "ap_def", "ap_tuned")))
             else:
                 ys_.append(row(S, cc, m)["cap_rand"])
-        b.plot(ns[:len(ys_)], ys_, ls, color=col, marker="o", ms=2.4, lw=0.9, label=f"{nm}, {tag}")
+        b.plot(ns[:len(ys_)], ys_, ls, color=col, marker="o", ms=2.4, lw=0.9, label=nm if ls == "-" else None)   # one legend entry per method; the line style is explained in the title
 b.set_xscale("log", base=2)
 b.set_xticks(ns)
 b.set_xticklabels([str(n) for n in ns])
-b.set_ylim(-0.30, 1.05)
+b.set_ylim(-0.16, 1.05)
 b.set_xlabel("size $n$ (information per run grows)")
 b.set_ylabel("capture of the exact headroom")
-b.legend(fontsize=4.3, frameon=False, loc="lower center", ncol=2, handlelength=1.6, labelspacing=0.2, columnspacing=0.8, borderaxespad=0.1)
+b.legend(fontsize=4.6, frameon=False, loc="lower center", ncol=3, handlelength=1.4, labelspacing=0.2, columnspacing=0.7, borderaxespad=0.1)
 b.set_title("(b) solid: homogeneous, dashed: hidden $q$", loc="left", fontsize=5.6)
 
 # (c) deslocamento
 cells = ["SQ05", "SQ2"]
-labs = ["random", "action", "mixture", "schedule", "best learner", "optimum"]
+labs = ["random", "action", "mixture", "schedule", "learner", "optimum"]
 w = 0.13
 cols = ["0.55", "#1f77b4", "#6baed6", "#08519c", "#d95f02", "black"]
 for i, cc in enumerate(cells):
@@ -101,9 +101,9 @@ for i, cc in enumerate(cells):
         c.bar(i + (j - 2.5) * w, v, w, color=col, lw=0, label=labs[j] if i == 0 else None)
 c.set_xticks([0, 1])
 c.set_xticklabels(["SQ05 ($q=0.5$)", "SQ2 ($q=2$)"])
-c.set_ylim(55, 112)
+c.set_ylim(55, 116)
 c.set_ylabel("level reached (\\% of $n$)")
-c.legend(fontsize=4.6, frameon=False, ncol=3, loc="upper center", handlelength=0.9, labelspacing=0.2, columnspacing=0.7, borderaxespad=0.1)
+c.legend(fontsize=4.6, frameon=False, ncol=3, loc="upper center", handlelength=0.9, labelspacing=0.2, columnspacing=0.6, borderaxespad=0.1)
 c.set_title("(c) knowledge from $q=1$, transferred", loc="left", fontsize=5.6)
 fig.savefig(ROOT / "cec" / "fig_cec_lo.pdf", bbox_inches="tight")
 print("cec/fig_cec_lo.pdf written")
