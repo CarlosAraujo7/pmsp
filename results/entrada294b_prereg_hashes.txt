@@ -1,0 +1,2 @@
+e59a45f28a038d8cd9c135976066bfa1 *analysis/report_entrada294b_potential.py
+7faab0c695d1ef9e22c5a9d48c18f608 *tests/test_de_pc_potential_entrada294b.py

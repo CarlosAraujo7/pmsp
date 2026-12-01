@@ -1,0 +1,29 @@
+metodo      ganho medio  mediana  #>=+0,1  #<=-0,1  p posto
+val_single        0.685    0.011        6        1   0.0052
+sched_val         0.739    0.022        8        0   0.0010
+val_dist          0.811    0.014       10        1   0.0018
+jde               0.411    0.011       10        1   0.0125
+jade              0.699    0.091       12        3   0.0086
+shade             0.827    0.081       12        0   0.0010
+
+diferencas por funcao (ganho do metodo menos o da referencia):
+val_dist  contra val_single media  +0.126 mediana  +0.000 | a favor de val_dist (>=0,1):  5; a favor de val_single:  3 | posto p = 0.2213
+shade     contra val_dist   media  +0.016 mediana  +0.000 | a favor de shade (>=0,1):  7; a favor de val_dist:  3 | posto p = 0.4802
+jade      contra val_dist   media  -0.112 mediana  +0.000 | a favor de jade (>=0,1):  4; a favor de val_dist:  6 | posto p = 0.1981
+jde       contra val_dist   media  -0.400 mediana  +0.000 | a favor de jde (>=0,1):  2; a favor de val_dist:  7 | posto p = 0.0303
+shade     contra val_single media  +0.143 mediana  +0.000 | a favor de shade (>=0,1):  6; a favor de val_single:  2 | posto p = 0.2604
+funcoes em que o SHADE passou o par validado em >= 0,25 decada na Entrada 294: [15, 16, 19, 21, 23, 24]; val_dist menos par validado nelas: f15 +0.18, f16 +1.62, f19 -0.05, f21 +1.66, f23 +0.71, f24 +0.06
+
+===== PREVISOES =====
+O1  (60%) OK    o ganho medio da distribuicao estatica validada passa o do par validado em pelo menos 0,10 decada
+        +0.126
+O2  (65%) OK    o ganho medio do SHADE passa o da distribuicao estatica validada em menos de 0,10 decada (a adaptacao soma menos de 0,1 alem da diversidade)
+        +0.016
+O3  (45%) OK    em pelo menos 6 das 24 funcoes o SHADE passa a distribuicao estatica validada em pelo menos 0,1 decada
+        7 funcoes
+O4  (60%) OK    o ganho medio do JADE nao passa o da distribuicao estatica validada em 0,10 decada ou mais
+        -0.112
+O5  (50%) OK    em pelo menos 4 das funcoes em que o SHADE passou o par validado em >= 0,25 decada (conjunto definido pelos dados da Entrada 294, post hoc), a distribuicao estatica validada tambem passa o par validado em >= 0,1
+        4 de 6
+
+previsoes confirmadas: 5 de 5; probabilidade esperada: 2.8

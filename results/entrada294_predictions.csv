@@ -1,0 +1,12 @@
+id,prob,text,ok,detail
+N1,0.75,"o ganho medio do par estatico validado sobre o controle aleatorio sobre a grade e' pelo menos +0,20 decada",1,+0.685
+N2,0.55,"o ganho medio do cronograma validado passa o do par validado em pelo menos 0,05 decada",1,+0.054
+N3,0.45,"em pelo menos 6 das 24 funcoes o cronograma validado passa o par validado em pelo menos 0,1 decada",0,2 funcoes
+N4,0.75,"o ganho medio do SHADE sobre o controle aleatorio e' pelo menos +0,20 decada",1,+0.827
+N5,0.4,"o ganho medio do SHADE passa o do par validado em pelo menos 0,10 decada",1,+0.143
+N6,0.25,"o ganho medio do SHADE passa o do cronograma validado em pelo menos 0,10 decada",0,+0.088
+N7,0.55,"em pelo menos 6 das 24 funcoes o SHADE passa o par validado em pelo menos 0,1 decada",1,6 funcoes
+N8,0.4,"a correlacao de Spearman entre a folga dinamica do ajuste e (ganho medio das tres regras adaptativas menos o do par validado) no teste e' pelo menos +0,30",0,+0.123
+N9,0.6,"o ganho medio do SHADE e' pelo menos o do JADE menos 0,05 decada",1,SHADE +0.827 contra JADE +0.699
+N10,0.65,o ganho medio do jDE e' menor que o do SHADE,1,jDE +0.411 contra SHADE +0.827
+N11,0.6,"o ganho medio do controle aleatorio continuo e' de no maximo 0,30 decada em valor absoluto",1,-0.202

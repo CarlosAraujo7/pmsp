@@ -1,0 +1,16 @@
+potencial no ajuste: P_het media -0.020 (mediana +0.000; >= 0,1 em 2 funcoes); P_dyn media +0.074 (5 funcoes >= 0,1); Phi >= 0,1 em 5 funcoes; funcoes com Phi < 0,1: 19
+jde    menos par validado: media -0.274; nas funcoes de Phi < 0,1: media -0.268, >= 0,1 em 2; nas de Phi >= 0,1: media -0.298, >= 0,1 em 2
+jade   menos par validado: media +0.014; nas funcoes de Phi < 0,1: media -0.023, >= 0,1 em 4; nas de Phi >= 0,1: media +0.156, >= 0,1 em 2
+shade  menos par validado: media +0.143; nas funcoes de Phi < 0,1: media +0.090, >= 0,1 em 4; nas de Phi >= 0,1: media +0.343, >= 0,1 em 2
+
+===== PREVISOES (potencial) =====
+N12 (80%) FALHOU  nenhuma das tres regras adaptativas (jDE, JADE, SHADE) tem ganho medio pelo menos 0,10 decada acima do par validado
+        jde -0.274; jade +0.014; shade +0.143
+N13 (70%) OK    nas funcoes de Phi < 0,1 do ajuste, o SHADE passa o par validado em pelo menos 0,1 decada em no maximo 25% delas
+        4 de 19
+N14 (60%) OK    a correlacao de Spearman entre o potencial Phi do ajuste e (SHADE menos par validado) no teste e' pelo menos +0,20
+        +0.399
+N15 (70%) FALHOU  o SHADE passa o par validado por mais do que Phi + 0,15 decada em no maximo 3 das 24 funcoes (o potencial limita o ganho)
+        5 funcoes
+
+previsoes confirmadas: 2 de 4; probabilidade esperada: 2.8

@@ -1,0 +1,51 @@
+metodo       ganho medio  mediana  #>=+0,1  #<=-0,1  p posto
+randc             -0.202    0.000        2        8   0.1337
+default           -0.191    0.000        4        5   0.8753
+val_single         0.685    0.011        6        1   0.0052
+mix_val            0.788    0.015        8        0   0.0010
+sched_val          0.739    0.022        8        0   0.0010
+jde                0.411    0.011       10        1   0.0125
+jade               0.699    0.091       12        3   0.0086
+shade              0.827    0.081       12        0   0.0010
+
+diferencas por funcao (ganho do metodo menos o da referencia):
+mix_val    contra val_single media  +0.103 mediana  +0.000 | a favor de mix_val (>=0,1):  2; a favor de val_single:  0 | posto p = 0.1159
+sched_val  contra val_single media  +0.054 mediana  +0.000 | a favor de sched_val (>=0,1):  2; a favor de val_single:  1 | posto p = 0.1614
+jde        contra val_single media  -0.274 mediana  +0.000 | a favor de jde (>=0,1):  4; a favor de val_single:  5 | posto p = 0.2477
+jade       contra val_single media  +0.014 mediana  +0.000 | a favor de jade (>=0,1):  6; a favor de val_single:  4 | posto p = 0.7007
+shade      contra val_single media  +0.143 mediana  +0.000 | a favor de shade (>=0,1):  6; a favor de val_single:  2 | posto p = 0.2604
+jde        contra sched_val  media  -0.328 mediana  +0.000 | a favor de jde (>=0,1):  1; a favor de sched_val:  6 | posto p = 0.0619
+jade       contra sched_val  media  -0.040 mediana  +0.000 | a favor de jade (>=0,1):  4; a favor de sched_val:  5 | posto p = 0.4328
+shade      contra sched_val  media  +0.088 mediana  +0.000 | a favor de shade (>=0,1):  6; a favor de sched_val:  2 | posto p = 0.3270
+
+pares validados por funcao (indice na grade 0-11; 5 = padrao 0,5/0,9): {0: 3, 2: 3, 3: 3, 4: 3, 5: 10, 8: 1, 11: 1}
+hiperparametro escolhido de jde: {0.05: 11, 0.1: 2, 0.2: 11}
+hiperparametro escolhido de jade: {0.05: 8, 0.1: 8, 0.3: 8}
+hiperparametro escolhido de shade: {5: 20, 20: 2, 100: 2}
+folga dinamica no ajuste (decadas): media 0.074, mediana 0.000, funcoes com >= 0,1: 5
+
+===== PREVISOES =====
+N1  (75%) OK    o ganho medio do par estatico validado sobre o controle aleatorio sobre a grade e' pelo menos +0,20 decada
+        +0.685
+N2  (55%) OK    o ganho medio do cronograma validado passa o do par validado em pelo menos 0,05 decada
+        +0.054
+N3  (45%) FALHOU  em pelo menos 6 das 24 funcoes o cronograma validado passa o par validado em pelo menos 0,1 decada
+        2 funcoes
+N4  (75%) OK    o ganho medio do SHADE sobre o controle aleatorio e' pelo menos +0,20 decada
+        +0.827
+N5  (40%) OK    o ganho medio do SHADE passa o do par validado em pelo menos 0,10 decada
+        +0.143
+N6  (25%) FALHOU  o ganho medio do SHADE passa o do cronograma validado em pelo menos 0,10 decada
+        +0.088
+N7  (55%) OK    em pelo menos 6 das 24 funcoes o SHADE passa o par validado em pelo menos 0,1 decada
+        6 funcoes
+N8  (40%) FALHOU  a correlacao de Spearman entre a folga dinamica do ajuste e (ganho medio das tres regras adaptativas menos o do par validado) no teste e' pelo menos +0,30
+        +0.123
+N9  (60%) OK    o ganho medio do SHADE e' pelo menos o do JADE menos 0,05 decada
+        SHADE +0.827 contra JADE +0.699
+N10 (65%) OK    o ganho medio do jDE e' menor que o do SHADE
+        jDE +0.411 contra SHADE +0.827
+N11 (60%) OK    o ganho medio do controle aleatorio continuo e' de no maximo 0,30 decada em valor absoluto
+        -0.202
+
+previsoes confirmadas: 8 de 11; probabilidade esperada: 6.0

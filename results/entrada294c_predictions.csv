@@ -1,0 +1,6 @@
+id,prob,text,ok,detail
+O1,0.6,"o ganho medio da distribuicao estatica validada passa o do par validado em pelo menos 0,10 decada",1,+0.126
+O2,0.65,"o ganho medio do SHADE passa o da distribuicao estatica validada em menos de 0,10 decada (a adaptacao soma menos de 0,1 alem da diversidade)",1,+0.016
+O3,0.45,"em pelo menos 6 das 24 funcoes o SHADE passa a distribuicao estatica validada em pelo menos 0,1 decada",1,7 funcoes
+O4,0.6,"o ganho medio do JADE nao passa o da distribuicao estatica validada em 0,10 decada ou mais",1,-0.112
+O5,0.5,"em pelo menos 4 das funcoes em que o SHADE passou o par validado em >= 0,25 decada (conjunto definido pelos dados da Entrada 294, post hoc), a distribuicao estatica validada tambem passa o par validado em >= 0,1",1,4 de 6

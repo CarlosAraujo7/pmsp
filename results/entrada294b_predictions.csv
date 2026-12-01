@@ -1,0 +1,5 @@
+id,prob,text,ok,detail
+N12,0.8,"nenhuma das tres regras adaptativas (jDE, JADE, SHADE) tem ganho medio pelo menos 0,10 decada acima do par validado",0,jde -0.274; jade +0.014; shade +0.143
+N13,0.7,"nas funcoes de Phi < 0,1 do ajuste, o SHADE passa o par validado em pelo menos 0,1 decada em no maximo 25% delas",1,4 de 19
+N14,0.6,"a correlacao de Spearman entre o potencial Phi do ajuste e (SHADE menos par validado) no teste e' pelo menos +0,20",1,+0.399
+N15,0.7,"o SHADE passa o par validado por mais do que Phi + 0,15 decada em no maximo 3 das 24 funcoes (o potencial limita o ganho)",0,5 funcoes
