@@ -179,3 +179,16 @@ results/entrada292_lo_runs_*.npz
 # --- Entrada 295 (laboratorio com aprendiz com estrutura): niveis finais por execucao (regeneraveis pelo pipeline)
 results/entrada295_lo_runs_*.npz
 results/entrada295_lo_bayes_runs_*.npz
+
+# --- scratch of the exploratory probe pilot (Dec 2026), regenerable
+results/_scratch_probe/
+
+# --- v10 draft of the paper: build products (the sources cec2027_v10.tex and tab_*.tex are tracked)
+cec/cec2027_v10*.aux
+cec/cec2027_v10*.bbl
+cec/cec2027_v10*.blg
+cec/cec2027_v10*.log
+cec/cec2027_v10*.out
+cec/cec2027_v10*.pdf
+cec/cec2027_v10_anon.tex
+cec/cec_v10.build.log
