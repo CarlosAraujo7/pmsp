@@ -1,0 +1,15 @@
+id,text,belief,value,ok
+C1,"acuracia de classe no teste >= 0,60",0.9,0.8152777777777778,True
+C2,"ganho liquido do Bayes sobre o compromisso agrupado >= 0,10 decada e p < 0,05 (postos sinalizados)",0.85,0.6098344997572127,True
+C3,"eficiencia do Bayes >= 0,60",0.8,0.9920968855803647,True
+C4,o ganho do Bayes sobre o controle aleatorio supera o da estrategia agrupada unica sem sonda (arm0),0.75,0.1819977854232646,True
+C5,"o Bayes passa o melhor dos 14 aprendizes genericos por >= 0,5 decada",0.85,0.9064034000933884,True
+C6,"o Bayes fica >= 0,2 decada abaixo do cronograma validado por funcao (rotulo conhecido)",0.65,0.6108342819876402,True
+C7,"Spearman(potencial do ajuste, ganho liquido no teste) >= 0,50",0.75,0.8209477104039199,True
+C8,"onde o potencial do ajuste e' < 0,1 decada, |ganho liquido| < 0,1 em >= 75% das funcoes",0.75,0.8823529411764706,True
+C9,"LOFO (funcao nunca vista): ganho liquido do Bayes sobre o compromisso agrupado < 0,1 decada",0.85,0.019114044629741905,True
+C10,LOFO: o ganho liquido e' negativo (pior que o compromisso agrupado),0.7,0.019114044629741905,False
+C11,"a eficiencia do Bayes passa a do aprendiz sem classe (ridge direto) por >= 0,20",0.85,0.42249897409290404,True
+C12,"a sonda que explora (mix) tem eficiencia maior que a fixa por >= 0,10",0.5,0.04949414956737441,False
+C13,"o potencial do rotulo no teste (pooled - label) e' >= 0,25 decada",0.85,0.614692484797457,True
+C14,"custo da sonda: o ganho do compromisso agrupado fica a no maximo 0,3 decada do da estrategia agrupada unica sem sonda",0.75,0.4278367143339482,False

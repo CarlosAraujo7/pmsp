@@ -1,0 +1,11 @@
+id,text,belief,value,ok
+D1,"sonda que explora: ganho liquido sobre o compromisso agrupado >= 0,10 decada e p < 0,05 (postos sinalizados)",0.85,0.5446183614792416,True
+D2,"sonda que explora: eficiencia >= 0,60",0.8,0.9911581329378714,True
+D3,"sonda fixa: ganho liquido sobre o compromisso agrupado >= 0,10 decada e p < 0,05",0.85,0.5209862549319114,True
+D4,"sonda fixa: eficiencia >= 0,60",0.8,0.8707841838953608,True
+D5,"sonda fixa: o Bayes passa a estrategia agrupada unica (arm0, sem sonda) por >= 0,30 decada, p < 0,05 (unidade: a funcao)",0.7,0.586958858705742,True
+D6,"o ganho do Bayes de sonda fixa passa o da sonda que explora por >= 0,20 decada",0.8,0.3302127588075724,True
+D7,"o Bayes de sonda fixa fica no maximo 0,20 decada abaixo da estrategia validada por funcao (que conhece o rotulo)",0.7,0.00672874812133073,True
+D8,"acuracia de classe da sonda fixa >= 0,70",0.8,0.8680555555555555,True
+D9,"f8, f9 e f12 carregam pelo menos 70% do potencial medio da sonda fixa",0.75,0.32409179972160496,False
+D10,"a sonda que explora passa a estrategia agrupada unica por menos de 0,30 decada",0.75,0.25674609989816966,True
