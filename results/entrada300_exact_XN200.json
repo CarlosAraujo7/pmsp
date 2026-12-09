@@ -1,0 +1,20 @@
+{
+ "cell": "XN200",
+ "n": 200,
+ "T": 16000,
+ "sched": 87.93286286058952,
+ "informed": 91.250116564201,
+ "class_myopic": 76.58170171359225,
+ "bstar": 90.58447813798723,
+ "bstar_seconds": 369.8739049434662,
+ "ti_schedule": 89.75669817984297,
+ "ti_schedule_start": 87.93114794588354,
+ "ti_schedule_iters": 300,
+ "ti_schedule_seconds": 1610.3966925144196,
+ "ti_class_myopic": 89.75481610372783,
+ "ti_class_myopic_start": 76.58170171359225,
+ "ti_class_myopic_iters": 300,
+ "ti_class_myopic_seconds": 1432.2147510051727,
+ "ti": 89.75669817984297,
+ "ti_from": "schedule"
+}

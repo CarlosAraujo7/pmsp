@@ -1,0 +1,8 @@
+{
+ "cell": "X400",
+ "best_schedule": 88.12731840574945,
+ "best_switch": 11200,
+ "validated_switch": 12800,
+ "validated_schedule_exact": 88.10474559788095,
+ "coarse_value_in_292b": 85.21317113405878
+}

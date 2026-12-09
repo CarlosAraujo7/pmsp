@@ -192,3 +192,12 @@ cec/cec2027_v10*.out
 cec/cec2027_v10*.pdf
 cec/cec2027_v10_anon.tex
 cec/cec_v10.build.log
+# --- v11 draft of the paper: build products (the sources cec2027_v11.tex and tab_*.tex are tracked)
+cec/cec2027_v11*.aux
+cec/cec2027_v11*.bbl
+cec/cec2027_v11*.blg
+cec/cec2027_v11*.log
+cec/cec2027_v11*.out
+cec/cec2027_v11*.pdf
+cec/cec2027_v11_anon.tex
+cec/cec_v11.build.log

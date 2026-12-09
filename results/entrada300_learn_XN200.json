@@ -1,0 +1,25 @@
+{
+ "cell": "XN200",
+ "n": 200,
+ "T": 16000,
+ "nrep": 20000,
+ "nbins": 10,
+ "pairing_fixed0_equal": true,
+ "tune_runs": 500,
+ "tune_max_abs_err_P1": 0.001713302493512355,
+ "eb_validation": {
+  "2.0": 79.333,
+  "20.0": 81.651,
+  "200.0": 82.598
+ },
+ "eb_s": 200.0,
+ "ctx_ts_mean": 83.034025,
+ "ctx_ts_se": 0.11641584566726675,
+ "ctx_ts_a1_share": 0.4195298625,
+ "ctx_eb_mean": 83.151925,
+ "ctx_eb_se": 0.12088021308723174,
+ "ctx_eb_a1_share": 0.418152975,
+ "ratio_ts_mean": 88.21245,
+ "ratio_ts_se": 0.08625686356575116,
+ "ratio_ts_a1_share": 0.376860190625
+}

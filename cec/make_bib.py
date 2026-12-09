@@ -14,6 +14,8 @@ if (HERE / "cec2027_v9.tex").exists():                                  # rascun
     tex += "\n" + (HERE / "cec2027_v9.tex").read_text(encoding="utf-8")
 if (HERE / "cec2027_v10.tex").exists():                                 # rascunho v10 (potencial e estrutura)
     tex += "\n" + (HERE / "cec2027_v10.tex").read_text(encoding="utf-8")
+if (HERE / "cec2027_v11.tex").exists():                                 # rascunho v11 (valor da informacao)
+    tex += "\n" + (HERE / "cec2027_v11.tex").read_text(encoding="utf-8")
 cited = set()
 for m in re.finditer(r"\\cite\{([^}]*)\}", tex):
     cited |= {k.strip() for k in m.group(1).split(",")}
@@ -424,6 +426,59 @@ EXTRA += r"""
   howpublished = {arXiv:2604.07473}
 }
 
+@inproceedings{BottcherDoerrNeumann2010,
+  author    = {S{\"u}ntje B{\"o}ttcher and Benjamin Doerr and Frank Neumann},
+  title     = {Optimal fixed and adaptive mutation rates for the {LeadingOnes} problem},
+  booktitle = {Parallel Problem Solving from Nature (PPSN XI)},
+  series    = {LNCS},
+  volume    = {6238},
+  pages     = {1--10},
+  publisher = {Springer},
+  year      = {2010},
+  doi       = {10.1007/978-3-642-15844-5_1}
+}
+
+@article{DoerrDoerrYang2020,
+  author  = {Benjamin Doerr and Carola Doerr and Jing Yang},
+  title   = {Optimal parameter choices via precise black-box analysis},
+  journal = {Theoretical Computer Science},
+  volume  = {801},
+  pages   = {1--34},
+  year    = {2020},
+  doi     = {10.1016/j.tcs.2019.06.014}
+}
+
+@article{Rothschild1974,
+  author  = {Michael Rothschild},
+  title   = {A two-armed bandit theory of market pricing},
+  journal = {Journal of Economic Theory},
+  volume  = {9},
+  number  = {2},
+  pages   = {185--202},
+  year    = {1974}
+}
+
+@article{EasleyKiefer1988,
+  author  = {David Easley and Nicholas M. Kiefer},
+  title   = {Controlling a stochastic process with unknown parameters},
+  journal = {Econometrica},
+  volume  = {56},
+  number  = {5},
+  pages   = {1045--1064},
+  year    = {1988}
+}
+
+@article{HarrisonKeskinZeevi2012,
+  author  = {J. Michael Harrison and N. Bora Keskin and Assaf Zeevi},
+  title   = {Bayesian dynamic pricing policies: learning and earning under a binary prior distribution},
+  journal = {Management Science},
+  volume  = {58},
+  number  = {3},
+  pages   = {570--586},
+  year    = {2012},
+  doi     = {10.1287/mnsc.1110.1426}
+}
+
 @inproceedings{KostovskaEtal2022,
   author    = {Ana Kostovska and Anja Jankovic and Diederick Vermetten and Jacob de Nobel and Hao Wang and Tome Eftimov and Carola Doerr},
   title     = {Per-run algorithm selection with warm-starting using trajectory-based features},
@@ -510,7 +565,7 @@ EXTRA += r"""
 }
 """
 
-extra_keys = {"BiedenkappEtal2022", "AntipovDoerr2026", "KostovskaEtal2022", "VermettenEtal2019", "FrancescaEtal2011", "YuanEtal2014", "TanabeFukunaga2020", "DoerrDoerr2020", "AdriaensenEtal2022", "VermettenEtal2020", "MencaroniEtal2026", "GarivierMoulines2011", "LevineEtal2017", "BrestEtal2006", "ZhangSanderson2009", "TanabeFukunaga2013", "Hooker1995", "OzcanEtal2008", "LissovoiEtal2020", "DoerrEtal2018", "FawcettHoos2016", "CampeloTakahashi2019", "TurkesEtal2021", "StornPrice1997", "QinEtal2009", "HansenEtal2009", "AlanaziLehre2014", "OchoaEtal2012", "WoudaLan2023", "UchoaEtal2017", "SharmaEtal2019", "LiFialhoEtal2014", "BiedenkappEtal2020", "Rice1976", "KerschkeEtal2019", "BischlEtal2016", "LiEtAl2010", "MnihEtAl2015", "Williams1992", "DrakeEtal2020", "Talbi2021", "LaTorreEtal2021", "EibenSmit2011", "Lakens2017", "Goldberg1990", "SonneratEtal2021", "BartzBeielsteinEtal2020", "Russo2018", "DaCostaEtal2008"}
+extra_keys = {"BottcherDoerrNeumann2010", "DoerrDoerrYang2020", "Rothschild1974", "EasleyKiefer1988", "HarrisonKeskinZeevi2012", "BiedenkappEtal2022","AntipovDoerr2026", "KostovskaEtal2022", "VermettenEtal2019", "FrancescaEtal2011", "YuanEtal2014", "TanabeFukunaga2020", "DoerrDoerr2020", "AdriaensenEtal2022", "VermettenEtal2020", "MencaroniEtal2026", "GarivierMoulines2011", "LevineEtal2017", "BrestEtal2006", "ZhangSanderson2009", "TanabeFukunaga2013", "Hooker1995", "OzcanEtal2008", "LissovoiEtal2020", "DoerrEtal2018", "FawcettHoos2016", "CampeloTakahashi2019", "TurkesEtal2021", "StornPrice1997", "QinEtal2009", "HansenEtal2009", "AlanaziLehre2014", "OchoaEtal2012", "WoudaLan2023", "UchoaEtal2017", "SharmaEtal2019", "LiFialhoEtal2014", "BiedenkappEtal2020", "Rice1976", "KerschkeEtal2019", "BischlEtal2016", "LiEtAl2010", "MnihEtAl2015", "Williams1992", "DrakeEtal2020", "Talbi2021", "LaTorreEtal2021", "EibenSmit2011", "Lakens2017", "Goldberg1990", "SonneratEtal2021", "BartzBeielsteinEtal2020", "Russo2018", "DaCostaEtal2008"}
 missing = sorted(k for k in cited if k not in entries and k not in extra_keys)
 assert not missing, f"chaves citadas sem entrada: {missing}"
 out = "\n\n".join(entries[k] for k in sorted(cited) if k in entries) + "\n" + EXTRA

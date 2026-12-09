@@ -1,0 +1,7 @@
+id,holds,detail
+P301-1,False,phi_up > 0.1 in 10 of 24
+P301-2,True,phi_lo < 0.1 in 23 of 24
+P301-3,True,mean phi_up = 0.304
+P301-4,True,|SF - V| <= 0.1 in 23 of 24
+P301-5,True,share of the upper bound realised by the state-feedback policy = -0.057
+P301-6,True,phi_up >= phi_lo in 24 of 24 (sanity)
