@@ -1,0 +1,13 @@
+id,statement,rule
+P300-1a,"The 50-block (t,i) policy loses little against the full per-instant (t,i) policy of the exploratory pilot in X10","ti[X10] >= 39.756 - 0.10"
+P300-1b,"Same in X25","ti[X25] >= 69.332 - 0.10"
+P300-1c,"Same in X40","ti[X40] >= 88.659 - 0.10"
+P300-1d,"Same in XN200","ti[XN200] >= 89.748 - 0.10"
+P300-2,"At n = 400 the best offline state-feedback policy still matches Thompson (ideal prior)","abs(ti[X400] - thompson_ideal[X400]) <= 0.5"
+P300-3,"At n = 400 the layer that only in-run learning can deliver stays at least half a point","bstar[X400] - ti[X400] >= 0.5"
+P300-4,"The generic contextual Thompson (flat prior, no structure) does worse than the validated time schedule (paired) in at least 4 of 5 cells","count_c[mean(ctx_ts - sched_val) < 0] >= 4"
+P300-5,"The contextual Thompson with an offline empirical-Bayes prior stays more than 0.5 point below Thompson with the true structure (paired) in all 5 cells","all_c[mean(thompson_ideal - ctx_eb) > 0.5]"
+P300-6,"Thompson with LEARNED tables (ratio_ts) comes within 0.5 point of Thompson with the true tables (paired) in at least 4 of 5 cells","count_c[abs(mean(ratio_ts - thompson_ideal)) <= 0.5] >= 4"
+P300-7,"No learner (myopic_ideal, thompson_ideal, ctx_ts, ctx_eb, ratio_ts) exceeds the best offline (t,i) policy by more than 0.5 point in any cell","all_c,all_L[mean(L) - ti <= 0.5]"
+P300-8,"In every cell the best learner captures less than half of the in-run-only layer (B* minus best (t,i))","all_c[(max_L mean(L) - ti) / (bstar - ti) < 0.5]"
+P300-9,"The offline empirical-Bayes prior helps the generic contextual learner (paired mean ctx_eb >= ctx_ts) in at least 4 of 5 cells","count_c[mean(ctx_eb - ctx_ts) >= 0] >= 4"
