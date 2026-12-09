@@ -1,0 +1,9 @@
+f758ff6bdf87b3072c66d60aaf0219d2 *pmsp/de_bracket.py
+c80cb140891eb197bea391c53b6001f2 *experiment/run_cycle64_de_bracket_entrada301.py
+f53ce9c26163749cb5e11602a4489eb9 *analysis/report_entrada301_bracket.py
+dd879fb889d587c998c8aa99f39f2fe2 *tests/test_de_bracket_entrada301.py
+63197503bf384761f3f36cfe08742ec7 *results/entrada301_predictions.csv
+05bfb674fbaf1c0ee0b0f7702fe084dd *preregistro_entrada301_2026-12-08.md
+48a6a79ad9130393c06f478958e248e7 *pmsp/de_host.py
+71710129f9ca58cb01eac0e33f106844 *pmsp/de_probe.py
+# frozen 2026-12-09T02:50:07Z before any run

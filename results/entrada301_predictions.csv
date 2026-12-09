@@ -1,0 +1,7 @@
+id,statement,rule
+P301-1,"The per-run hindsight upper bound on the potential of two-segment policies is loose: above the margin in most functions","count_f[phi_up > 0.1] >= 18 of 24"
+P301-2,"The cross-fitted per-instance lower bound stays below the margin in most functions (as the per-instance heterogeneity of Entry 293)","count_f[phi_lo < 0.1] >= 20 of 24"
+P301-3,"The mean upper bound over functions lies between 0.2 and 1.5 decades","0.2 <= mean_f(phi_up) <= 1.5"
+P301-4,"An offline state-feedback policy (B chosen by k-NN on the state after the first segment) is within the margin of the validated two-segment policy in most functions","count_f[abs(SF gain) <= 0.1] >= 18 of 24"
+P301-5,"The state-feedback policy realises less than a quarter of the upper bound","sum_f(SF gain) / sum_f(phi_up) < 0.25"
+P301-6,"SANITY (holds by construction, not counted as a prediction): the upper bound is at least the lower bound in every function","count_f[phi_up >= phi_lo] == 24"
