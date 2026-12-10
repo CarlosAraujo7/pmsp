@@ -1,0 +1,5 @@
+id,statement,rule
+P302-1,"With the same tuning runs, the offline state-feedback policy fitted on the estimated model beats the online Thompson learner with learned tables (Entry 300)","count_c[plugin >= ratio_ts] >= 4 of 5"
+P302-2,"The data-driven (t,i) policy loses at most half a point against the (t,i) policy of the true model","count_c[plugin >= ti_model - 0.5] >= 4 of 5"
+P302-3,"The data-driven (t,i) policy beats the exact time schedule by at least half a point","count_c[plugin >= schedule + 0.5] >= 4 of 5"
+P302-4,"The data-driven (t,i) policy is within half a point of (or above) Thompson with the TRUE tables","count_c[plugin >= thompson_ideal - 0.5] >= 4 of 5"
