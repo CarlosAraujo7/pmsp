@@ -1,0 +1,30 @@
+{
+ "cell": "XN200",
+ "n": 200,
+ "T": 16000,
+ "tune_runs": 500,
+ "atoms": [
+  0.2799382554835155,
+  0.40709053153690444,
+  1.0,
+  2.6474925616252207,
+  3.3144540173399877
+ ],
+ "weights": [
+  0.2,
+  0.2,
+  0.2,
+  0.2,
+  0.2
+ ],
+ "plugin_schedule_hat": 88.99996170397611,
+ "plugin_schedule_true": 89.62639714492477,
+ "plugin_schedule_iters": 300,
+ "plugin_plugin_myopic_hat": 88.99876354256094,
+ "plugin_plugin_myopic_true": 89.64617215168175,
+ "plugin_plugin_myopic_iters": 300,
+ "plugin_hat": 88.99996170397611,
+ "plugin_true": 89.62639714492477,
+ "plugin_from": "schedule",
+ "seconds": 6939.469424962997
+}

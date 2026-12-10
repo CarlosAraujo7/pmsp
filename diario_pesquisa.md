@@ -6262,3 +6262,24 @@ Push dos tres commits (8bf6c2d, 0f367ac, c1df334) feito a pedido do Carlos (orig
 ## Rascunho v11 do artigo (09/12/2026)
 
 `cec/cec2027_v11.tex` (v10, v9 e v7 intactos), 8 paginas com referencias (anonimo sem identificacao): recentrado no valor da informacao (titulo, resumo, introducao, metodo com a escada de informacao, RQ1 com a Tabela `tab_ladder.tex` e a Figura `fig_cec_v11.pdf`, RQ2 com o potencial de dois lados e a sensibilidade da margem, discussao e tabela-sintese reescritas); higiene das afirmacoes da revisao 3 (S1-S3, S5, S8-S11, S14) e cinco citacoes novas verificadas na web. Auditoria `python -m analysis.audit_cec_v11`: 80/80 trechos herdados do v10 OK, 66/66 verificacoes novas OK, 5 numeros conferidos a mao (0,000 da Entrada 291; 20.000 repeticoes; 2,51 do v7; 50 blocos). **Correcao encontrada na auditoria:** a sintese da revisao 3 descrevia o 1,5-2,8 do R||Cmax como folga 'ate' as melhores solucoes conhecidas'; e' a folga por instancia de uma semente (0,43-1,60 com validacao cruzada; `results/entrada257_empirical_decay.csv`), e o ALNS fica 1,89-2,51% acima das melhores conhecidas (v7); o v11 diz isso.
+
+
+## Entrada 302 (09-10/12/2026): a politica offline (t, i) afinada por dados -- pre-registro e resultados
+
+**Pre-registro** (`preregistro_entrada302_2026-12-09.md`, hashes em `results/entrada302_prereg_hashes.txt`, commit `c976db0` antes de rodar; o primeiro push falhou com erro 500 do GitHub e o segundo passou). Pergunta: com as MESMAS execucoes de afinacao do aprendiz `ratio_ts` (sementes 300.000.000+, 500 execucoes; 200 em X400), uma politica offline com realimentacao de estado construida so' dos dados iguala os aprendizes? Estimacao (`pmsp/lo_plugin.py`): tabela do RLS_1; P2_r(i) = min(1, q_r f(i)) por maxima verossimilhanca alternada; prior de 5 atomos (quintis de log q_r); (t, i) otimizada sob o modelo estimado e avaliada exatamente sob o verdadeiro. Piloto de estimacao em sementes separadas (399.000.000+), descrito no pre-registro.
+
+**Interrupcao:** o computador desligou durante a celula X400 (as outras quatro ja' tinham gravado JSON e politica). Hashes conferidos intactos; so' a X400 foi relancada, chamando a propria funcao `task('X400')` do executor sem editar nenhum arquivo (sementes fixas: o resultado e' o de uma execucao sem interrupcao). Linha registrada em `results/_scratch_probe/run302.log`.
+
+**Resultados** (`results/entrada302_report.txt`, `entrada302_table.csv`, `entrada302_predictions_eval.csv`): **4 de 4 previsoes se confirmam.**
+
+| celula | cronograma | (t,i) modelo | (t,i) dados | Thompson verdadeiro | ratio_ts |
+|---|---|---|---|---|---|
+| X10 | 38,54 | 39,76 | 39,01 | 39,38 | 39,03 |
+| X25 | 67,13 | 69,33 | 68,94 | 69,23 | 67,94 |
+| X40 | 87,43 | 88,65 | 88,38 | 88,63 | 87,31 |
+| XN200 | 87,93 | 89,76 | 89,63 | 89,74 | 88,21 |
+| X400 | 88,13 | 90,59 | 90,13 | 90,29 | 88,73 |
+
+P302-1 (>= ratio_ts) 4 de 5 (X10 falha por 0,02); P302-2 (perda <= 0,5 para a (t,i) do modelo) 4 de 5 (X10 perde 0,74); P302-3 (>= cronograma + 0,5) 4 de 5 (X10 +0,47); P302-4 (a ate' 0,5 do Thompson com tabelas verdadeiras) 5 de 5. A perda para o modelo verdadeiro NAO e' monotona no tamanho (0,74; 0,39; 0,27; 0,13; 0,46). **Leitura:** a perda do `ratio_ts` esta' em aprender online, nao nos dados: com os mesmos dados, a politica offline de estado fica perto da do modelo verdadeiro e 1,0-1,4 ponto acima do aprendiz online nas quatro celulas maiores. **Cuidado (descritivo, nao registrado):** o valor sob o modelo estimado e' otimista em X25 (70,2 contra 68,9 verdadeiro) e X400 (92,4 contra 90,1): o modelo estimado superestima o ganho, mas a politica que ele produz e' boa.
+
+**v11 atualizado** (copia anterior em `cec/cec2027_v11.tex.bak_e302_pre`): resumo, metodo, resultados e discussao trocam "aprendida dos dados, a estrutura perde quase todo o ganho" por "um aprendiz online perde; uma politica offline de estado ajustada nos mesmos dados mantem o ganho". Para caber em 8 paginas (versao anonima) foram cortados: a frase do teto (c = 0,6: potencial 0,3, ganho dos aprendizes -0,03 +- 0,04), a celula do 0,23 e um parentese da tabela da discussao; o esboco da prova foi encurtado. Auditoria: `analysis/audit_cec_v11` acusa os 4 trechos cortados de proposito (o resto 77/77 e 62/66); a complementar `analysis/audit_cec_v11_e302` confere os numeros novos, 9/9 OK.

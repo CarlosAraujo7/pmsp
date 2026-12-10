@@ -1,0 +1,5 @@
+id,holds,detail
+P302-1,True,plugin >= ratio_ts in 4 of 5
+P302-2,True,"plugin >= model (t,i) - 0.5 in 4 of 5"
+P302-3,True,plugin >= schedule + 0.5 in 4 of 5
+P302-4,True,plugin >= thompson (true tables) - 0.5 in 5 of 5

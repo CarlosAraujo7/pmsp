@@ -1,0 +1,15 @@
+Entrada 302 (politica offline (t, i) afinada por dados) -- relatorio registrado
+
+ cell  sched  ti_model  plugin  plugin_hat   plugin_from  thompson  ratio_ts  bstar                    atoms  plugin_minus_ratio  plugin_minus_model  plugin_minus_sched  plugin_minus_thompson
+  X10 38.542    39.758  39.014      39.061 plugin_myopic    39.378    39.032 40.374 0.20 0.47 1.00 2.11 3.31              -0.018              -0.744               0.472                 -0.364
+  X25 67.134    69.329  68.944      70.212      schedule    69.230    67.936 70.508 0.22 0.47 1.00 2.46 3.31               1.009              -0.385               1.810                 -0.286
+  X40 87.431    88.647  88.376      87.900      schedule    88.627    87.311 89.633 0.26 0.47 1.00 2.46 3.57               1.064              -0.271               0.945                 -0.251
+XN200 87.933    89.757  89.626      89.000      schedule    89.736    88.212 90.584 0.28 0.41 1.00 2.65 3.31               1.414              -0.130               1.694                 -0.110
+ X400 88.127    90.589  90.132      92.414 plugin_myopic    90.292    88.725 91.184 0.26 0.80 1.00 2.65 3.08               1.406              -0.457               2.004                 -0.160
+
+Previsoes: 4 de 4 se confirmam
+    id  holds                                           detail
+P302-1   True                     plugin >= ratio_ts in 4 of 5
+P302-2   True            plugin >= model (t,i) - 0.5 in 4 of 5
+P302-3   True               plugin >= schedule + 0.5 in 4 of 5
+P302-4   True plugin >= thompson (true tables) - 0.5 in 5 of 5
