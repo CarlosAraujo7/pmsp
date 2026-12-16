@@ -1,0 +1,12 @@
+2d260add0467ee983f78a2a5dbc3aa6e *pmsp/lo_matched.py
+af66e681133bc45a52a12af8a0367c33 *pmsp/lo_plugin.py
+b133f23285aca5ae1f876ae75e160d84 *pmsp/lo_ti.py
+991c688b995831ad9c77a26b116803da *pmsp/lo_ctx.py
+cff4880884194b4a0aea0c3dd9c2c3b4 *pmsp/lo_bamdp.py
+f29657d60387f76f82133791155ff54e *pmsp/lo_exact.py
+ee6266b499316fb0a9371740528a968a *experiment/run_cycle67_lo_spread_entrada304.py
+9509939a7a333fd6a861ed4e52cd3d96 *analysis/report_entrada304_spread.py
+99f6b06a97ce529c58e849e9316fbb33 *tests/test_lo_spread_entrada304.py
+4221eac6ff8d63c6a9d2148e9c559ddc *results/entrada304_predictions.csv
+e242f37b6ca9446e23a64b6ad0749f25 *preregistro_entrada304_2026-12-16.md
+# frozen 2026-12-16T13:38:10Z before any run

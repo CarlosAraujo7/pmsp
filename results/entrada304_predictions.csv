@@ -1,0 +1,7 @@
+id,statement,rule
+P304-1,"The history layer H = B* - (t,i) grows with the spread s of the hidden quality","H strictly increasing over s in {1.5,3,10,30} at >= 2 of 3 budgets"
+P304-2,"With a small spread the history layer is below the margin","H < 0.5 at s = 1.5 at all 3 budgets"
+P304-3,"With a large spread the history layer is at least one point","H >= 1.0 at s = 30 at >= 2 of 3 budgets"
+P304-4,"The Bayes-myopic learner (true model) falls further behind as the spread grows (incomplete learning)","myopic - (t,i) lower at s = 30 than at s = 3 at all 3 budgets"
+P304-5,"Planning on the fitted model realises most of the history layer","B*_fit3 captures >= 0.5 of H in >= 2/3 of the cells with H >= 0.5"
+P304-6,"Planning on the fitted model is at least as good as Thompson with the TRUE model","B*_fit3 >= Thompson in >= 2/3 of the cells with H >= 0.5"
