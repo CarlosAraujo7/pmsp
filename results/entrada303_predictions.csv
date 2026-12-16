@@ -1,0 +1,6 @@
+id,statement,rule
+P303-1,"Given the same fitted model as the offline (t,i) policy, the online Thompson learner gains at least half a point over the online learner with the flat prior (ratio_ts, Entry 300)","count_c[ts_fit5 >= ratio_ts + 0.5] >= 3 of 5"
+P303-2,"Given the same fitted model, the online Thompson learner is within half a point of (or above) the data-driven offline (t,i) policy (Entry 302)","count_c[ts_fit5 >= plugin - 0.5] >= 3 of 5"
+P303-3,"The Bayes-optimal policy under the fitted 3-atom model, simulated under the true model, beats the data-driven offline (t,i) policy by at least 0.3 points (the value of history survives fitting)","count_c[bstar_fit3 >= plugin + 0.3] >= 3 of 5"
+P303-4,"The Bayes-optimal policy under the fitted model loses at most 0.8 points against the exact Bayes-optimal policy of the true model","count_c[bstar_fit3 >= bstar_exact - 0.8] >= 4 of 5"
+P303-5,"Refining the true-model (t,i) policy from 50 to 100 and 200 blocks (250 in X25) raises its exact value by less than 0.15 points","all 10 refinements: gain < 0.15"
