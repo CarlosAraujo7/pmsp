@@ -6283,3 +6283,30 @@ Push dos tres commits (8bf6c2d, 0f367ac, c1df334) feito a pedido do Carlos (orig
 P302-1 (>= ratio_ts) 4 de 5 (X10 falha por 0,02); P302-2 (perda <= 0,5 para a (t,i) do modelo) 4 de 5 (X10 perde 0,74); P302-3 (>= cronograma + 0,5) 4 de 5 (X10 +0,47); P302-4 (a ate' 0,5 do Thompson com tabelas verdadeiras) 5 de 5. A perda para o modelo verdadeiro NAO e' monotona no tamanho (0,74; 0,39; 0,27; 0,13; 0,46). **Leitura:** a perda do `ratio_ts` esta' em aprender online, nao nos dados: com os mesmos dados, a politica offline de estado fica perto da do modelo verdadeiro e 1,0-1,4 ponto acima do aprendiz online nas quatro celulas maiores. **Cuidado (descritivo, nao registrado):** o valor sob o modelo estimado e' otimista em X25 (70,2 contra 68,9 verdadeiro) e X400 (92,4 contra 90,1): o modelo estimado superestima o ganho, mas a politica que ele produz e' boa.
 
 **v11 atualizado** (copia anterior em `cec/cec2027_v11.tex.bak_e302_pre`): resumo, metodo, resultados e discussao trocam "aprendida dos dados, a estrutura perde quase todo o ganho" por "um aprendiz online perde; uma politica offline de estado ajustada nos mesmos dados mantem o ganho". Para caber em 8 paginas (versao anonima) foram cortados: a frase do teto (c = 0,6: potencial 0,3, ganho dos aprendizes -0,03 +- 0,04), a celula do 0,23 e um parentese da tabela da discussao; o esboco da prova foi encurtado. Auditoria: `analysis/audit_cec_v11` acusa os 4 trechos cortados de proposito (o resto 77/77 e 62/66); a complementar `analysis/audit_cec_v11_e302` confere os numeros novos, 9/9 OK.
+
+
+---
+
+## Entrada 303 (16/12/2026): a perda do aprendiz online era da prior, nao de aprender online; planejar sobre o modelo ajustado realiza o valor do historico
+
+**Origem.** Quarta revisao cega (16/12/2026, consenso 4/4, critica K1): a frase do v11 "a perda esta em aprender online, nao nos dados" nao era identificada, porque o `ratio_ts` usa prior plana (41 pontos em [0,1; 10]) e tabelas medias sobre q, e a (t, i) por dados usa o modelo ajustado. Carlos aprovou o plano ("Sim, pode seguir com o plano nessa ordem"). Pre-registro `preregistro_entrada303_2026-12-16.md`, hashes em `results/entrada303_prereg_hashes.txt` (07:57Z), commit `031e341` antes de rodar; hashes conferidos depois (todos OK).
+
+**Decisao antes da bateria (registrada).** A avaliacao cruzada do B*_fit por DP com interpolacao tinha vies de 0,45 ponto em G = 30 (n = 30); trocada por simulacao da politica guardada em bits, com crenca exata e acao do ponto da grade mais proximo. Validacao: o B* verdadeiro simulado assim fica a <= 0,17 do exato em n <= 200 e a 0,43 abaixo em n = 400 (a grade G = 30 e' grosseira em n = 400).
+
+**Resultados** (pontos de n; 5 de 5 previsoes; `results/entrada303_report.txt`):
+
+| celula | (t,i) modelo | (t,i) dados | ratio_ts | TS ajustado | miope ajustado | B*_fit3 | B* exato |
+|---|---|---|---|---|---|---|---|
+| X10 | 39,76 | 39,01 | 39,03 | 38,51 | 38,99 | 39,65 | 40,37 |
+| X25 | 69,33 | 68,94 | 67,94 | 68,87 | 69,13 | 70,25 | 70,51 |
+| X40 | 88,65 | 88,38 | 87,31 | 88,51 | 88,71 | 89,49 | 89,63 |
+| XN200 | 89,76 | 89,63 | 88,21 | 89,45 | 89,29 | 90,32 | 90,58 |
+| X400 | 90,59 | 90,13 | 88,73 | 90,01 | 90,28 | 90,52 | 91,18 |
+
+- Com o MESMO modelo ajustado, o Thompson online recupera 88 a 113% da distancia do `ratio_ts` ate' a (t, i) por dados (nas 4 celulas em que ela e' >= 0,5) e fica de -0,51 a +0,13 dela; o Bayes-miope, de -0,33 a +0,34. Pela regra de leitura registrada (>= (t,i) - 0,3 em >= 3 de 5: miope em 4 de 5), a frase do v11 estava ERRADA: com o mesmo modelo, aprender online nao perde para a politica offline de estado; a perda era da prior/modelo.
+- O B*_fit3 (politica de Bayes otima planejada sobre o modelo ajustado de 3 atomos, so' dados de afinacao) supera a (t, i) por dados em 0,39 a 1,30 ponto nas 5 celulas (acima da meia largura de 90%, 0,16-0,28) e captura 0,68 a 0,85 da camada do historico (B* - (t,i) do modelo verdadeiro) em X25, X40 e XN200; nenhuma em X10 (dados escassos, modelo pessimista) e X400 (arredondamento da grade custa 0,43). ISTO MUDA A MENSAGEM: o valor do historico NAO e' irrealizavel; ele e' realizavel a partir de dados por PLANEJAMENTO bayesiano, nao pelos aprendizes heuristicos (Thompson, miope, genericos).
+- B1: refinar a (t, i) do modelo verdadeiro para 100 e 200 (250) blocos sobe o valor em no maximo 0,059 (X400): a folga da otimizacao e' pequena.
+
+**v12** (`cec/cec2027_v12.tex`, v11 intacto; anon 8 pp, auditoria nova `analysis/audit_cec_v12_e303.py` 16/16): correcoes A1-A4 da revisao (sem referencias ao diario nas legendas, em `tab_probe_v12.tex` e `tab_potential_v12.tex`; sem contagens de previsoes; "zero em 13 de 24 (no piso de erro)", conferido: as 13 funcoes estao em 1e-8; o limite do DE descrito como otimista; definicao de aprendizado online; EVPI (Howard 1966), BAMDP (Duff 2002), HiP-MDP (Doshi-Velez e Konidaris 2016), citacoes conferidas na web; o DOI do Howard nao foi confirmado e ficou fora) e os resultados da Entrada 303 no resumo, resultados, discussao e contribuicoes. Cortes para caber: frases secundarias do DE (correlacao do SHADE com o potencial, contagens por funcao, rotulo "per-run algorithm selection"), a eficiencia contra o B*, a frase do rotulo de classe no escalonamento, a parentese da biblioteca e a de "Q-Learning" na limitacao (v); o survey de Ghavamzadeh et al. (2015), conferido, ficou fora por espaco.
+
+**Limites.** A forma multiplicativa do efeito de q e' suposta em todos os modelos ajustados; o B*_fit usa 3 atomos e a (t, i) por dados 5; a simulacao do B* arredonda a crenca para a grade.

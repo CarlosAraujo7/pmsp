@@ -1,0 +1,6 @@
+id,holds,detail
+P303-1,True,ts_fit5 >= ratio_ts + 0.5 in 4 of 5
+P303-2,True,"ts_fit5 >= plugin (t,i) - 0.5 in 4 of 5"
+P303-3,True,"bstar_fit3 >= plugin (t,i) + 0.3 in 5 of 5"
+P303-4,True,bstar_fit3 >= bstar exact - 0.8 in 5 of 5
+P303-5,True,"max refinement gain 0.0590 (cell X400, 200 blocks)"

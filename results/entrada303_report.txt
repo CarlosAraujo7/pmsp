@@ -1,0 +1,38 @@
+Entrada 303 (aprendizes online com o modelo ajustado; B* sob o modelo ajustado; refinamento da (t, i)) -- relatorio registrado
+
+ cell  sched  ti_model  plugin  ratio_ts  ts_fit5  my_fit5  ts_fit3  my_fit3  ts_true  my_true  bstar_fit3  bstar_true_sim  bstar_exact
+  X10 38.542    39.758  39.014    39.032   38.506   38.989   38.647   39.164   39.378   39.702      39.648          40.392       40.374
+  X25 67.134    69.329  68.944    67.936   68.874   69.131   69.107   69.497   69.230   69.448      70.246          70.399       70.508
+  X40 87.431    88.647  88.376    87.311   88.509   88.713   88.570   88.942   88.627   88.874      89.490          89.528       89.633
+XN200 87.933    89.757  89.626    88.212   89.454   89.293   89.643   89.796   89.736   89.365      90.321          90.419       90.584
+ X400 88.127    90.589  90.132    88.725   90.011   90.281   90.086   90.051   90.292   89.499      90.520          90.752       91.184
+
+ cell  plugin_minus_ratio  ts_fit5_minus_ratio  ts_fit5_minus_ratio_hw  my_fit5_minus_ratio  ts_fit5_minus_plugin  my_fit5_minus_plugin  bstar_fit3_minus_plugin  bstar_fit3_minus_exact  share_prior_ts5  bstar_sim_minus_exact
+  X10              -0.018               -0.526                   0.041               -0.043                -0.508                -0.025                    0.633                  -0.727              NaN                  0.018
+  X25               1.009                0.938                   0.046                1.196                -0.071                 0.187                    1.302                  -0.262            0.930                 -0.109
+  X40               1.064                1.198                   0.049                1.402                 0.134                 0.338                    1.114                  -0.143            1.125                 -0.105
+XN200               1.414                1.241                   0.039                1.081                -0.173                -0.333                    0.695                  -0.263            0.878                 -0.166
+ X400               1.406                1.285                   0.080                1.556                -0.121                 0.149                    0.388                  -0.665            0.914                 -0.433
+
+ cell  nblocks  value_50  value_start   value   gain  iters
+  X10      100   39.7582      39.7582 39.7617 0.0035    300
+  X10      200   39.7582      39.7582 39.7616 0.0034    300
+  X25      100   69.3293      69.3293 69.3393 0.0099    300
+  X25      250   69.3293      69.3293 69.3408 0.0114    300
+  X40      100   88.6469      88.6469 88.6646 0.0176    300
+  X40      200   88.6469      88.6469 88.6687 0.0218    300
+XN200      100   89.7567      89.7567 89.7881 0.0314    300
+XN200      200   89.7567      89.7567 89.7967 0.0400    300
+ X400      100   90.5886      90.5886 90.6343 0.0457    300
+ X400      200   90.5886      90.5886 90.6476 0.0590    300
+
+validation: ratio_ts reproduces Entry 300 run by run in 5 of 5 cells
+validation: |B* simulated on the grid - B* exact| <= 0.3 + hw in 5 of 5 cells
+
+Previsoes: 5 de 5 se confirmam
+    id  holds                                             detail
+P303-1   True                ts_fit5 >= ratio_ts + 0.5 in 4 of 5
+P303-2   True            ts_fit5 >= plugin (t,i) - 0.5 in 4 of 5
+P303-3   True         bstar_fit3 >= plugin (t,i) + 0.3 in 5 of 5
+P303-4   True          bstar_fit3 >= bstar exact - 0.8 in 5 of 5
+P303-5   True max refinement gain 0.0590 (cell X400, 200 blocks)
