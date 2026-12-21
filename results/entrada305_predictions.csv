@@ -1,0 +1,8 @@
+id,statement,rule
+P305-1,"With the true model the knowledge gradient beats the Bayes-myopic learner","KG_true - myopic_true (paired) has its lower 90% bound above 0 in >= 4 of the 5 main cells"
+P305-2,"A horizon-aware heuristic captures a non-trivial part of the history layer (the v12 claim that no heuristic learner captures more than a quarter would then be false)","(KG_true - (t,i)) / (B* - (t,i)) >= 0.25 in >= 3 of the 5 main cells"
+P305-3,"Given the fitted model, the knowledge gradient beats the data-driven (t,i) policy","KG_fit3 - plugin (t,i) (exact, Entry 302) exceeds the 90% half-width of KG_fit3 in >= 3 of the 5 main cells"
+P305-4,"Planning on the fitted model still beats the knowledge gradient on the same model","B*_fit3 (Entry 303 runs) - KG_fit3 (paired) has its lower 90% bound above 0 in >= 4 of the 5 main cells"
+P305-5,"The knowledge gradient is at least as good as IDS","KG_true - IDS_true >= 0 (point estimate) in >= 4 of the 5 main cells"
+P305-6,"Where the history layer is large, the knowledge gradient realises most of it","in the spread cells with H >= 0.5, KG_true capture (KG_true - (t,i)) / H >= 0.5 in >= 2/3 of them"
+P305-7,"The advantage of the knowledge gradient over the myopic learner grows with the spread","KG_true - myopic_true larger at s = 30 than at s = 3 at all 3 budgets"
