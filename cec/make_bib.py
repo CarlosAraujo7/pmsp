@@ -566,6 +566,28 @@ EXTRA += r"""
   doi       = {10.1007/BF02430364}
 }
 
+@article{RyzhovPowellFrazier2012,
+  author  = {Ilya O. Ryzhov and Warren B. Powell and Peter I. Frazier},
+  title   = {The knowledge gradient algorithm for a general class of online learning problems},
+  journal = {Operations Research},
+  volume  = {60},
+  number  = {1},
+  pages   = {180--195},
+  year    = {2012},
+  doi     = {10.1287/opre.1110.0999}
+}
+
+@article{RussoVanRoy2018IDS,
+  author  = {Daniel Russo and Benjamin {Van Roy}},
+  title   = {Learning to optimize via information-directed sampling},
+  journal = {Operations Research},
+  volume  = {66},
+  number  = {1},
+  pages   = {230--252},
+  year    = {2018},
+  doi     = {10.1287/opre.2017.1663}
+}
+
 @article{Howard1966,
   author  = {Ronald A. Howard},
   title   = {Information value theory},
@@ -603,7 +625,7 @@ EXTRA += r"""
 }
 """
 
-extra_keys = {"Howard1966", "Duff2002", "DoshiVelezKonidaris2016", "GhavamzadehEtal2015","BottcherDoerrNeumann2010", "DoerrDoerrYang2020", "Rothschild1974", "EasleyKiefer1988", "HarrisonKeskinZeevi2012", "BiedenkappEtal2022","AntipovDoerr2026", "KostovskaEtal2022", "VermettenEtal2019", "FrancescaEtal2011", "YuanEtal2014", "TanabeFukunaga2020", "DoerrDoerr2020", "AdriaensenEtal2022", "VermettenEtal2020", "MencaroniEtal2026", "GarivierMoulines2011", "LevineEtal2017", "BrestEtal2006", "ZhangSanderson2009", "TanabeFukunaga2013", "Hooker1995", "OzcanEtal2008", "LissovoiEtal2020", "DoerrEtal2018", "FawcettHoos2016", "CampeloTakahashi2019", "TurkesEtal2021", "StornPrice1997", "QinEtal2009", "HansenEtal2009", "AlanaziLehre2014", "OchoaEtal2012", "WoudaLan2023", "UchoaEtal2017", "SharmaEtal2019", "LiFialhoEtal2014", "BiedenkappEtal2020", "Rice1976", "KerschkeEtal2019", "BischlEtal2016", "LiEtAl2010", "MnihEtAl2015", "Williams1992", "DrakeEtal2020", "Talbi2021", "LaTorreEtal2021", "EibenSmit2011", "Lakens2017", "Goldberg1990", "SonneratEtal2021", "BartzBeielsteinEtal2020", "Russo2018", "DaCostaEtal2008"}
+extra_keys = {"RyzhovPowellFrazier2012", "RussoVanRoy2018IDS", "Howard1966", "Duff2002", "DoshiVelezKonidaris2016", "GhavamzadehEtal2015","BottcherDoerrNeumann2010", "DoerrDoerrYang2020", "Rothschild1974", "EasleyKiefer1988", "HarrisonKeskinZeevi2012", "BiedenkappEtal2022","AntipovDoerr2026", "KostovskaEtal2022", "VermettenEtal2019", "FrancescaEtal2011", "YuanEtal2014", "TanabeFukunaga2020", "DoerrDoerr2020", "AdriaensenEtal2022", "VermettenEtal2020", "MencaroniEtal2026", "GarivierMoulines2011", "LevineEtal2017", "BrestEtal2006", "ZhangSanderson2009", "TanabeFukunaga2013", "Hooker1995", "OzcanEtal2008", "LissovoiEtal2020", "DoerrEtal2018", "FawcettHoos2016", "CampeloTakahashi2019", "TurkesEtal2021", "StornPrice1997", "QinEtal2009", "HansenEtal2009", "AlanaziLehre2014", "OchoaEtal2012", "WoudaLan2023", "UchoaEtal2017", "SharmaEtal2019", "LiFialhoEtal2014", "BiedenkappEtal2020", "Rice1976", "KerschkeEtal2019", "BischlEtal2016", "LiEtAl2010", "MnihEtAl2015", "Williams1992", "DrakeEtal2020", "Talbi2021", "LaTorreEtal2021", "EibenSmit2011", "Lakens2017", "Goldberg1990", "SonneratEtal2021", "BartzBeielsteinEtal2020", "Russo2018", "DaCostaEtal2008"}
 missing = sorted(k for k in cited if k not in entries and k not in extra_keys)
 assert not missing, f"chaves citadas sem entrada: {missing}"
 out = "\n\n".join(entries[k] for k in sorted(cited) if k in entries) + "\n" + EXTRA

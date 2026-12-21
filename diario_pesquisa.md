@@ -6310,3 +6310,58 @@ P302-1 (>= ratio_ts) 4 de 5 (X10 falha por 0,02); P302-2 (perda <= 0,5 para a (t
 **v12** (`cec/cec2027_v12.tex`, v11 intacto; anon 8 pp, auditoria nova `analysis/audit_cec_v12_e303.py` 16/16): correcoes A1-A4 da revisao (sem referencias ao diario nas legendas, em `tab_probe_v12.tex` e `tab_potential_v12.tex`; sem contagens de previsoes; "zero em 13 de 24 (no piso de erro)", conferido: as 13 funcoes estao em 1e-8; o limite do DE descrito como otimista; definicao de aprendizado online; EVPI (Howard 1966), BAMDP (Duff 2002), HiP-MDP (Doshi-Velez e Konidaris 2016), citacoes conferidas na web; o DOI do Howard nao foi confirmado e ficou fora) e os resultados da Entrada 303 no resumo, resultados, discussao e contribuicoes. Cortes para caber: frases secundarias do DE (correlacao do SHADE com o potencial, contagens por funcao, rotulo "per-run algorithm selection"), a eficiencia contra o B*, a frase do rotulo de classe no escalonamento, a parentese da biblioteca e a de "Q-Learning" na limitacao (v); o survey de Ghavamzadeh et al. (2015), conferido, ficou fora por espaco.
 
 **Limites.** A forma multiplicativa do efeito de q e' suposta em todos os modelos ajustados; o B*_fit usa 3 atomos e a (t, i) por dados 5; a simulacao do B* arredonda a crenca para a grade.
+
+
+## Entrada 304 (21/12/2026): quando o historico vale muito? Varredura de informatividade (Ciclo 67, item C2 da quarta revisao)
+
+Pre-registro `preregistro_entrada304_2026-12-16.md`, hashes congelados em 16/12 (commit 78b7e2f) e conferidos antes do relatorio (11 de 11 OK). **Incidente:** a primeira bateria (16/12, 4 workers) foi interrompida a pedido do Carlos (maquina lenta) antes de terminar qualquer celula; a bateria foi relancada em 21/12 por um lancador novo, `experiment/resume_cycle67_entrada304.py` (nao congelado; chama a funcao `task` congelada sem mudanca, pula celulas prontas, horizontes menores primeiro, 2 workers por instrucao do Carlos). Cada celula tem sementes fixas, entao a ordem nao muda resultado. Tempo: cerca de 1 h 10 min com 2 workers (a celula pequena leva 2,5 min; a lentidao de 16/12 era da maquina sobrecarregada).
+
+Desenho: q em {1/s, 1, s}, s em {1,5; 3; 10; 30}, n = 100, T em {1000, 2500, 4000}; degraus exatos (cronograma, (t, i) em 50 blocos, B*, oraculo), Thompson e Bayes-miope com o modelo verdadeiro e B*_fit3 planejado sobre o modelo ajustado (500 execucoes de afinacao), 20.000 repeticoes pareadas.
+
+**Resultado: 6 de 6 previsoes se confirmam.**
+
+| T | s | cronograma | (t,i) | B* | oraculo | H = B* - (t,i) | parcela de H na vantagem do oraculo | captura Thompson | captura miope | captura B*_fit3 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1000 | 1,5 | 34,43 | 34,43 | 34,43 | 34,47 | 0,00 | 0,09 | - | - | - |
+| 1000 | 3 | 38,93 | 39,88 | 40,43 | 41,49 | 0,55 | 0,22 | -0,88 | 0,07 | -0,32 |
+| 1000 | 10 | 46,06 | 48,72 | 49,72 | 50,90 | 1,01 | 0,21 | 0,49 | -0,71 | 0,97 |
+| 1000 | 30 | 47,17 | 49,26 | 50,40 | 51,53 | 1,15 | 0,26 | 0,64 | -1,00 | 1,07 |
+| 2500 | 1,5 | 66,21 | 66,29 | 66,78 | 67,24 | 0,49 | 0,48 | - | - | - |
+| 2500 | 3 | 67,59 | 69,45 | 70,55 | 71,77 | 1,10 | 0,26 | -0,20 | 0,21 | 0,69 |
+| 2500 | 10 | 67,34 | 69,64 | 71,19 | 72,47 | 1,56 | 0,30 | 0,47 | -0,52 | 0,84 |
+| 2500 | 30 | 67,31 | 69,54 | 71,26 | 72,47 | 1,72 | 0,33 | 0,59 | -0,83 | 0,68 |
+| 4000 | 1,5 | 90,64 | 90,65 | 90,95 | 91,26 | 0,30 | 0,48 | - | - | - |
+| 4000 | 3 | 87,73 | 88,76 | 89,67 | 90,73 | 0,92 | 0,31 | -0,14 | 0,30 | 0,80 |
+| 4000 | 10 | 86,71 | 88,23 | 89,62 | 90,73 | 1,40 | 0,35 | 0,50 | -0,26 | 0,84 |
+| 4000 | 30 | 86,67 | 88,14 | 89,68 | 90,73 | 1,54 | 0,38 | 0,62 | -0,56 | 0,65 |
+
+- A camada do historico cresce estritamente com o espalhamento nos tres orcamentos: de 0,0-0,5 ponto (s = 1,5) para 1,15-1,72 (s = 30), ate' 38% da vantagem do oraculo sobre o cronograma. "Pequeno" era propriedade do espalhamento de q, como a proposicao diz (camada nula quando uma (t, i) comum e' otima para todo q; checagem: (t,i) <= B* + 0,2 e B* <= oraculo em 12 de 12).
+- O B* planejado sobre o modelo ajustado (so' dados de afinacao) captura 0,65 a 1,07 da camada em 8 das 9 celulas com H >= 0,5 (a excecao, T = 1000 e s = 3, repete o padrao de X10 na Entrada 303: dados escassos) e fica acima do Thompson com o modelo verdadeiro nas 9.
+- O Bayes-miope piora com o espalhamento (captura negativa em s >= 10: nao explora o RLS_2 quando a prior media o desaconselha); o Thompson captura cerca de metade em s >= 10 e nada em s = 3.
+- Leitura: a mensagem da Entrada 303 se generaliza e fica mais forte quando a informacao vale mais: o valor do historico e' realizavel a partir de dados por planejamento, e os aprendizes heuristicos padrao realizam no maximo cerca de 60% dele.
+
+Arquivos: `results/entrada304_cell_*.json`, `_runs_*.npz`, `_ti_policy_*.npy`, `entrada304_table.csv`, `_predictions_eval.csv`, `_report.txt`.
+
+
+## Entrada 305 (21/12/2026): aprendizes conscientes do horizonte, knowledge gradient e IDS (Ciclo 68, item C3 da quarta revisao)
+
+Pre-registro `preregistro_entrada305_2026-12-21.md`, hashes congelados antes da bateria (commit 27a8b29) e conferidos antes do relatorio (12 de 12 OK). C3 estava reservado para a edicao especial; foi adiantado porque e' so' simulacao e porque o piloto (sementes 7.000.000+, disjuntas das de teste) contradizia uma frase do v12. Validacao: o Bayes-miope do modulo novo reproduz a Entrada 303 (main, 3 modelos) e a Entrada 304 (spread) repeticao a repeticao, nas 17 celulas. Bateria: 2 workers, cerca de 40 min.
+
+**Resultado: 7 de 7 previsoes se confirmam.**
+
+| celula | (t,i) | B* | plugin (t,i) | B*_fit3 | KG verdadeiro | IDS verdadeiro | miope verdadeiro | KG fit3 | captura KG verdadeiro | captura KG fit3 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| X10 | 39,76 | 40,37 | 39,01 | 39,65 | 40,38 | 40,22 | 39,70 | 39,59 | 1,00 | -0,28 |
+| X25 | 69,33 | 70,51 | 68,94 | 70,25 | 70,36 | 70,11 | 69,45 | 70,15 | 0,88 | 0,69 |
+| X40 | 88,65 | 89,63 | 88,38 | 89,49 | 89,52 | 89,28 | 88,87 | 89,44 | 0,89 | 0,80 |
+| XN200 | 89,76 | 90,58 | 89,63 | 90,32 | 90,28 | 90,22 | 89,37 | 90,30 | 0,63 | 0,65 |
+| X400 | 90,59 | 91,18 | 90,13 | 90,52 | 90,46 | 90,59 | 89,50 | 90,46 | -0,22 | -0,21 |
+
+- Com o modelo verdadeiro o KG supera o Bayes-miope nas 5 celulas e captura 0,63 a 1,00 da camada do historico para n <= 200 (IDS 0,56 a 0,75); em X400 nenhum (KG -0,22; nao investigado; hipotese: com H = T - t - 1 = 64.000 a regra explora demais no inicio).
+- Com o modelo ajustado de 3 atomos (os mesmos dados de afinacao), o KG fica 0,33 a 1,20 acima da (t, i) por dados nas 5 celulas e so' 0,02 a 0,10 abaixo do B* planejado sobre o mesmo modelo (diferenca pequena, mas pareada e significativa nas 5).
+- Na varredura (Entrada 304), nas 9 celulas com H >= 0,5: KG verdadeiro captura 0,84 a 1,11; KG fit3 e B*_fit3 capturam 0,61 a 1,07 em 8 de 9 (excecao T = 1000, s = 3). A vantagem do KG sobre o miope cresce com s nos tres orcamentos.
+- **MUDANCA DE MENSAGEM (de novo):** a Entrada 303 dizia que o valor do historico so' era realizado por planejamento bayesiano, nao por aprendizes heuristicos. Errado em parte: o que faltava aos heuristicos testados (miope, Thompson) era valorizar a informacao pelo orcamento restante. Uma regra de um passo (KG online, classica, sem ajuste ao laboratorio) chega quase ao B*, com o modelo verdadeiro ou com o ajustado. O que o valor do historico exige: (1) um modelo de como a variavel oculta molda o retorno e (2) um aprendiz consciente do horizonte. A frase do v12 "nenhum aprendiz heuristico captura mais de um quarto" foi retirada.
+
+**v12 atualizado** (21/12): tabela da escada nova `cec/tab_ladder_v12.tex` (`analysis/make_tables_cec_v12.py`: colunas KG e KG fit; a coluna 'learned' saiu por espaco, os numeros dela ficam no texto); KG e IDS no metodo (citacoes conferidas na web: Ryzhov, Powell e Frazier 2012, Oper. Res. 60(1):180-195; Russo e Van Roy 2018, Oper. Res. 66(1):230-252), resultados, resumo, contribuicao (ii), discussao e tabela 2x2; paragrafo "Informativeness" com a Entrada 304 e a proposicao (camada nula quando uma (t, i) e' otima para todo q). Cortes para voltar a 8 paginas: frase da concordancia simulacao/exato no caso homogeneo, sensibilidade da margem (71 a 84), intervalo do SHADE, as duas frases de correlacao do potencial no RQ3, detalhes do garfo do estado, da concentracao do potencial e do headroom de uma semente, a frase "Methodological work..." (Hooker 1995 e Bartz-Beielstein et al. 2020 sairam das referencias), e a frase da legenda da Fig. 1 "The learners sit on the offline state-feedback rung", que deixou de valer com o KG (o KG nao esta na figura; a figura continua a mostrar miope e Thompson). Auditoria nova `analysis/audit_cec_v12_e305.py`: 34/34 (a de 303 tem 7 checagens de frases reescritas e fica superada). Anon 8 pp, sem caixas estouradas e sem texto identificador.
+
+**Limites.** O KG e o IDS usam o modelo (verdadeiro ou ajustado com forma multiplicativa); o KG falha em X400; as capturas tem meia largura de cerca de 0,15-0,3 da camada; a figura 1a nao mostra o KG.

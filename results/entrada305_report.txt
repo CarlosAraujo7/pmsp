@@ -1,0 +1,33 @@
+ENTRY 305 - horizon-aware learners (KG, IDS)
+
+validation (myopic reproduces Entry 303 / 304): main [True, True, True, True, True], spread [True, True, True, True, True, True, True, True, True, True, True, True]
+
+MAIN cells: ti, bstar, plugin, bstar_fit3 | kg/ids/myopic (true, fit3, fit5) | KG capture (true, fit3)
+X10    ti 39.758 B* 40.374 plugin 39.014 B*fit3 39.648 | true kg 40.377 ids 40.222 my 39.702 | fit3 kg 39.586 ids 39.560 my 39.164 | fit5 kg 39.569 ids 39.551 my 38.989 (hw ~0.27) | cap kg true 1.00 fit3 -0.28
+X25    ti 69.329 B* 70.508 plugin 68.944 B*fit3 70.246 | true kg 70.363 ids 70.111 my 69.448 | fit3 kg 70.148 ids 69.946 my 69.497 | fit5 kg 69.916 ids 69.890 my 69.131 (hw ~0.27) | cap kg true 0.88 fit3 0.69
+X40    ti 88.647 B* 89.633 plugin 88.376 B*fit3 89.490 | true kg 89.522 ids 89.280 my 88.874 | fit3 kg 89.435 ids 89.175 my 88.942 | fit5 kg 89.284 ids 89.245 my 88.713 (hw ~0.16) | cap kg true 0.89 fit3 0.80
+XN200  ti 89.757 B* 90.584 plugin 89.626 B*fit3 90.321 | true kg 90.279 ids 90.224 my 89.365 | fit3 kg 90.297 ids 90.114 my 89.796 | fit5 kg 90.150 ids 90.162 my 89.293 (hw ~0.14) | cap kg true 0.63 fit3 0.65
+X400   ti 90.589 B* 91.184 plugin 90.132 B*fit3 90.520 | true kg 90.457 ids 90.594 my 89.499 | fit3 kg 90.463 ids 90.309 my 90.051 | fit5 kg 90.458 ids 90.243 my 90.281 (hw ~0.28) | cap kg true -0.22 fit3 -0.21
+
+SPREAD cells: H | kg, ids, myopic (true) | thompson | kg_fit3 | bstar_fit3 | captures (kg true, kg fit3, bstar_fit3)
+T 1000 s  1.5 ti 34.425 H 0.004 | kg 34.522 ids 34.507 my 34.521 | ts 34.328 | kgfit3 33.706 | B*fit3 33.685 | cap nan nan nan
+T 1000 s    3 ti 39.878 H 0.550 | kg 40.431 ids 40.292 my 39.916 | ts 39.393 | kgfit3 39.646 | B*fit3 39.705 | cap 1.00 -0.42 -0.31
+T 1000 s   10 ti 48.717 H 1.005 | kg 49.832 ids 49.574 my 48.004 | ts 49.210 | kgfit3 49.657 | B*fit3 49.693 | cap 1.11 0.94 0.97
+T 1000 s   30 ti 49.255 H 1.146 | kg 50.523 ids 50.298 my 48.114 | ts 49.983 | kgfit3 50.478 | B*fit3 50.475 | cap 1.11 1.07 1.07
+T 2500 s  1.5 ti 66.293 H 0.489 | kg 66.587 ids 66.389 my 66.598 | ts 66.085 | kgfit3 65.736 | B*fit3 65.731 | cap nan nan nan
+T 2500 s    3 ti 69.448 H 1.103 | kg 70.374 ids 70.154 my 69.674 | ts 69.228 | kgfit3 70.125 | B*fit3 70.213 | cap 0.84 0.61 0.69
+T 2500 s   10 ti 69.637 H 1.557 | kg 71.131 ids 70.850 my 68.832 | ts 70.369 | kgfit3 70.922 | B*fit3 70.948 | cap 0.96 0.83 0.84
+T 2500 s   30 ti 69.537 H 1.721 | kg 71.207 ids 70.963 my 68.105 | ts 70.558 | kgfit3 70.704 | B*fit3 70.708 | cap 0.97 0.68 0.68
+T 4000 s  1.5 ti 90.652 H 0.301 | kg 90.913 ids 90.701 my 90.921 | ts 90.560 | kgfit3 90.628 | B*fit3 90.608 | cap nan nan nan
+T 4000 s    3 ti 88.757 H 0.915 | kg 89.530 ids 89.317 my 89.031 | ts 88.633 | kgfit3 89.416 | B*fit3 89.491 | cap 0.84 0.72 0.80
+T 4000 s   10 ti 88.225 H 1.395 | kg 89.568 ids 89.245 my 87.865 | ts 88.926 | kgfit3 89.345 | B*fit3 89.398 | cap 0.96 0.80 0.84
+T 4000 s   30 ti 88.137 H 1.538 | kg 89.603 ids 89.353 my 87.269 | ts 89.087 | kgfit3 89.125 | B*fit3 89.138 | cap 0.95 0.64 0.65
+
+PREDICTIONS
+P305-1: HELD - KG_true - myopic_true lower 90% bound > 0 in 5 of 5 main cells
+P305-2: HELD - KG_true capture >= 0.25 in 4 of 5 main cells; captures [1.004, 0.876, 0.887, 0.631, -0.221]
+P305-3: HELD - KG_fit3 - plugin (t,i) > 90% half-width in 5 of 5 main cells; diffs [0.571, 1.204, 1.06, 0.67, 0.332]
+P305-4: HELD - B*_fit3 - KG_fit3 lower 90% bound > 0 in 5 of 5 main cells; diffs [0.062, 0.098, 0.055, 0.025, 0.056]
+P305-5: HELD - KG_true - IDS_true >= 0 in 4 of 5 main cells; diffs [0.155, 0.251, 0.241, 0.055, -0.137]
+P305-6: HELD - spread cells with H >= 0.5: KG_true capture >= 0.5 in 9 of 9
+P305-7: HELD - KG_true - myopic_true larger at s=30 than at s=3 at 3 of 3 horizons

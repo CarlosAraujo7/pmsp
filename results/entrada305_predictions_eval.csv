@@ -1,0 +1,8 @@
+id,held,detail
+P305-1,True,KG_true - myopic_true lower 90% bound > 0 in 5 of 5 main cells
+P305-2,True,"KG_true capture >= 0.25 in 4 of 5 main cells; captures [1.004, 0.876, 0.887, 0.631, -0.221]"
+P305-3,True,"KG_fit3 - plugin (t,i) > 90% half-width in 5 of 5 main cells; diffs [0.571, 1.204, 1.06, 0.67, 0.332]"
+P305-4,True,"B*_fit3 - KG_fit3 lower 90% bound > 0 in 5 of 5 main cells; diffs [0.062, 0.098, 0.055, 0.025, 0.056]"
+P305-5,True,"KG_true - IDS_true >= 0 in 4 of 5 main cells; diffs [0.155, 0.251, 0.241, 0.055, -0.137]"
+P305-6,True,spread cells with H >= 0.5: KG_true capture >= 0.5 in 9 of 9
+P305-7,True,KG_true - myopic_true larger at s=30 than at s=3 at 3 of 3 horizons

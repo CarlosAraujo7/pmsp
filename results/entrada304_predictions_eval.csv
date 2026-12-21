@@ -1,0 +1,7 @@
+id,holds,detail
+P304-1,True,H strictly increasing in s at 3 of 3 budgets
+P304-2,True,H < 0.5 at s = 1.5 in 3 of 3
+P304-3,True,H >= 1.0 at s = 30 in 3 of 3
+P304-4,True,"myopic - (t,i) lower at s = 30 than at s = 3 in 3 of 3"
+P304-5,True,B*_fit3 captures >= 0.5 of H in 8 of 9 cells with H >= 0.5 (need 6)
+P304-6,True,B*_fit3 >= Thompson (true model) in 9 of 9 cells with H >= 0.5 (need 6)

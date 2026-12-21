@@ -1,0 +1,32 @@
+{
+ "kind": "spread",
+ "cell": "4000_10",
+ "n": 100,
+ "T": 4000,
+ "nrep": 20000,
+ "tune_runs": 500,
+ "qvals": [
+  0.1,
+  1.0,
+  10.0
+ ],
+ "atoms3": [
+  0.09102821015130401,
+  1.0,
+  10.192911339817151
+ ],
+ "myopic_equal_entry304": true,
+ "kg_true_mean": 89.56835,
+ "kg_true_se": 0.0959506474194521,
+ "ids_true_mean": 89.24455,
+ "ids_true_se": 0.0986587752943048,
+ "myopic_true_mean": 87.8655,
+ "myopic_true_se": 0.0999090815628336,
+ "kg_fit3_mean": 89.34515,
+ "kg_fit3_se": 0.09667385047438257,
+ "ids_fit3_mean": 89.06615,
+ "ids_fit3_se": 0.09895932677768586,
+ "myopic_fit3_mean": 88.11435,
+ "myopic_fit3_se": 0.09902537051218366,
+ "seconds": 19.226945400238037
+}
