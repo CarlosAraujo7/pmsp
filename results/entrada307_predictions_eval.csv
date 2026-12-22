@@ -1,0 +1,6 @@
+id,observed,held
+P307-1,"kg_fit3 - plugin: both +3.68/+1.50, shape -0.40/-0.49, add +2.59/+1.51 (X25/X40); 4 of 6 >= -0.10 (fails under the shape truth)",False
+P307-2,"kg_fit3 - my_fit3: both +1.56/+1.74, shape +0.11/-0.04, add +2.44/+1.28; 4 of 6 > 0.5",True
+P307-3,"bstar_fit3 - kg_fit3: both -0.09/-0.53, shape -0.03/+0.06, add -0.01/+0.06; 5 of 6 within 0.25 (fails in both X40)",False
+P307-4,"capture of kg_fit3 in the 5 cells with layer >= 0.5: both X25 0.44, shape X25 -1.84, shape X40 -3.69, add X25 0.56, add X40 0.16; lower than Entry 305 (0.694/0.799) in 5 of 5",True
+P307-5,"history layer under 'both': X25 3.02 (> 1.18), X40 0.41 (< 0.99); 1 of 2",False

@@ -6395,3 +6395,38 @@ O KG ganha sempre em q = 0,3 (larga o RLS_2: 307/627/1.295 tentativas) e perde e
 **v13 (22/12).** Frases novas: KG em n = 400 "only ties (t,i): it gains 1.5 points at q=0.3 and loses 1.2 at q=1 by testing RLS_2 too long (post hoc)"; nas limitacoes, o valor (t, i) vem da subida, mas novas partidas somam <= 0,005 e ele coincide com a busca em 12 celulas pequenas; no DE, com A fixo por funcao o limite fica acima da margem em 4 funcoes e em 1 se A for escolhido nas instancias de afinacao (post hoc); contagem de previsoes 42 de 44 em sete baterias (300-306). Cortes para voltar a 8 paginas: "(the validated policy reaches the error floor)", "Refining (t,i) to 200 blocks adds <= 0.06", "(the later ones also time-stamped in a public repository)", "(with a wrong prior it falls below the schedule)". Anonimo 8 pp, 0 overfull, sem texto identificador; audit_cec_v13 47/47 (checagens novas de 306/306b/306c; a contagem agora inclui 306 e le os valores logicos explicitamente).
 
 **Em andamento:** Entrada 307 (C1, verdade mal especificada) lancada em 22/12 com 2 workers depois da 306, hashes conferidos antes do lancamento.
+
+
+## 2026-12-22 - Entrada 307 (C1, registrada): KG com o modelo ajustado sob verdades mal especificadas
+
+Hashes do pre-registro (commit 6c35a75) conferidos antes e depois da bateria: todos iguais. 6 trabalhos (verdades both/shape/add x celulas X25/X40), 2 workers, BelowNormal, cerca de 1 h 30 min de parede. Tabela: results/entrada307_table.csv; avaliacao: results/entrada307_predictions_eval.csv.
+
+| verdade | celula | oraculo | B* | (t,i) verdade | (t,i) ajustada | KG fit3 | miope fit3 | B* fit3 | camada H | captura KG |
+|---|---|---|---|---|---|---|---|---|---|---|
+| both | X25 | 83.61 | 81.99 | 78.98 | 76.61 | 80.29 | 78.73 | 80.20 | 3.02 | 0.44 |
+| both | X40 | 97.33 | 97.25 | 96.84 | 94.22 | 95.72 | 93.98 | 95.20 | 0.41 | -2.70 |
+| shape | X25 | 65.64 | 64.59 | 64.04 | 63.43 | 63.02 | 62.91 | 62.99 | 0.55 | -1.84 |
+| shape | X40 | 90.06 | 89.14 | 88.64 | 87.28 | 86.79 | 86.83 | 86.85 | 0.50 | -3.69 |
+| add | X25 | 72.47 | 71.33 | 69.48 | 67.92 | 70.52 | 68.07 | 70.51 | 1.85 | 0.56 |
+| add | X40 | 90.73 | 89.73 | 88.10 | 86.85 | 88.36 | 87.07 | 88.41 | 1.63 | 0.16 |
+
+Meia largura de 90% do KG: 0,11-0,28.
+
+Previsoes: 2 de 5 valeram.
+- P307-1 FALHOU (4 de 6): o KG fica abaixo da (t, i) ajustada sob a verdade 'shape' (-0,40 e -0,49); nas outras quatro celulas fica 1,5 a 3,7 acima.
+- P307-2 VALEU (4 de 6): KG menos miope > 0,5 sob both e add; sob shape +0,11 e -0,04.
+- P307-3 FALHOU (5 de 6): em both X40, B* fit3 fica 0,53 abaixo do KG.
+- P307-4 VALEU (5 de 5 celulas com H >= 0,5): a captura cai em relacao a Entrada 305.
+- P307-5 FALHOU (1 de 2): sob both a camada cresce em X25 (3,02 > 1,18), mas cai em X40 (0,41 < 0,99), porque com RLS_1 tambem informativo o oraculo, B* e (t, i) quase saturam em X40 (perto de 97 de 100).
+
+**Leitura.**
+- Quando q muda a forma da curva do RLS_2 ao longo dos niveis ('shape'), o modelo multiplicativo ajustado leva o KG (e o B* planejado nele) a ficar abaixo da politica offline ajustada nos mesmos dados: o valor da informacao so se realiza com um modelo de forma certa, e o erro de forma pode inverter o sinal.
+- Sob erros de nivel (both, add) o KG continua bem acima da (t, i) ajustada, mas a captura da camada verdadeira cai (0,16 a 0,56, ou negativa em both X40, onde a camada e' pequena e o proprio ajuste custa 2,6 pontos a (t, i)).
+- O KG continua perto do B* planejado no mesmo modelo errado em 5 de 6 (exceto both X40, onde o KG fica a frente).
+
+**v13.**
+- Discussao: frase nova (KG 1,5 a 3,7 acima da politica ajustada offline sob tres verdades mal especificadas, 0,4 a 0,5 abaixo dela se q muda a forma da curva do RLS_2; registrada, 2 de 5).
+- Resumo: "unless the hidden quality changes the shape of the feedback".
+- Contagem: 44 de 49 em oito baterias (300-307).
+- Cortes para manter 8 paginas: a repeticao "on a fitted model, a one-step knowledge-gradient rule nearly reaches..." na discussao (o resultado continua no RQ), "(mean gains -0.05 to -1.50 decades; ...)", "compiled (numba)", "Gallagher's 21 peaks", e a limitacao (iv) encurtada.
+- Anonimo 8 pp, 0 overfull, sem texto identificador; audit_cec_v13 48/48 (checagem nova de 307; a contagem le 300-307).

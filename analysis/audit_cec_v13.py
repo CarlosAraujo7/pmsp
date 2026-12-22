@@ -52,6 +52,9 @@ _imp = max(_json.load(open(ROOT / "results" / f"entrada306_main_{c}.json"))["imp
 _T6 = pd.read_csv(ROOT / "results" / "entrada306_tiny.csv")
 check("E306: new starts add <= 0.005; 12 tiny cells reach the reference", _imp <= 0.005 and len(_T6) == 12 and _T6.gap.max() <= 0.01 and "new starts add $\\le0.005$" in TEX and "in $12$ small cells" in TEX, f"{_imp:.4f}")
 _B = pd.read_csv(ROOT / "results" / "entrada306b_de_bound.csv")
+_E7 = pd.read_csv(ROOT / "results" / "entrada307_table.csv")
+_ok = _E7[_E7.truth != "shape"].kg_m_plugin; _bad = _E7[_E7.truth == "shape"].kg_m_plugin
+check("E307: KG fit3 vs fitted (t,i): +1.5..+3.7 (both, add), -0.4..-0.5 (shape)", r(_ok.min(), 1) == "1.5" and r(_ok.max(), 1) == "3.7" and r(-_bad.max(), 1) == "0.4" and r(-_bad.min(), 1) == "0.5" and "stays $1.5$ to $3.7$ points above the policy fitted offline" in TEX and "falls $0.4$ to $0.5$ below it" in TEX, _E7.kg_m_plugin.round(3).tolist())
 check("E306b: fixed-A bound above the margin in 4, cross-fitted in 1; 25-outcome bound in 10", int((_B.phi_up_fixedA > 0.1).sum()) == 4 and int((_B.phi_up_fixedA_crossfit > 0.1).sum()) == 1 and int((_B.phi_up_25 > 0.1).sum()) == 10 and "with $A$ fixed per function, as without hindsight, $4$, and $1$" in TEX)
 ic = M.ids_true_capture
 check("IDS (true) captures 0.56 to 0.75 for n<=200", r(ic[small].min(), 2) == "0.56" and r(ic[small].max(), 2) == "0.75" and "IDS $0.56$ to $0.75$" in TEX, ic.round(3).to_dict())
@@ -115,11 +118,11 @@ check("anonymous PDF text: no diary 'Entry NNN' references", not re.search(r"Ent
 import pandas as _pd
 TEXSRC = TEX if isinstance(TEX, str) else Path(TEX).read_text(encoding="utf-8")
 _held = _tot = 0
-for _e in range(300, 307):
+for _e in range(300, 308):
     _d = _pd.read_csv(ROOT / "results" / f"entrada{_e}_predictions_eval.csv")
     _c = "holds" if "holds" in _d.columns else "held"
     _held += int(_d[_c].map(lambda v: str(v).strip().lower() in ("true", "yes", "1")).sum()); _tot += len(_d)
-check(f"prediction tally {_held} of {_tot} (Entries 300-306) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
+check(f"prediction tally {_held} of {_tot} (Entries 300-307) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
 check("tally sits next to the internal/sequential caveat", "not a public registry; batteries were sequential" in TEXSRC)
 check("anonymous PDF text: no identifying strings", not re.search(r"Ara.jo|carlos|uece|CarlosAraujo7", txt, flags=re.I))
 for _phrase in ("is, by construction, the value of the information", "as finite-horizon theory prescribes", "the potential of two-segment policies in DE",
