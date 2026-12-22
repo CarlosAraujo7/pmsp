@@ -1,0 +1,6 @@
+id,prediction,decision_rule
+P307-1,"Robustness of the ordering: with the fitted multiplicative model under a misspecified truth, KG is not worse than the fitted (t,i) plug-in policy","kg_fit3_mean - plugin >= -0.10 in 6 of 6 cells (truth x cell)"
+P307-2,"KG keeps beating the Bayes-myopic learner on the same fitted model","kg_fit3_mean - my_fit3_mean > 0.5 (the laboratory margin) in at least 4 of 6 cells"
+P307-3,"KG stays close to the Bayes-optimal policy planned on the same (wrong) fitted model","|bstar_fit3_mean - kg_fit3_mean| <= 0.25 in 6 of 6 cells"
+P307-4,"Misspecification costs capture: in the cells whose history layer (B* - (t,i) under the truth) is at least 0.5, the capture (kg_fit3 - ti)/(B* - ti) is lower than the capture of kg_fit3 in the same (n,T) cell under the right form (Entry 305: X25 0.694, X40 0.799)","lower in at least 75% of the cells with history layer >= 0.5 (if no cell has a layer >= 0.5, the prediction is void and reported as such)"
+P307-5,"Under the truth 'both' (RLS_1 also informative) the history layer is larger than under 'mult' in the same cell (Entry 300: X25 1.18, X40 0.99)","bstar - ti larger than the Entry 300 layer in 2 of 2 cells"

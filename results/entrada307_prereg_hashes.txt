@@ -1,0 +1,10 @@
+# frozen 2026-12-22T02:41:06+00:00
+f13286679a7bf38326ff12832d92b683  pmsp/lo_misspec.py
+e122ee073ec5e51cc8fc1594880bc1e5  experiment/run_cycle70_misspec_entrada307.py
+858fa2a7d8c3ea357a3f8a2b722b6d7f  tests/test_lo_misspec_entrada307.py
+0a7e70c42dbdaaa50b2f6dc8bc413e94  results/entrada307_predictions.csv
+2d49e7104977b703ba66d12d1f812836  preregistro_entrada307_2026-12-22.md
+af66e681133bc45a52a12af8a0367c33  pmsp/lo_plugin.py
+2d260add0467ee983f78a2a5dbc3aa6e  pmsp/lo_matched.py
+b133f23285aca5ae1f876ae75e160d84  pmsp/lo_ti.py
+cff4880884194b4a0aea0c3dd9c2c3b4  pmsp/lo_bamdp.py
