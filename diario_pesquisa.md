@@ -6552,3 +6552,38 @@ Cortes para manter as 8 páginas:
 - da limitação (ii), "as the best of 25 noisy outcomes it is optimistic", agora coberta pela nula de ruído.
 
 Auditoria 58/58.
+
+## 2026-12-22 — Entrada 310 (camada C1 da sexta revisão): a camada do histórico se anula quando n cresce — 3 de 5 previsões
+
+**Registro e execução.**
+- Pré-registro: `preregistro_entrada310_2026-12-22.md`, commit b1dc21d, hashes congelados às 20:34:46Z e conferidos na avaliação (`analysis/eval_entrada310.py`).
+- 30 valores exatos, sem simulação; ~25 min com 2 workers.
+- Saídas: `results/entrada310_*_c*_n*.json`, `entrada310_table.csv`, `entrada310_predictions_eval.csv`.
+- Teste: `tests/test_lo_scaling_entrada310.py`. O valor exato da política de faixas bate com uma simulação independente da cadeia; a política nunca passa do oráculo.
+
+**Achado (exploratório no piloto com c = 0.4, confirmado aqui).** Com c = T/n² fixo, o estado (t, i) revela q quando a execução é longa. A política (t, i) de faixas (sonda com RLS_2 por n^a passos, depois a ação do oráculo da classe MAP lida na posição (t, i)) dá um limite superior exato da camada do histórico (O − faixas ≥ O − S ≥ B − S):
+
+| verdade, c | n=100 | 200 | 400 | 800 | 1600 | inclinação log-log |
+|---|---|---|---|---|---|---|
+| mult 0.1 | 1.95 | 1.56 | 1.22 | 0.97 | 0.69 | −0.37 |
+| mult 0.25 | 3.01 | 2.11 | 1.51 | 1.02 | 0.69 | −0.53 |
+| mult 0.4 (piloto) | 2.47 | 1.91 | 1.39 | 0.96 | 0.59 | −0.51 |
+| shape 0.25 | 2.13 | 1.68 | 1.20 | 0.81 | 0.55 | −0.50 |
+| add 0.25 | 3.50 | 2.25 | 1.40 | 0.84 | 0.48 | −0.72 |
+| both 0.25 | 9.43 | 10.25 | 13.12 | 14.82 | 15.60 | +0.20 |
+
+**Previsões.** Valeram P310-1 (queda monotônica para mult c = 0.1 e 0.25), P310-2 (< 0.75 em n = 1600) e P310-3 (inclinações −0.37 e −0.53 dentro de [−0.75, −0.35]). Falharam:
+- P310-4: a verdade both cresce.
+- P310-5: só 1 de 6 células abaixo de 0.5 em n = 1600; as outras ficam entre 0.55 e 0.69.
+
+**Por que both falha.** Com q nos dois operadores em sentidos opostos (P1·q^−1/2, P2·q), a taxa máx(P1 q^−1/2, q P2) não é monotônica em q. As trajetórias de nível das classes sob os seus oráculos se cruzam, e a classificação pela posição erra onde as ações diferem. É uma falha do CERTIFICADO, não prova de camada grande: em n = 100 a (t, i) da subida (78.98) fica muito acima das faixas (74.18).
+
+**Leitura.**
+- Quando q ordena as trajetórias (a condição da proposição: máx_a P_a^q(i) monotônico em q), a camada que só o aprendizado online agrega é um efeito de execução finita. O próprio estado vira estatística suficiente de q, e o limite cai como ~n^−1/2. A verdade shape não satisfaz a condição, mas o certificado funciona mesmo assim.
+- Em n ≤ 1600 o limite ainda está na ordem da margem (0.5 a 0.7), então "anula-se" é assintótico, não "já é zero".
+- Isso reformula "cresce com o espalhamento": vale com n fixo. Com n crescendo, a camada some.
+
+**Proposição** (para o texto). Com T = c n², q de suporte finito e máx_a P_a^q(i) crescente em q em cada nível: O − S → 0 e, portanto, B − S → 0 (em pontos).
+Esboço da prova: a política (t, i) que joga RLS_2 por n^a passos (1.5 < a < 2) separa os níveis das classes por Θ(n^{a−1}), com flutuação Θ(n^{(a−1)/2}). Depois, sob os oráculos de cada classe, a ordem das taxas mantém as trajetórias ordenadas e afastando-se, enquanto a flutuação é O(√n). Ler a classe na posição e jogar a ação do seu oráculo perde o(1) pontos, e a sonda custa O(n^{a−2}).
+
+Contagem: 56 de 65 em onze baterias.
