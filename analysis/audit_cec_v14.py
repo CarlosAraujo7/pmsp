@@ -61,6 +61,19 @@ check("R6-A: KG capture claim restricted to n<=200 in the abstract", "of it for 
 check("R6-A: 'form-free' replaced by 'no assumed functional form'", "form-free" not in TEX and "no assumed functional form" in TEX)
 check("R6-A: DE floor functions flagged as without headroom; validated competitor knows the function", "so without headroom" in TEX and "unlike the learners, knows the function" in TEX)
 check("R6-A: prediction tally framed as a record, not confirmatory evidence", "not confirmatory evidence" in TEX)
+_B1 = pd.read_csv(ROOT / "results" / "r6b1_capture_ci.csv")
+_b1 = _B1[(_B1.source == "E305 main") & (_B1.learner == "kg_true") & (_B1.cell != "X400")]
+check("R6-B1: 90% lower ends of the KG capture 0.47 to 0.73 (n<=200)", r(_b1.lo.min(), 2) == "0.47" and r(_b1.lo.max(), 2) == "0.73" and "$90\\%$ lower ends $0.47$ to $0.73$" in TEX, f"{_b1.lo.round(3).tolist()}")
+_B2 = pd.read_csv(ROOT / "results" / "r6b2_de_bound_null.csv")
+_b2 = _B2[_B2.phi_up > 0.1]
+check("R6-B2: noise-only null as large as the bound in all 10 functions above the margin", len(_b2) == 10 and bool((_b2.phi_null >= _b2.phi_up - 1e-12).all()) and "noise-only null with the same covariance is as large as the bound in all $10$" in TEX)
+_E9 = pd.read_csv(ROOT / "results" / "entrada309_table.csv")
+_a9, _c9 = _E9[_E9.N == 500], _E9[_E9.N == 100]
+from scipy.stats import spearmanr as _sp
+_rho9, _rho9c = _sp(_a9.Hhat, _a9.H).correlation, _sp(_c9.Hhat, _c9.H).correlation
+_ag9 = int((np.sign(_a9.Hhat - 0.5) == np.sign(_a9.H - 0.5)).sum())
+check("R6-B3/E309: pre-run diagnostic Spearman 0.89 (0.85 with 100 runs), 19 of 22, overestimate 0.29, 6 of 6", len(_a9) == 22 and r(_rho9, 2) == "0.89" and r(_rho9c, 2) == "0.85" and _ag9 == 19 and r((_a9.Hhat - _a9.H).mean(), 2) == "0.29"
+      and "Spearman $0.89$ ($0.85$ with $100$ runs), $19$ of $22$" in TEX and "overestimate of $0.29$" in TEX and "registered, $6$ of $6$" in TEX and "(Spearman $0.89$)" in TEX, f"{_rho9:.3f} {_rho9c:.3f} {_ag9}")
 check("C2 corollary stated and its unit test present", "Corollary (zero in-run layer)" in TEX and "if and only if one $(t,i)$ policy is optimal for every $q$ of positive probability" in TEX and (ROOT / "tests" / "test_zero_layer_c2.py").exists())
 _E7 = pd.read_csv(ROOT / "results" / "entrada307_table.csv")
 _ok = _E7[_E7.truth != "shape"].kg_m_plugin; _bad = _E7[_E7.truth == "shape"].kg_m_plugin
@@ -88,7 +101,6 @@ rs = L.ratio_ts - sch          # as in analysis/audit_cec_v11.py (exact schedule
 check("learned-table Thompson -0.1 to +0.8 from the schedule", r(rs.min(), 1) == "-0.1" and r(rs.max(), 1) == "0.8" and "$-0.1$ to $+0.8$ points from the schedule" in TEX, rs.round(3).to_dict())
 gen = -(np.maximum(L.ctx_ts, L.ctx_eb) - sch)   # best generic learner per cell, as in analysis/audit_cec_v11.py
 genall = gen
-check("generic contextual learners 0.6 to 5.5 below the schedule", r(gen.min(), 1) == "0.6" and r(genall.max(), 1) == "5.5" and "$0.6$ to $5.5$ below it" in TEX, f"best {gen.round(2).to_dict()} worst {genall.max():.2f}")
 check("table: KG columns match Entry 305", all(f"${M.loc[c, 'kg_true']:.2f}$" in (ROOT / "cec" / "tab_ladder_v12.tex").read_text() for c in M.index))
 check("Bayes-myopic of Entry 305 equals Entry 300 (validation)", bool(M.valid.all()) and np.allclose(M.myopic_true.values, L.loc[M.index, "myopic_ideal"].values, atol=1e-9))
 # --- informativeness sweep
@@ -101,7 +113,7 @@ sh30 = E4[E4.s == 30.0].share
 check("share at s=30 up to 38% of the oracle's advantage", int(round(100 * sh30.max())) == 38 and "at $s=30$ (up to $38\\%$ of the oracle's advantage)" in TEX, sh30.round(3).tolist())
 sel = S[S.H >= 0.5]
 check("9 cells with H >= 0.5", len(sel) == 9)
-check("KG (true) captures 0.84 to 1.1 in them", r(sel.kg_true_capture.min(), 2) == "0.84" and r(sel.kg_true_capture.max(), 1) == "1.1" and "KG $0.84$ to $1.1$" in TEX, sel.kg_true_capture.round(3).tolist())
+check("KG (true) captures 0.84 to 1.1 in them", r(sel.kg_true_capture.min(), 2) == "0.84" and r(sel.kg_true_capture.max(), 1) == "1.1" and "KG captures $0.84$ to $1.1$" in TEX, sel.kg_true_capture.round(3).tolist())
 ts10 = sel[sel.s >= 10].thompson_capture
 check("Thompson captures about half for s >= 10 (0.47-0.64)", ts10.min() >= 0.45 and ts10.max() <= 0.65, ts10.round(3).tolist())
 my = sel[sel.s >= 10].myopic_true_capture
@@ -128,11 +140,11 @@ check("anonymous PDF text: no diary 'Entry NNN' references", not re.search(r"Ent
 import pandas as _pd
 TEXSRC = TEX if isinstance(TEX, str) else Path(TEX).read_text(encoding="utf-8")
 _held = _tot = 0
-for _e in range(300, 309):
+for _e in range(300, 310):
     _d = _pd.read_csv(ROOT / "results" / f"entrada{_e}_predictions_eval.csv")
     _c = "holds" if "holds" in _d.columns else "held"
     _held += int(_d[_c].map(lambda v: str(v).strip().lower() in ("true", "yes", "1")).sum()); _tot += len(_d)
-check(f"prediction tally {_held} of {_tot} (Entries 300-308) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
+check(f"prediction tally {_held} of {_tot} (Entries 300-309) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
 check("tally sits next to the internal/sequential caveat", "not a public registry; batteries were sequential" in TEXSRC)
 check("anonymous PDF text: no identifying strings", not re.search(r"Ara.jo|carlos|uece|CarlosAraujo7", txt, flags=re.I))
 for _phrase in ("is, by construction, the value of the information", "as finite-horizon theory prescribes", "the potential of two-segment policies in DE",

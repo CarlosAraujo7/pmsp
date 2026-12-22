@@ -6532,3 +6532,23 @@ Ressalvas, lidas depois de avaliar:
 - As tabelas da Entrada 304 e a coluna B* vêm da DP exata. O piloto usou sementes de piloto e está divulgado no pré-registro.
 
 Contagem de previsões: com esta bateria, 53 de 60 em dez baterias do laboratório e do potencial do DE.
+
+Correção (2026-12-22, auditoria do v14): o Spearman da Entrada 309 com N=500 é 0.8950, que arredonda para 0.89, não 0.90 como escrevi na mensagem do commit 885f926. O texto do artigo usa 0.89. Sem a célula do ótimo local do EM, o valor é 0.98.
+
+## 2026-12-22 — v14: camada B incorporada ao texto
+
+- **Resumo:** ganhou uma frase sobre o diagnóstico pré-execução (Spearman 0.89 em 22 células, superestima).
+- **Laboratório:** novo parágrafo "A pre-run diagnostic" com 0.89 (0.85 com 100 execuções), 19 de 22, superestimação de 0.29 que cresce com a camada, uma falha por fusão de classes no EM, registrado 6 de 6; termina com "ranks and triages cells, it does not size the layer".
+- **KG:** limites inferiores de 90% da captura, 0.47 a 0.73.
+- **DE:** "a noise-only null with the same covariance is as large as the bound in all 10 (post hoc)".
+- **Contagem:** dez baterias, 53 de 60.
+- **Regra de uso:** passa a pedir também a estimativa da camada no modelo ajustado.
+
+Cortes para manter as 8 páginas:
+- a frase dos aprendizes contextuais genéricos (0.6 a 5.5 abaixo do cronograma); a verificação correspondente saiu da auditoria;
+- "Thompson captures about half for s>=10";
+- detalhes da credencial alinhada (f_opt; "three reach parity");
+- "a permutation test finds" e "the reward of a run is finite";
+- da limitação (ii), "as the best of 25 noisy outcomes it is optimistic", agora coberta pela nula de ruído.
+
+Auditoria 58/58.
