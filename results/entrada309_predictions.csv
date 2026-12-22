@@ -1,0 +1,7 @@
+id,prediction,rule
+P309-1,"With N=500 tuning runs the predicted layer Hhat=B_em-S_em ranks the true layer H=B*-(t,i) across the 22 cells","Spearman(Hhat,H) >= 0.70 at N=500"
+P309-2,"With N=500 the diagnostic separates cells above and below the 0.5-point margin","sign(Hhat-0.5) == sign(H-0.5) in >= 18 of 22 cells at N=500"
+P309-3,"With N=500 the diagnostic is accurate to within the margin","|Hhat-H| <= 0.5 in >= 16 of 22 cells at N=500"
+P309-4,"The diagnostic overestimates the layer (the fitted latent classes are more spread than the truth)","mean(Hhat-H) > 0 at N=500"
+P309-5,"Fewer tuning runs make the diagnostic worse","median |Hhat-H| at N=100 > median |Hhat-H| at N=500"
+P309-6,"The Bayes-adaptive layer of the fitted model predicts better than its EVPI","Spearman(Hhat,H) > Spearman(Uhat,H) at N=500, Uhat=O_em-S_em"
