@@ -1,0 +1,16 @@
+# frozen 2026-12-22T06:37:56+00:00
+4b9ece7c59b731352330d31b06548b5b  pmsp/lo_lab2.py
+f13286679a7bf38326ff12832d92b683  pmsp/lo_misspec.py
+b133f23285aca5ae1f876ae75e160d84  pmsp/lo_ti.py
+e9a2521501a57171ce2129ec2db4acc5  experiment/run_cycle71_lab2_entrada308.py
+dd392e4fce0641794dc76ab8cd87ac51  tests/test_lo_lab2_entrada308.py
+6ea630e890d3f41a7b5e0a36720fe7db  results/entrada308_predictions.csv
+3d667a087774a56aa1818106f044f3fa  preregistro_entrada308_2026-12-22.md
+9880ce81e080a4e18c27a243e1e39987  results/entrada305_table_main.csv
+dc38a4291ee87d9575a3e9a337b03a3e  results/entrada303_table.csv
+2720555a4b26288a36c1cbc300c9b25b  results/entrada307_shape_X25.json
+af2a63358a484a3cf26b9fb76d48df65  results/entrada307_shape_X40.json
+981817c346c6b669472ec5521a78f0fb  results/entrada307_both_X25.json
+d2a6c17ca9283e3558854b7efa56d1f9  results/entrada307_both_X40.json
+c7598e030fbead9bbbf1ee944cdeb936  results/entrada307_add_X25.json
+cf37d064c10125b9d67bc77719da2604  results/entrada307_add_X40.json

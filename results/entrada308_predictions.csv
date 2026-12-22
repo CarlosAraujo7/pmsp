@@ -1,0 +1,6 @@
+id,prediction,decision_rule
+P308-1,"With the right form (true tables per class, both operators informative) the knowledge gradient captures at least half of the history layer","(kg_true - ti) / (bstar - ti) >= 0.5 in at least 6 of the 7 cells whose layer is >= 0.5 (all but both X40)"
+P308-2,"With the form-free fitted model (EM, K = 3, 5 level bins) KG is not worse than the (t,i) policy planned on the same fitted model","kg_em - em_ti >= -0.10 in 8 of 8 cells"
+P308-3,"Under the shape truth the form-free fit repairs the sign reversal of Entry 307: KG on the EM model beats KG on the fitted multiplicative model","kg_em - kg_fit3_mult > 0.5 in 2 of 2 shape cells"
+P308-4,"Under the multiplicative truth the extra flexibility costs little","|kg_em - kg_fit3_mult| <= 0.30 in 2 of 2 mult cells"
+P308-5,"KG keeps beating the Bayes-myopic learner on the same EM model","kg_em - my_em > 0.5 in at least 5 of 8 cells"
