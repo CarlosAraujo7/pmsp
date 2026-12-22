@@ -1,0 +1,6 @@
+id,prediction,rule
+P310-1,"Under the multiplicative truth the upper bound O-band on the in-run layer shrinks with n for c=0.1 and c=0.25","gap strictly decreasing over n=100,200,400,800,1600 for both c"
+P310-2,"At n=1600 the bound is below 0.75 points for the multiplicative truth","gap(n=1600) < 0.75 for c=0.1 and c=0.25"
+P310-3,"The bound decays roughly like n^(-1/2)","least-squares slope of log(gap) on log(n) in [-0.75,-0.35] for mult c=0.1 and c=0.25"
+P310-4,"The bound also shrinks under the misspecified truths (shape, both, add; c=0.25)","gap(n=1600) < gap(n=100) and gap(1600) < gap(400) for each of the three truths"
+P310-5,"At n=1600 the bound is below the 0.5-point margin for at least half of the six cells","gap(n=1600) < 0.5 in >= 3 of the 6 cells (mult c=0.1,0.25,0.4; shape, both, add c=0.25)"
