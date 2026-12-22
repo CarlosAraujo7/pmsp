@@ -6449,3 +6449,41 @@ O texto de "Informativeness" agora remete ao corolario: a camada so pode ser pos
 - "Not yet externally reviewed." so aparece no rascunho (\ifanon), nao no PDF anonimo.
 - Cortes para manter 8 paginas: "so that any policy of the family, adaptive or not, ... on that run" encurtado; a frase "Bent Cigar and the two Rosenbrock ... 86%" foi fundida com a da previsao que falhou (a referencia "those three functions" teria ficado solta); "(median 0.58 positive rewards ...)"; "(the best capture 23-61%)"; "(55-73% of its choices on R||Cmax)"; "and is an upper bound"; a frase "The competitor of a learner must therefore include state feedback ..." (repetida na regra de uso); "in parameter control and scheduling the potential is still a lower bound" (dito no RQ2); "0.57 for a class-free regression" na discussao (continua no RQ3); a frase da exploracao encurtada.
 - Anonimo 8 pp, 0 overfull, sem texto identificador; audit_cec_v13 49/49 (checagem nova do corolario e do teste).
+
+## 2026-12-22 - Entrada 308 (C3, registrada): segundo laboratorio, em que a qualidade oculta muda a forma do retorno
+
+Pre-registro 598a488, hashes conferidos depois da bateria: todos iguais. 8 trabalhos (verdades mult/shape/both/add x X25/X40), 2 workers, BelowNormal, cerca de 40 min. Piloto em sementes de teste declarado no pre-registro. Conferencia: kg_true sob mult reproduz o kg_true da Entrada 305 com diferenca 0,000 nas duas celulas. Tabela: results/entrada308_table.csv.
+
+| verdade | celula | (t,i) verdade | B* | H | kg_true | captura | em_ti | kg_em | kg_em - em_ti | kg_fit3 (mult) | kg_em - my_em |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| mult | X25 | 69.33 | 70.51 | 1.18 | 70.36 | 0.88 | 69.03 | 69.85 | +0.82 | 70.15 | +0.49 |
+| mult | X40 | 88.65 | 89.63 | 0.99 | 89.52 | 0.89 | 88.58 | 89.31 | +0.73 | 89.44 | +0.38 |
+| shape | X25 | 64.04 | 64.59 | 0.55 | 64.34 | 0.56 | 63.59 | 63.79 | +0.20 | 63.02 | +0.06 |
+| shape | X40 | 88.64 | 89.14 | 0.50 | 88.99 | 0.70 | 88.16 | 88.44 | +0.28 | 86.79 | +0.04 |
+| both | X25 | 78.98 | 81.99 | 3.02 | 81.33 | 0.78 | 78.55 | 80.42 | +1.87 | 80.29 | -0.51 |
+| both | X40 | 96.84 | 97.25 | 0.41 | 96.72 | -0.29 | 96.78 | 96.47 | -0.31 | 95.72 | +0.02 |
+| add | X25 | 69.48 | 71.33 | 1.85 | 71.17 | 0.92 | 68.24 | 69.92 | +1.67 | 70.52 | +1.35 |
+| add | X40 | 88.10 | 89.73 | 1.63 | 89.47 | 0.84 | 87.89 | 88.50 | +0.61 | 88.36 | +0.52 |
+
+Meia largura de 90% do KG-EM: 0,09 a 0,28.
+
+Previsoes: 3 de 5 valeram.
+- P308-1 VALEU (7 de 7): com a forma certa, o KG captura 0,56 a 0,92 da camada em todas as celulas com camada >= 0,5.
+- P308-2 FALHOU (7 de 8): o KG-EM fica acima da (t,i) planejada no mesmo modelo EM por 0,20 a 1,87, exceto em both X40 (-0,31; camada 0,41, perto do teto).
+- P308-3 VALEU: sob shape, o KG-EM supera o KG de forma multiplicativa por +0,76 e +1,65; a inversao de sinal da Entrada 307 some contra a politica ajustada (o KG-EM fica acima da em_ti e da plug-in multiplicativa).
+- P308-4 VALEU (no limite em X25: -0,297): a flexibilidade custa 0,30 e 0,12 sob mult.
+- P308-5 FALHOU (2 de 8): no modelo EM o KG mal supera o miope (+0,04 a +0,49, exceto add X25 +1,35 e add X40 +0,52; both X25 -0,51).
+
+**Leitura.**
+- A tese "o valor da informacao se realiza quando a forma do modelo esta certa" se confirma num segundo laboratorio: com as tabelas verdadeiras, o KG captura a maior parte da camada em quatro verdades diferentes.
+- Um modelo livre de forma, ajustado nas mesmas 500 execucoes, mantem o KG acima da melhor politica offline com os mesmos dados em 7 de 8, inclusive quando q muda a forma.
+- Mas captura menos da camada verdadeira: sob shape fica abaixo da (t,i) com o modelo VERDADEIRO (-0,45 e -0,40).
+- Com os dois operadores informativos (both), o miope aprende passivamente e o KG explora demais (miope verdadeiro supera KG verdadeiro em both X25 por 0,42; no EM por 0,51), um limite do KG de um passo.
+
+**v13.**
+- Discussao: frase da 307 fundida com a da 308 (captura 0,56-0,92 com a forma certa; KG-EM 0,2-1,9 acima da (t,i) planejada no modelo EM em 7 de 8; registrada, 3 de 5).
+- Resumo: "and, with a form-free fitted model, also when the hidden quality changes the shape of the feedback".
+- Contagem: 47 de 54 em nove baterias (300-308).
+- Limitacao (i): saiu "their data-driven versions assume its multiplicative form", que deixou de valer.
+- Cortes: "its size set by how much the hidden variable spreads"; "and a credit on a mixed trajectory does not decompose by action"; o teste de permutacao em parenteses; a frase "Exploration is not a law" na discussao (continua no RQ3).
+- Anonimo 8 pp, 0 overfull, sem texto identificador; audit_cec_v13 50/50.
