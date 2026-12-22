@@ -6430,3 +6430,22 @@ Previsoes: 2 de 5 valeram.
 - Contagem: 44 de 49 em oito baterias (300-307).
 - Cortes para manter 8 paginas: a repeticao "on a fitted model, a one-step knowledge-gradient rule nearly reaches..." na discussao (o resultado continua no RQ), "(mean gains -0.05 to -1.50 decades; ...)", "compiled (numba)", "Gallagher's 21 peaks", e a limitacao (iv) encurtada.
 - Anonimo 8 pp, 0 overfull, sem texto identificador; audit_cec_v13 48/48 (checagem nova de 307; a contagem le 300-307).
+
+## 2026-12-22 - C2: corolario da camada nula (proposicao formal)
+
+Pedido do Carlos: "Pode seguir com o C2 e depois o C3".
+
+**Enunciado (v13, depois da proposicao da otimalidade miope).** Sejam S <= B <= O os valores da melhor politica (t, i), da Bayes-otima e do oraculo sob uma priori sobre q. Entao O = S (e logo B = S) se e so se uma politica (t, i) e' otima para todo q de probabilidade positiva. No laboratorio, pela proposicao, isso vale quando os limiares miopes de nivel coincidem entre os q; logo a camada do historico so pode ser positiva onde eles diferem. Prova: tal politica da' S >= O; reciprocamente, O - S e' a media a priori das perdas nao negativas de um maximizador de S sob cada q. A prova e' elementar (media); o valor esta' em dar a condicao que liga a camada a estrutura do problema, como os revisores 2 e 4 pediram.
+
+**Teste** tests/test_zero_layer_c2.py (3 testes, passam), exato com n = 10, T = 40:
+- q em {1; 1,03; 1,06}: mesmo limiar (nivel 4); O = melhor limiar unico (diferenca 0,0) e B = O a 4e-14.
+- q em {0,3; 1; 3}: limiares diferentes (nenhum, 4, 7); O - melhor limiar = 9,06 e B = 82,67 < O = 85,90.
+- Ordem da escada em tres prioris.
+
+O texto de "Informativeness" agora remete ao corolario: a camada so pode ser positiva onde os limiares diferem, e eles ja diferem em s = 1,5.
+
+**Outros ajustes no v13.**
+- Tabela 2x2: "$>0.1$ in $10$ ($4$ with $A$ fixed)".
+- "Not yet externally reviewed." so aparece no rascunho (\ifanon), nao no PDF anonimo.
+- Cortes para manter 8 paginas: "so that any policy of the family, adaptive or not, ... on that run" encurtado; a frase "Bent Cigar and the two Rosenbrock ... 86%" foi fundida com a da previsao que falhou (a referencia "those three functions" teria ficado solta); "(median 0.58 positive rewards ...)"; "(the best capture 23-61%)"; "(55-73% of its choices on R||Cmax)"; "and is an upper bound"; a frase "The competitor of a learner must therefore include state feedback ..." (repetida na regra de uso); "in parameter control and scheduling the potential is still a lower bound" (dito no RQ2); "0.57 for a class-free regression" na discussao (continua no RQ3); a frase da exploracao encurtada.
+- Anonimo 8 pp, 0 overfull, sem texto identificador; audit_cec_v13 49/49 (checagem nova do corolario e do teste).

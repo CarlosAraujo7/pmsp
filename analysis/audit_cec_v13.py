@@ -52,6 +52,7 @@ _imp = max(_json.load(open(ROOT / "results" / f"entrada306_main_{c}.json"))["imp
 _T6 = pd.read_csv(ROOT / "results" / "entrada306_tiny.csv")
 check("E306: new starts add <= 0.005; 12 tiny cells reach the reference", _imp <= 0.005 and len(_T6) == 12 and _T6.gap.max() <= 0.01 and "new starts add $\\le0.005$" in TEX and "in $12$ small cells" in TEX, f"{_imp:.4f}")
 _B = pd.read_csv(ROOT / "results" / "entrada306b_de_bound.csv")
+check("C2 corollary stated and its unit test present", "Corollary (zero in-run layer)" in TEX and "if and only if one $(t,i)$ policy is optimal for every $q$ of positive probability" in TEX and (ROOT / "tests" / "test_zero_layer_c2.py").exists())
 _E7 = pd.read_csv(ROOT / "results" / "entrada307_table.csv")
 _ok = _E7[_E7.truth != "shape"].kg_m_plugin; _bad = _E7[_E7.truth == "shape"].kg_m_plugin
 check("E307: KG fit3 vs fitted (t,i): +1.5..+3.7 (both, add), -0.4..-0.5 (shape)", r(_ok.min(), 1) == "1.5" and r(_ok.max(), 1) == "3.7" and r(-_bad.max(), 1) == "0.4" and r(-_bad.min(), 1) == "0.5" and "stays $1.5$ to $3.7$ points above the policy fitted offline" in TEX and "falls $0.4$ to $0.5$ below it" in TEX, _E7.kg_m_plugin.round(3).tolist())
