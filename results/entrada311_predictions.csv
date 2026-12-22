@@ -1,0 +1,6 @@
+id,prediction,rule
+P311-1,"With drift (lambda=2 switches per run) the in-run layer B-S does not shrink with n","layer(n=400) >= 0.9 * layer(n=100) at lambda=2"
+P311-2,"Same with faster drift (lambda=8)","layer(n=400) >= 0.9 * layer(n=100) at lambda=8"
+P311-3,"With drift the Bayes-optimal policy closes on the oracle relative to the (t,i) policy as n grows","(O-B)/(O-S) at n=400 < (O-B)/(O-S) at n=100, for both lambda=2 and lambda=8"
+P311-4,"With lambda=2 the in-run layer exceeds 1 point at every n","layer > 1.0 at n=100, 200 and 400 (lambda=2)"
+P311-5,"At n=400 the layer with drift exceeds the static layer by at least 1 point","layer(n=400, lambda=2) - layer(n=400, lambda=0) >= 1.0"
