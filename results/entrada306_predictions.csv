@@ -1,0 +1,5 @@
+id,prediction,decision_rule
+P306-1,"In every tiny cell (12 cells: n in {6,8,10}, c in {0.4,1.0}, nblocks in {1,2}) the best gradient ascent from the laboratory's starts is within 0.01 points of the reference (max of vertices, 4096 random policies, ascent from the best vertex and from 20 random starts)","gap <= 0.01 in 12 of 12 cells"
+P306-2,"In X10, X25 and X40 no new start (constant 0.5, two random) and no continuation of the stored policy improves the stored (t,i) value by more than 0.10 points","improvement <= 0.10 in 3 of 3 cells"
+P306-3,"In XN200 and X400 the continuation of the stored policy improves the (t,i) value by at most 0.10 points","improvement <= 0.10 in 2 of 2 cells"
+P306-4,"Consequence: the history layer B* - (t,i) stays within 0.10 points of the value reported (0.6 to 1.2 points; in every cell at least 0.5 points)","history_layer_new >= history_layer_stored - 0.10 and >= 0.5 in 5 of 5 cells"

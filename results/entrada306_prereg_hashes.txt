@@ -1,0 +1,7 @@
+# frozen 2026-12-22T02:34:31+00:00
+88ed5e6eadb2dc062718d9272c01e436  pmsp/lo_ti_cert.py
+b133f23285aca5ae1f876ae75e160d84  pmsp/lo_ti.py
+f38cfaf420ff3ebd37a3509fbf06b9cb  experiment/run_cycle69_ti_cert_entrada306.py
+33c1b581849a71bec328739fc2751345  tests/test_lo_ti_cert_entrada306.py
+cb2ff7cab3fab44d3f2f7694a42ce066  results/entrada306_predictions.csv
+f74884e5db66aed193de1b36b33123b9  preregistro_entrada306_2026-12-21.md
