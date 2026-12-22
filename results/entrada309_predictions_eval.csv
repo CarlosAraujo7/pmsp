@@ -1,0 +1,7 @@
+id,observed,held
+P309-1,Spearman=0.895,True
+P309-2,agree=19/22,True
+P309-3,within=16/22,True
+P309-4,mean err=+0.291,True
+P309-5,median|err| N100=0.530 N500=0.144,True
+P309-6,rho_H=0.895 rho_U=0.874,True

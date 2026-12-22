@@ -6507,3 +6507,28 @@ Cortes para voltar a 8 páginas: no parágrafo do valor da informação, "and in
 **B1 — intervalos das razões de captura** (`analysis/capture_ci_r6b1.py` -> `results/r6b1_capture_ci.csv`). No laboratório (t,i) e B* são exatos, então o intervalo de 90% da captura (L - ti)/H é (L ± hw - ti)/H, sem correção de Fieller. KG com o modelo verdadeiro nas células principais: X10 1.00 [0.57, 1.44], X25 0.88 [0.65, 1.10], X40 0.89 [0.73, 1.05], XN200 0.63 [0.47, 0.80], X400 -0.22 [-0.68, 0.24]. Nas 9 células de espalhamento com H > 0.5 o KG verdadeiro fica entre 0.84 e 1.11, com limites inferiores 0.51 a 0.85; o KG ajustado (fit3) tem limites inferiores de -0.89 (T1000, s=3) a 0.70. Leitura: o intervalo é largo em X10 (H = 0.62, perto da margem), como o revisor 2 apontou; "captura 0.63 a 1.0 para n <= 200" se sustenta com limites inferiores 0.47 a 0.73. Em c = 0.1 (T = 1000) o KG ajustado não captura nada em 2 das 3 células de espalhamento, confirmando que o erro de estimação é da ordem da camada com poucas execuções de afinação.
 
 **B2 — calibração por ruído do limite superior do DE** (`analysis/de_bound_null_r6b2.py` -> `results/r6b2_de_bound_null.csv`). Nula de médias iguais com a mesma covariância (as 25 continuações de cada execução deslocadas para a média V da política validada, truncadas no piso log10 = -8). A primeira versão sem truncamento gerava valores abaixo do piso e inflava a nula nas funções no piso (f1: nula 0.36 com limite bruto 0); corrigido antes de ler os resultados das demais funções. Resultado: nas 10 funções com limite bruto acima da margem, a nula é IGUAL OU MAIOR que o limite bruto (mediana da razão nula/bruto 1.36): o limite bruto de dois segmentos não mostra potencial detectável além do que a clarividência sobre o ruído produz. Com A fixo (E306b), só a f22 resta acima da nula (+0.63, limite inferior de 90% 0.11). Ressalva: a nula usa a variância das políticas ruins, que é maior, então é conservadora (tende a superestimar o ruído); é diagnóstico, não teste.
+
+## 2026-12-22 — Entrada 309 (camada B3 da sexta revisão): diagnóstico pré-execução da camada do histórico — 6 de 6 previsões
+
+Pré-registro: `preregistro_entrada309_2026-12-22.md`, commit dfda4a4, hashes congelados às 17:40:06Z e conferidos na avaliação (`analysis/eval_entrada309.py`). Execução: 44 trabalhos, 2 workers, prioridade baixa, ~2h50. Saídas: `results/entrada309_{celula}_N{N}.json`, `entrada309_table.csv`, `entrada309_predictions_eval.csv`, `entrada309_run.log`.
+
+O diagnóstico Hhat = B_em - S_em é calculado SÓ com as execuções de afinação. Ajusta-se por EM o modelo de classes latentes sem forma assumida e, nele, calcula-se a diferença entre o Bayes-ótimo e a melhor política (t, i). Nada sobre o aprendiz é simulado.
+
+| previsão | observado | valeu |
+|---|---|---|
+| P309-1 Spearman(Hhat, H) >= 0.70 (N=500) | 0.895 | sim |
+| P309-2 lado da margem 0.5 >= 18/22 | 19/22 | sim |
+| P309-3 \|Hhat - H\| <= 0.5 em >= 16/22 | 16/22 (no limite) | sim |
+| P309-4 superestima (erro médio > 0) | +0.29 | sim |
+| P309-5 N=100 pior que N=500 | mediana \|erro\| 0.53 vs 0.14 | sim |
+| P309-6 Hhat prevê melhor que Uhat (EVPI do modelo) | 0.895 vs 0.874 | sim |
+
+Com N=100 o diagnóstico ainda ordena as células (Spearman 0.85; 19/22 do lado certo da margem), mas só 10/22 ficam dentro de 0.5 e o erro médio sobe para +0.56.
+
+Ressalvas, lidas depois de avaliar:
+- Uma falha grosseira, espalhamento s=30 com T=1000: Hhat = 0.09 contra H = 1.15. O EM caiu num ótimo local com pesos 0.72/0.24/0.04 contra 1/3 cada, fundindo classes. Sem essa célula o Spearman seria 0.98.
+- O erro cresce com a camada (correlação 0.41): as maiores superestimações vêm com espalhamento grande e na verdade aditiva (add X25 +1.52, s=10 e s=30 com T=2500 +1.3 a +1.5).
+- Logo, o diagnóstico serve para ORDENAR e TRIAR as células (vale ou não a pena um aprendiz), não para medir o tamanho da camada.
+- As tabelas da Entrada 304 e a coluna B* vêm da DP exata. O piloto usou sementes de piloto e está divulgado no pré-registro.
+
+Contagem de previsões: com esta bateria, 53 de 60 em dez baterias do laboratório e do potencial do DE.
