@@ -6487,3 +6487,17 @@ Previsoes: 3 de 5 valeram.
 - Limitacao (i): saiu "their data-driven versions assume its multiplicative form", que deixou de valer.
 - Cortes: "its size set by how much the hidden variable spreads"; "and a credit on a mixed trajectory does not decompose by action"; o teste de permutacao em parenteses; a frase "Exploration is not a law" na discussao (continua no RQ3).
 - Anonimo 8 pp, 0 overfull, sem texto identificador; audit_cec_v13 50/50.
+
+## 2026-12-22 — Sexta revisão cega: camada A (texto), rascunho v14
+
+Pedido do Carlos: "Sim, pode commitar e seguir com o plano nessa ordem" (plano A-B-C de `revisao_cega_cec_2026-12-22.md`). O v13 fica intacto como versão revisada; `cec/cec2027_v14.tex` (build `cec/build_v14.sh`, auditoria `analysis/audit_cec_v14.py`, 56/56).
+
+Mudanças de texto:
+- Corolário: "O=S se e somente se uma política (t,i) é ótima para todo q, e então B=S (não conversamente: B=S<O se a história revela q tarde demais)". A redação anterior ("O=S, and so B=S, if and only if") permitia ler o iff para B=S, o que é falso em geral (crítica 4/4; a frase "zero exactly when" que dois revisores citaram era da minha pergunta Q5, não do artigo).
+- Resumo: o KG captura 0.63-1.0 "para n<=200 (empate em n=400)" no lugar de "em quatro de cinco células".
+- "form-free" -> "latent-class model of no assumed (functional) form" (o modelo ainda pressupõe classes discretas).
+- SHADE: "is inconclusive against" no lugar de "shows no detectable difference from" (intervalo mais largo que a margem; não é paridade).
+- DE: as 13 funções com limite zero estão no piso, "so without headroom"; o competidor validado por função "unlike the learners, knows the function".
+- Contagem de previsões: "(a record of what was predicted, not confirmatory evidence)".
+
+Cortes para voltar a 8 páginas: no parágrafo do valor da informação, "and in DE an offline state-feedback policy matches the validated choice" (está na Tabela 2x2) e "as finite-horizon theory predicts" (está no resumo); "(all predictions, held or failed, are in the repository)"; na contribuição (ii), "as well as by the Bayes-adaptive policy planned on it"; em trabalhos relacionados, o detalhe de Vermetten 2019 sobre a abordagem revista; limitação (i) encurtada ("vertex and random search agree in 12 small cells").
