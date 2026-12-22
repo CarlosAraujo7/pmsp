@@ -74,6 +74,19 @@ _rho9, _rho9c = _sp(_a9.Hhat, _a9.H).correlation, _sp(_c9.Hhat, _c9.H).correlati
 _ag9 = int((np.sign(_a9.Hhat - 0.5) == np.sign(_a9.H - 0.5)).sum())
 check("R6-B3/E309: pre-run diagnostic Spearman 0.89 (0.85 with 100 runs), 19 of 22, overestimate 0.29, 6 of 6", len(_a9) == 22 and r(_rho9, 2) == "0.89" and r(_rho9c, 2) == "0.85" and _ag9 == 19 and r((_a9.Hhat - _a9.H).mean(), 2) == "0.29"
       and "Spearman $0.89$ ($0.85$ with $100$ runs), $19$ of $22$" in TEX and "overestimate of $0.29$" in TEX and "registered, $6$ of $6$" in TEX and "(Spearman $0.89$)" in TEX, f"{_rho9:.3f} {_rho9c:.3f} {_ag9}")
+_E10 = pd.read_csv(ROOT / "results" / "entrada310_table.csv")
+def _g10(t, c, n):
+    return float(_E10[(_E10.truth == t) & np.isclose(_E10.c, c) & (_E10.n == n)].gap.iloc[0])
+_ok10 = (r(_g10("mult", 0.1, 1600), 2) == "0.69" and r(_g10("mult", 0.25, 1600), 2) == "0.69" and r(_g10("mult", 0.4, 1600), 2) == "0.59"
+         and r(_g10("shape", 0.25, 1600), 2) == "0.55" and r(_g10("add", 0.25, 1600), 2) == "0.48"
+         and r(min(_g10("mult", c, 100) for c in (0.1, 0.25, 0.4)), 1) == "2.0" and r(max(_g10("mult", c, 100) for c in (0.1, 0.25, 0.4)), 1) == "3.0"
+         and _g10("both", 0.25, 1600) > _g10("both", 0.25, 100))
+_sl = [np.polyfit(np.log([100, 200, 400, 800, 1600]), np.log([_g10("mult", c, n) for n in (100, 200, 400, 800, 1600)]), 1)[0] for c in (0.1, 0.25, 0.4)]
+check("E310: band bound 0.69/0.69/0.59 at n=1600 (mult), 0.55 shape, 0.48 add, from 2.0-3.0 at n=100; both fails", _ok10
+      and "$0.69$, $0.69$ and $0.59$ points at $n=1600$" in TEX and "by $0.55$ and $0.48$ under the shape and additive truths" in TEX and "from $2.0$ to $3.0$ at $n=100$" in TEX and "registered, $3$ of $5$)" in TEX)
+check("E310: slopes -0.37 to -0.53 in log n (mult)", r(max(_sl), 2) == "-0.37" and r(min(_sl), 2) == "-0.53" and "slopes $-0.37$ to $-0.53$" in TEX, f"{np.round(_sl, 3).tolist()}")
+check("E310: proposition stated, unit test present, abstract bound 0.5 to 0.7", "Proposition (the in-run layer vanishes with the run length)" in TEX and (ROOT / "tests" / "test_lo_scaling_entrada310.py").exists()
+      and "bounds it by $0.5$ to $0.7$ points at $n=1600$" in TEX and _g10("add", 0.25, 1600) >= 0.45 and max(_g10("mult", c, 1600) for c in (0.1, 0.25, 0.4)) <= 0.7)
 check("C2 corollary stated and its unit test present", "Corollary (zero in-run layer)" in TEX and "if and only if one $(t,i)$ policy is optimal for every $q$ of positive probability" in TEX and (ROOT / "tests" / "test_zero_layer_c2.py").exists())
 _E7 = pd.read_csv(ROOT / "results" / "entrada307_table.csv")
 _ok = _E7[_E7.truth != "shape"].kg_m_plugin; _bad = _E7[_E7.truth == "shape"].kg_m_plugin
@@ -140,11 +153,11 @@ check("anonymous PDF text: no diary 'Entry NNN' references", not re.search(r"Ent
 import pandas as _pd
 TEXSRC = TEX if isinstance(TEX, str) else Path(TEX).read_text(encoding="utf-8")
 _held = _tot = 0
-for _e in range(300, 310):
+for _e in range(300, 311):
     _d = _pd.read_csv(ROOT / "results" / f"entrada{_e}_predictions_eval.csv")
     _c = "holds" if "holds" in _d.columns else "held"
     _held += int(_d[_c].map(lambda v: str(v).strip().lower() in ("true", "yes", "1")).sum()); _tot += len(_d)
-check(f"prediction tally {_held} of {_tot} (Entries 300-309) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
+check(f"prediction tally {_held} of {_tot} (Entries 300-310) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
 check("tally sits next to the internal/sequential caveat", "not a public registry; batteries were sequential" in TEXSRC)
 check("anonymous PDF text: no identifying strings", not re.search(r"Ara.jo|carlos|uece|CarlosAraujo7", txt, flags=re.I))
 for _phrase in ("is, by construction, the value of the information", "as finite-horizon theory prescribes", "the potential of two-segment policies in DE",

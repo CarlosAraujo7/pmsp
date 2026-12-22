@@ -6587,3 +6587,28 @@ Auditoria 58/58.
 Esboço da prova: a política (t, i) que joga RLS_2 por n^a passos (1.5 < a < 2) separa os níveis das classes por Θ(n^{a−1}), com flutuação Θ(n^{(a−1)/2}). Depois, sob os oráculos de cada classe, a ordem das taxas mantém as trajetórias ordenadas e afastando-se, enquanto a flutuação é O(√n). Ler a classe na posição e jogar a ação do seu oráculo perde o(1) pontos, e a sonda custa O(n^{a−2}).
 
 Contagem: 56 de 65 em onze baterias.
+
+## 2026-12-22 — v14: a Entrada 310 no texto
+
+**Acréscimos.**
+- Nova "Proposition (the in-run layer vanishes with the run length)", depois do corolário. Hipóteses: T = c n², q finito, máx_a P_a^q(i) crescente em q. Conclusão: O − S → 0 e B − S → 0, com esboço da prova.
+- Parágrafo "Run length" com os limites exatos: 0.69/0.69/0.59 em n = 1600 para c = 0.1/0.25/0.4 (de 2.0 a 3.0 em n = 100), inclinações −0.37 a −0.53, 0.55 (shape) e 0.48 (add). Registra que o certificado falha sob both (registrado, 3 de 5).
+- Resumo: "where the hidden quality orders the progress of the run it vanishes as the run grows: we prove it, and an explicit state-feedback policy ... bounds it by 0.5 to 0.7 points at n=1600".
+- Discussão: "a finite-run effect (the state reveals q as the run grows)".
+- Contagem: onze baterias, 56 de 65.
+
+**Cortes para manter 8 páginas.**
+- A Tabela 2x2 ("What each rung of information adds"), que repetia o texto e não era citada.
+- O "Third" da discussão, encurtado.
+- A definição de aprendizado online, encurtada.
+- "0.61 below the validated schedule".
+- "+1.05 ± 0.19".
+- "irreducible".
+- "three-atom".
+- "the only informative operator".
+- "The results fit three statements".
+- A lista de degraus na regra de uso.
+- "predictions held" no parêntese da E307.
+- O lock-in, encurtado.
+
+Auditoria 61/61. Testes do laboratório OK.
