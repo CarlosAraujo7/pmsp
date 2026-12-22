@@ -1,0 +1,132 @@
+"""
+analysis/audit_cec_v12_e305.py (draft v12 after Entries 304 and 305)
+===================================================================
+Recomputes from the result files every number of cec/cec2027_v13.tex that the Entries 303-305 update introduced or rephrased (knowledge gradient and IDS,
+the fitted-model comparisons, the informativeness sweep) and repeats the hygiene checks of the anonymous PDF (8 pages, no diary references, no prediction
+tallies, no identifying strings). It supersedes the Entry 303 checks of analysis/audit_cec_v12_e303.py whose sentences were rewritten; the unchanged
+Entry 303 numbers (plug-in gap, history-layer share, DE floor) are re-checked here. Usage: python -m analysis.audit_cec_v12_e305
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+R = ROOT / "results"
+TEX = (ROOT / "cec" / "cec2027_v13.tex").read_text(encoding="utf-8")
+ok = []
+
+
+def check(name, cond, detail=""):
+    ok.append(bool(cond))
+    print(("OK   " if cond else "FAIL ") + name + (f"  [{detail}]" if detail else ""))
+
+
+def r(x, d):
+    return f"{round(x, d):.{d}f}"
+
+
+M = pd.read_csv(R / "entrada305_table_main.csv").set_index("cell")
+S = pd.read_csv(R / "entrada305_table_spread.csv")
+D = pd.read_csv(R / "entrada303_table.csv").set_index("cell")
+F = pd.read_csv(R / "entrada303_refine.csv")
+L = pd.read_csv(R / "entrada300_table.csv").set_index("cell")
+small = ["X10", "X25", "X40", "XN200"]
+mid = ["X25", "X40", "XN200"]
+
+# --- main cells
+kc = M.kg_true_capture
+check("KG (true) captures 0.63 to 1.0 for n<=200", r(kc[small].min(), 2) == "0.63" and r(kc[small].max(), 1) == "1.0" and "$0.63$ to $1.0$" in TEX, kc.round(3).to_dict())
+# layer B (Entries 306, 306b, 306c)
+check("KG (true) at n=400 ties (t,i): difference within its half-width", abs(M.kg_true["X400"] - M.ti["X400"]) < M.kg_true_hw["X400"] and "at $n=400$ it only ties $(t,i)$" in TEX)
+_D3 = pd.read_csv(ROOT / "results" / "entrada306c_kg_by_q.csv").set_index(["cell", "q"])
+check("E306c: KG gains 1.5 at q=0.3 and loses 1.2 at q=1 (X400)", r(_D3.loc[("X400", 0.3), "kg_minus_ti"], 1) == "1.5" and r(-_D3.loc[("X400", 1.0), "kg_minus_ti"], 1) == "1.2" and "gains $1.5$ points at $q=0.3$ and loses $1.2$ at $q=1$" in TEX)
+import json as _json
+_imp = max(_json.load(open(ROOT / "results" / f"entrada306_main_{c}.json"))["improvement"] for c in ["X10", "X25", "X40", "XN200", "X400"])
+_T6 = pd.read_csv(ROOT / "results" / "entrada306_tiny.csv")
+check("E306: new starts add <= 0.005; 12 tiny cells reach the reference", _imp <= 0.005 and len(_T6) == 12 and _T6.gap.max() <= 0.01 and "new starts add $\\le0.005$" in TEX and "in $12$ small cells" in TEX, f"{_imp:.4f}")
+_B = pd.read_csv(ROOT / "results" / "entrada306b_de_bound.csv")
+check("E306b: fixed-A bound above the margin in 4, cross-fitted in 1; 25-outcome bound in 10", int((_B.phi_up_fixedA > 0.1).sum()) == 4 and int((_B.phi_up_fixedA_crossfit > 0.1).sum()) == 1 and int((_B.phi_up_25 > 0.1).sum()) == 10 and "with $A$ fixed per function, as without hindsight, $4$, and $1$" in TEX)
+ic = M.ids_true_capture
+check("IDS (true) captures 0.56 to 0.75 for n<=200", r(ic[small].min(), 2) == "0.56" and r(ic[small].max(), 2) == "0.75" and "IDS $0.56$ to $0.75$" in TEX, ic.round(3).to_dict())
+d = M.kg_fit3_minus_plugin
+check("KG fit3 above the data-driven (t,i) by 0.3 to 1.2 in all five", (d > 0).all() and r(d.min(), 1) == "0.3" and r(d.max(), 1) == "1.2" and "$0.3$ to $1.2$ points above it in all five cells" in TEX, d.round(3).to_dict())
+e = M.bstarfit3_minus_kgfit3
+check("KG fit3 0.02 to 0.10 below B*_fit3", r(e.min(), 2) == "0.02" and r(e.max(), 2) == "0.10" and "$0.02$ to $0.10$ below" in TEX, e.round(3).to_dict())
+capk = M.kg_fit3_capture
+capb = (M.bstar_fit3 - M.ti) / (M.bstar - M.ti)
+both = pd.concat([capk[mid], capb[mid]])
+check("KG fit3 and B*_fit3 capture 0.65 to 0.85 (X25, X40, XN200), none at X10 and X400",
+      r(both.min(), 2) == "0.65" and r(both.max(), 2) == "0.85" and (capk[["X10", "X400"]] < 0).all() and (capb[["X10", "X400"]] < 0).all() and "$0.65$ to $0.85$" in TEX,
+      f"KG {capk.round(3).to_dict()} B* {capb.round(3).to_dict()}")
+lo = min(D.ts_fit5_minus_plugin.min(), D.my_fit5_minus_plugin.min())
+hi = max(D.ts_fit5_minus_plugin.max(), D.my_fit5_minus_plugin.max())
+check("Thompson and myopic (fit5) -0.51 to +0.34 from the data-driven (t,i)", f"$-{r(-lo, 2)}$ to $+{r(hi, 2)}$ points from it" in TEX, f"{lo:.3f}..{hi:.3f}")
+check("plugin within 0.13 to 0.74 of the true-model (t,i)", f"${r((D.ti_model - D.plugin).min(), 2)}$ to ${r((D.ti_model - D.plugin).max(), 2)}$" in TEX)
+sch = L.sched_exact.copy()
+sch.loc["X400"] = json.loads((R / "entrada300_x400_schedule_fix.json").read_text())["best_schedule"]
+rs = L.ratio_ts - sch          # as in analysis/audit_cec_v11.py (exact schedule, unpaired)
+check("learned-table Thompson -0.1 to +0.8 from the schedule", r(rs.min(), 1) == "-0.1" and r(rs.max(), 1) == "0.8" and "$-0.1$ to $+0.8$ points from the schedule" in TEX, rs.round(3).to_dict())
+gen = -(np.maximum(L.ctx_ts, L.ctx_eb) - sch)   # best generic learner per cell, as in analysis/audit_cec_v11.py
+genall = gen
+check("generic contextual learners 0.6 to 5.5 below the schedule", r(gen.min(), 1) == "0.6" and r(genall.max(), 1) == "5.5" and "$0.6$ to $5.5$ below it" in TEX, f"best {gen.round(2).to_dict()} worst {genall.max():.2f}")
+check("table: KG columns match Entry 305", all(f"${M.loc[c, 'kg_true']:.2f}$" in (ROOT / "cec" / "tab_ladder_v12.tex").read_text() for c in M.index))
+check("Bayes-myopic of Entry 305 equals Entry 300 (validation)", bool(M.valid.all()) and np.allclose(M.myopic_true.values, L.loc[M.index, "myopic_ideal"].values, atol=1e-9))
+# --- informativeness sweep
+inc = all(np.all(np.diff(S[S["T"] == T].sort_values("s").H.values) > 0) for T in (1000, 2500, 4000))
+check("H strictly increasing in s at all three budgets", inc)
+h15, h30 = S[S.s == 1.5].H, S[S.s == 30.0].H
+check("H at s=1.5 at most 0.5; at s=30 1.15-1.72", h15.max() <= 0.5 and r(h30.min(), 2) == "1.15" and r(h30.max(), 2) == "1.72" and "$1.15$--$1.72$ points" in TEX, f"{h15.max():.3f}; {h30.min():.3f}-{h30.max():.3f}")
+E4 = pd.read_csv(R / "entrada304_table.csv")
+sh30 = E4[E4.s == 30.0].share
+check("share at s=30 up to 38% of the oracle's advantage", int(round(100 * sh30.max())) == 38 and "at $s=30$ (up to $38\\%$ of the oracle's advantage)" in TEX, sh30.round(3).tolist())
+sel = S[S.H >= 0.5]
+check("9 cells with H >= 0.5", len(sel) == 9)
+check("KG (true) captures 0.84 to 1.1 in them", r(sel.kg_true_capture.min(), 2) == "0.84" and r(sel.kg_true_capture.max(), 1) == "1.1" and "KG $0.84$ to $1.1$" in TEX, sel.kg_true_capture.round(3).tolist())
+ts10 = sel[sel.s >= 10].thompson_capture
+check("Thompson captures about half for s >= 10 (0.47-0.64)", ts10.min() >= 0.45 and ts10.max() <= 0.65, ts10.round(3).tolist())
+my = sel[sel.s >= 10].myopic_true_capture
+check("Bayes-myopic falls further behind (negative capture for s >= 10)", (my < 0).all(), my.round(3).tolist())
+kf, bf = sel.kg_fit3_capture, sel.bstar_fit3_capture
+good = (kf >= 0.6) & (bf >= 0.6)
+check("KG fit3 and B*_fit3 capture 0.6 to 1.1 in 8 of 9", int(good.sum()) == 8 and r(min(kf[good].min(), bf[good].min()), 1) == "0.6" and r(max(kf[good].max(), bf[good].max()), 1) == "1.1"
+      and "$0.6$ to $1.1$ in $8$ of $9$ cells" in TEX, f"KG {kf.round(2).tolist()} B* {bf.round(2).tolist()}")
+# --- unchanged Entry 303 numbers and hygiene
+share = L.inrun_layer / (L.informed - L.sched_exact)
+L4 = json.loads((R / "entrada300_x400_schedule_fix.json").read_text())["best_schedule"]
+share.loc["X400"] = L.loc["X400", "inrun_layer"] / (L.loc["X400", "informed"] - L4)
+check("history layer 18-30% of the oracle's advantage over the schedule", f"${int(round(100 * share.min()))}$ to ${int(round(100 * share.max()))}\\%$" in TEX)
+for k in ("Howard1966", "Duff2002", "DoshiVelezKonidaris2016", "RyzhovPowellFrazier2012", "RussoVanRoy2018IDS"):
+    check(f"citation {k} present", k in TEX)
+for gone in ("no heuristic learner captures more than a quarter", "online learners given the fitted model match", "$0.4$ to $1.3$"):
+    check(f"retracted claim removed: '{gone}'", gone not in TEX)
+pdf = ROOT / "cec" / "cec2027_v13_anon.pdf"
+txt = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True, encoding="utf-8", errors="ignore").stdout
+from pypdf import PdfReader
+check("anonymous PDF has 8 pages", len(PdfReader(str(pdf)).pages) == 8)
+check("anonymous PDF text: no diary 'Entry NNN' references", not re.search(r"Entr(y|ies) \d{3}", txt))
+# v13 (fifth blind review): the tally is now reported, with the denominator, next to the caveat that the registration is internal and sequential
+import pandas as _pd
+TEXSRC = TEX if isinstance(TEX, str) else Path(TEX).read_text(encoding="utf-8")
+_held = _tot = 0
+for _e in range(300, 307):
+    _d = _pd.read_csv(ROOT / "results" / f"entrada{_e}_predictions_eval.csv")
+    _c = "holds" if "holds" in _d.columns else "held"
+    _held += int(_d[_c].map(lambda v: str(v).strip().lower() in ("true", "yes", "1")).sum()); _tot += len(_d)
+check(f"prediction tally {_held} of {_tot} (Entries 300-306) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
+check("tally sits next to the internal/sequential caveat", "not a public registry; batteries were sequential" in TEXSRC)
+check("anonymous PDF text: no identifying strings", not re.search(r"Ara.jo|carlos|uece|CarlosAraujo7", txt, flags=re.I))
+for _phrase in ("is, by construction, the value of the information", "as finite-horizon theory prescribes", "the potential of two-segment policies in DE",
+                "the learners tested, including SHADE", "Holm over the comparisons of each battery", "a test of little power",
+                "when the form of the model is right", "what this theory predicts"):
+    check(f"layer A (fifth review) wording present: '{_phrase}'", _phrase in TEX)
+check("retracted wording gone: 'We argue that what online learning'", "We argue that what online learning" not in TEX)
+check("retracted wording gone: 'including the state of the art, do not beat'", "including the state of the art, do not beat" not in TEX)
+print(f"\n{sum(ok)}/{len(ok)} checks OK")
+sys.exit(0 if all(ok) else 1)

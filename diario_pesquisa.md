@@ -6371,3 +6371,27 @@ Pre-registro `preregistro_entrada305_2026-12-21.md`, hashes congelados antes da 
 Pedido do Carlos: "Sim, atualize a figura e depois rode a quinta revisao cega".
 - Figura: analysis/make_fig_cec_v12.py (copia do script v11 com dois marcadores novos: KG com modelo verdadeiro e com modelo ajustado, de results/entrada305_table_main.csv); cec/fig_cec_v12.pdf; legenda atualizada. Anonimo 8 paginas, 0 overfull, sem texto identificador; auditoria audit_cec_v12_e305 34/34.
 - Quinta revisao cega: v12 anonimo (md5 000b4a4d4d8c0d1d28e903429d8d0926), quatro revisores: conteudo 60/57/60/57 (media 58.5), geral 54/52/52/51 (52.3), tetos 68-71. Rodada 4: 59.0/53.3, logo estavel. Os quatro leem o resultado do KG como consequencia esperada da teoria. Sintese, conferencia das criticas e plano (camadas A-C) em revisao_cega_cec_2026-12-21.md.
+
+
+## 2026-12-22 - Camada B do plano da quinta revisao: Entradas 306 (registrada), 306b e 306c (POST HOC)
+
+Pedido do Carlos (21/12): "Sim, pode commitar e seguir com o plano nessa ordem". Camada A feita no rascunho v13 (cec/cec2027_v13.tex; v12 intacto como versao revisada). Commits enviados: bd9b194 (figura + quinta revisao), d16e973 (pre-registro 306), 6c35a75 (pre-registro 307).
+
+**Entrada 306 (B1, registrada; hashes congelados 2026-12-22T02:34:31Z, conferidos depois da bateria: todos iguais).** Certificacao do degrau (t, i). 2 workers, prioridade BelowNormal, cerca de 2 h de parede (X400 sozinho 1 h 57 min).
+- P306-1 VALEU: nas 12 celulas pequenas (n 6-10, c 0,4/1,0, 1-2 blocos) a subida a partir dos pontos de partida do laboratorio fica a no maximo 3,2e-7 pontos da referencia (maximo de vertices, 4.096 politicas aleatorias, subida do melhor vertice e de 20 partidas aleatorias). Nas 12 o melhor vertice (politica deterministica) fica abaixo da referencia (0,02 a 2,9 pontos): o otimo e' interior, como o teste de fumaca indicava, logo a busca so em vertices nao bastaria.
+- P306-2 VALEU: X10/X25/X40, a melhor de continuacao, constante 0,5 e duas aleatorias melhora o valor guardado em 0,0045/0,0034/0,0033; todas as partidas convergem a menos de 0,003 umas das outras.
+- P306-3 VALEU: XN200 0,0034; X400 0,0030 (300 iteracoes).
+- P306-4 VALEU: camada do historico 0,612/1,176/0,983/0,824/0,593 (antes 0,616/1,179/0,986/0,828/0,596).
+- 4 de 4. Conclusao: o degrau (t, i) nao e' um artefato da subida; a camada do historico se mantem. Limite: continua sendo um otimo local certificado empiricamente, nao uma prova.
+
+**Entrada 306b (B2, POST HOC, analysis/de_bound_fixedA_entrada306b.py -> results/entrada306b_de_bound.csv).** O limite superior do DE da Entrada 301 escolhe A e B por execucao em retrospecto; mas A e' jogado antes de qualquer informacao da execucao, logo qualquer politica de dois segmentos fica abaixo de min_A E[min_B Y_AB] (A fixo por funcao). Reproduz o phi_up de 301 (assert). Acima da margem de 0,1 decada: 10 de 24 com o limite de 25 resultados (media 0,304, max 2,35); 4 de 24 com A fixo (f16 0,83, f20 0,29, f21 0,56, f22 0,90; zero em 15; media 0,119); 1 de 24 com A escolhido nas instancias de afinacao (f16 0,83; media 0,048). O intervalo bootstrap de 90% do limite com A fixo fica todo acima da margem so em f22. Ainda resta a clarividencia sobre B (escolhido do ruido depois da troca), que so se remove com continuacoes replicadas. Conclusao: a maior parte do limite superior vinha da clarividencia sobre o primeiro segmento.
+
+**Entrada 306c (B3, POST HOC, analysis/kg_n400_diagnosis_entrada306c.py -> results/entrada306c_kg_by_q.csv).** Por que o KG (modelo verdadeiro) nao captura a camada em n = 400. Hipotese escrita antes de rodar: o KG explora RLS_2 demais quando q = 0,3. REFUTADA. Com q fixo (4.000 execucoes por q, mesmas sementes de teste), KG menos (t, i) exato sob q:
+- X40: +1,98 (q 0,3), +0,68 (q 1), +0,02 (q 3).
+- XN200: +1,92, -0,34, +0,00.
+- X400: +1,52, -1,23, -0,00.
+O KG ganha sempre em q = 0,3 (larga o RLS_2: 307/627/1.295 tentativas) e perde em q = 1 para n >= 200, onde testa o RLS_2 tanto quanto em q = 3 (24.318 contra 23.838 tentativas em X400): o bonus (T - t - 1)nu continua positivo enquanto q = 1 e q = 3 nao se separam, e no fim da corrida as melhoras sao raras. Media com pesos iguais em X400: KG 90,68 contra (t, i) 90,59 (+0,10). A Entrada 305 tinha 90,46 +- 0,28 (q sorteado por execucao); as duas sao compativeis, e a "captura -0,22" de 305 estava dentro do ruido: em n = 400 o KG empata com (t, i).
+
+**v13 (22/12).** Frases novas: KG em n = 400 "only ties (t,i): it gains 1.5 points at q=0.3 and loses 1.2 at q=1 by testing RLS_2 too long (post hoc)"; nas limitacoes, o valor (t, i) vem da subida, mas novas partidas somam <= 0,005 e ele coincide com a busca em 12 celulas pequenas; no DE, com A fixo por funcao o limite fica acima da margem em 4 funcoes e em 1 se A for escolhido nas instancias de afinacao (post hoc); contagem de previsoes 42 de 44 em sete baterias (300-306). Cortes para voltar a 8 paginas: "(the validated policy reaches the error floor)", "Refining (t,i) to 200 blocks adds <= 0.06", "(the later ones also time-stamped in a public repository)", "(with a wrong prior it falls below the schedule)". Anonimo 8 pp, 0 overfull, sem texto identificador; audit_cec_v13 47/47 (checagens novas de 306/306b/306c; a contagem agora inclui 306 e le os valores logicos explicitamente).
+
+**Em andamento:** Entrada 307 (C1, verdade mal especificada) lancada em 22/12 com 2 workers depois da 306, hashes conferidos antes do lancamento.

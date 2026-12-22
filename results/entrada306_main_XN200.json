@@ -1,0 +1,16 @@
+{
+ "cell": "XN200",
+ "n": 200,
+ "T": 16000,
+ "ti_stored": 89.75669817984297,
+ "bstar": 90.58447813798723,
+ "iters": 600,
+ "continue_stored": 89.76009833530358,
+ "continue_stored_start": 89.75669817984297,
+ "continue_stored_iters": 600,
+ "continue_stored_seconds": 3448.672908782959,
+ "ti_best": 89.76009833530358,
+ "improvement": 0.0034001554606106765,
+ "history_layer_stored": 0.8277799581442622,
+ "history_layer_new": 0.8243798026836515
+}

@@ -1,0 +1,16 @@
+{
+ "cell": "X400",
+ "n": 400,
+ "T": 64000,
+ "ti_stored": 90.58860644266767,
+ "bstar": 91.18438359164702,
+ "iters": 300,
+ "continue_stored": 90.59161471169375,
+ "continue_stored_start": 90.58860644266767,
+ "continue_stored_iters": 300,
+ "continue_stored_seconds": 6996.990908384323,
+ "ti_best": 90.59161471169375,
+ "improvement": 0.003008269026082644,
+ "history_layer_stored": 0.5957771489793515,
+ "history_layer_new": 0.5927688799532689
+}

@@ -1,0 +1,5 @@
+id,observed,held
+P306-1,"max gap 3.2e-7 points over 12 of 12 tiny cells (laboratory starts reach the reference)",True
+P306-2,"improvement 0.0045 / 0.0034 / 0.0033 points in X10 / X25 / X40 (best of continuation, constant 0.5 and two random starts; all starts converge within 0.003)",True
+P306-3,"improvement 0.0034 / 0.0030 points in XN200 / X400",True
+P306-4,"history layer 0.612 / 1.176 / 0.983 / 0.824 / 0.593 (stored 0.616 / 1.179 / 0.986 / 0.828 / 0.596); all within 0.005 and >= 0.5",True
