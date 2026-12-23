@@ -6852,3 +6852,16 @@ Contagem: 73 de 87 em quinze baterias.
 **B2.** O intervalo da captura no laboratório tem denominador exato (B* e (t,i) exatos), então o intervalo é o de L, sem correção de Fieller. Isso foi dito no texto em poucas palavras.
 
 **v14.** Uma frase depois do resultado dos aprendizes em D = 20; contagem 76 de 90 em dezesseis baterias. Auditoria 77/77; 8 páginas.
+
+## 2026-12-23 — Camada C3 (formal): taxa na proposição do sumiço
+
+O argumento da prova já dava a taxa; só a explicitei:
+- a sonda de n^a passos custa um déficit de O(n^{a−1}) níveis, isto é, O(n^{a−2}) pontos;
+- a separação Θ(n^{a−1}) contra flutuações O(√n) erra com probabilidade e^{−Ω(n^{2a−3})};
+- com a = 3/2 + ε, O − S = O(n^{−1/2+ε}).
+
+**Texto.** A proposição traz agora a taxa, com "a matching lower bound is open". O parágrafo de tamanho da execução volta a citar as inclinações locais exatas (−0.37 a −0.53), compatíveis com a taxa.
+
+**Autoauditoria.** O passo "o déficit é carregado até o fim, sem amplificação" é afirmado por acoplamento e não está provado em detalhe; continua sendo um esboço. O limite inferior não foi tentado.
+
+Auditoria 78/78; 8 páginas.

@@ -219,5 +219,6 @@ check("R7-A: (t,i) certificate restored in Limitations", "new starts add $\\le0.
 check("R7-A: exactness claim qualified in the abstract", "certified by restarts and by vertex and random search on small cells" in TEX)
 check("R7-A: D=20 negative restricted to the learners tested", "none of seven state-blind learners with success-rate credit reaches it" in TEX and "None of the seven online learners tested (state-blind, with success-rate credit)" in TEX and "no learner reaches it" not in TEX)
 check("R7-A: 90-cell potential claim removed from the abstract, table removed", "lower bounds on the potential do not predict" not in TEX and "tab_potential_v12" not in TEX)
+check("R7-C3: rate O(n^{-1/2+eps}) stated, lower bound open, local slopes quoted", "$O-S=O(n^{-1/2+\\varepsilon})$" in TEX and "a matching lower bound is open" in TEX and "local slopes $-0.37$ to $-0.53$" in TEX)
 print(f"\n{sum(ok)}/{len(ok)} checks OK")
 sys.exit(0 if all(ok) else 1)
