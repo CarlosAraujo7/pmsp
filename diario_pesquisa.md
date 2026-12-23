@@ -6723,3 +6723,29 @@ Contagem: 63 de 75 em treze baterias.
 - "strategy $A$" virou "$A$".
 
 **Verificação.** Auditoria 68/68. Build anônimo: 8 páginas. Testes: 9 OK.
+
+## 2026-12-23 — Entrada 313 (camada C3): DE em D = 20 com orçamento apertado — política de três segmentos validada offline ganha 0.63 década em média; 5 de 6 previsões
+
+**Registro.** Pré-registro em `preregistro_entrada313_2026-12-23.md` (commit 91b3fae, congelado às 03:51:06Z). A análise, `analysis/eval_entrada313.py`, foi congelada junto, com os hashes conferidos.
+
+**Execução.** 720 execuções (24 funções × 15 instâncias × 2 sementes), com as 125 políticas de três segmentos em cada uma (T = 600, cortes 200/400). Levou cerca de 3h50 com 2 workers.
+
+**Resultados por função** (`results/entrada313_per_function.csv`):
+- Nenhuma função no piso (P6 valeu).
+- A política de três segmentos escolhida na afinação (L3) ganha da estratégia fixa validada além da margem, com extremo inferior de 90% > 0, em 13 de 24 funções: 3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 17 e 18 (P2 valeu).
+  - Média 0.63 década, mediana 0.23.
+  - Os maiores ganhos: f7 +3.43, f6 +3.03, f5 +2.26, f13 +1.66, f12 +1.63.
+  - P5 (média < 0.3) FALHOU: o ganho foi maior do que eu previ.
+- As políticas escolhidas são cronogramas: a estratégia muda com o tempo (ex.: 1,0,1; 0,0,2; 0,3,4).
+- Perda grande em f21 (Gallagher 101 picos, −2.14): a política escolhida na afinação não transfere para o teste. Num multimodal com instâncias muito diferentes, a escolha offline sobreajusta.
+- Limite de retrospecto: U3 = 1.22 em média, contra U2 = 0.96 para dois segmentos. O terceiro segmento acrescenta 0.27 (P3 valeu).
+- Contra o nulo de ruído, net3 > margem em 10 de 24 funções (P1 valeu). O nulo é conservador: net3 tem média 0.19, abaixo do ganho realizado L3.
+- Diagnóstico pré-execução (só a afinação, deixando uma instância de fora): Spearman 0.888 com L3; 22 de 24 funções do lado certo da margem; erro médio +0.05 (P4 valeu).
+
+**Leitura.**
+- Em D = 10 com orçamento grande (Entrada 306b), o potencial de políticas de segmentos era nulo, com 13 funções no piso. Em D = 20 com orçamento apertado, sem piso, ele é grande e realizável OFFLINE.
+- É um cronograma validado: o degrau da escada logo acima da estratégia fixa validada.
+- O diagnóstico na afinação o prevê bem. A regra de uso "estime o potencial nas execuções de afinação" funciona no DE.
+- Isso NÃO é ganho de aprendizado online. Com o cronograma de três segmentos validado na afinação, a escada fica mais exigente para os aprendizes neste regime. Ainda não rodei nenhum aprendiz em D = 20 (próximo passo natural).
+
+Contagem: 68 de 81 em catorze baterias.

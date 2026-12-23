@@ -1,0 +1,7 @@
+id,observed,held
+P313-1,net3 > margin in 10 of 24,True
+P313-2,L3 lower 90% end > 0 in 13 of 24 (and L3 > margin),True
+P313-3,mean U3 - U2 = 0.265,True
+P313-4,"Spearman(Dhat, L3) = 0.888",True
+P313-5,mean L3 = 0.634,False
+P313-6,functions at the floor = 0,True
