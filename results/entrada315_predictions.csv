@@ -1,0 +1,4 @@
+id,prediction,rule
+P315-1,"In DE at D=20 an offline state-feedback rung (threshold rules on the error observed at the two cuts, fitted on tuning runs, starting from the validated schedule's first strategy) adds little beyond the validated time schedule","beats the schedule beyond the margin (mean > 0.1, lower 90% end > 0) in at most 2 of 24 functions"
+P315-2,"On average the state adds nothing beyond time","|mean over functions of SF - SCH| <= 0.1 decade"
+P315-3,"The per-run hindsight choice of the third segment, after the schedule's prefix, is mostly noise","hindsight bound net of its noise-only null > 0.1 in at most 4 of 24 functions"
