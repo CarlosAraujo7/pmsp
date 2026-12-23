@@ -153,11 +153,11 @@ check("anonymous PDF text: no diary 'Entry NNN' references", not re.search(r"Ent
 import pandas as _pd
 TEXSRC = TEX if isinstance(TEX, str) else Path(TEX).read_text(encoding="utf-8")
 _held = _tot = 0
-for _e in range(300, 314):
+for _e in range(300, 315):
     _d = _pd.read_csv(ROOT / "results" / f"entrada{_e}_predictions_eval.csv")
     _c = "holds" if "holds" in _d.columns else "held"
     _held += int(_d[_c].map(lambda v: str(v).strip().lower() in ("true", "yes", "1")).sum()); _tot += len(_d)
-check(f"prediction tally {_held} of {_tot} (Entries 300-313) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
+check(f"prediction tally {_held} of {_tot} (Entries 300-314) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
 check("tally sits next to the internal/sequential caveat", "not a public registry; batteries were sequential" in TEXSRC)
 check("anonymous PDF text: no identifying strings", not re.search(r"Ara.jo|carlos|uece|CarlosAraujo7", txt, flags=re.I))
 for _phrase in ("is, by construction, the value of the information", "as finite-horizon theory prescribes", "the potential of two-segment policies in DE",
@@ -174,7 +174,18 @@ check("E311: drift layers 2.22->2.45 (lambda=2), 1.50->2.09 (lambda=8), static 0
       [_ly(2.0, 100), _ly(2.0, 400), _ly(8.0, 100), _ly(8.0, 400), _ly(0.0, 100), _ly(0.0, 400)] == ["2.22", "2.45", "1.50", "2.09", "0.99", "0.60"]
       and "$2.22\\to2.45$ and $1.50\\to2.09$" in TEX and "$0.99\\to0.60$ without drift" in TEX)
 check("E311: 5 of 5 registered predictions held", int(_E11.held.sum()) == 5 and len(_E11) == 5 and "registered, $5$ of $5$" in TEX)
-check("tally 68 of 81 in fourteen batteries", "fourteen laboratory and DE-potential batteries, $68$ of $81$" in TEX)
+check("tally 73 of 87 in fifteen batteries", "fifteen laboratory and DE batteries, $73$ of $87$" in TEX)
+_T14 = pd.read_csv(R / "entrada314_per_function.csv")
+_E14 = pd.read_csv(R / "entrada314_predictions_eval.csv")
+_LR = ["ql_std", "ql_rt", "ucb", "pg", "pm", "ap", "etc"]
+_mn = {m: _T14[f"g_{m}"].mean() for m in _LR}
+_bs = {m: int(((_T14[f"sch_{m}"] > 0.1) & (_T14[f"sch_{m}"] - _T14[f"schhw_{m}"] > 0) & (_T14.L3 > 0.1)).sum()) for m in _LR + ["VL"]}
+check("E314: all seven learners below V on average, -0.48 to -1.48; random -0.32",
+      all(v < 0 for v in _mn.values()) and f"{max(_mn.values()):.2f}" == "-0.48" and f"{min(_mn.values()):.2f}" == "-1.48"
+      and f"{_T14.g_rand.mean():.2f}" == "-0.32" and "($-0.48$ to $-1.48$ decades; random $-0.32$)" in TEX)
+check("E314: at most 1 of 14 functions beats the schedule; Spearman 0.03; 5 of 6",
+      max(_bs.values()) == 1 and int((_T14.L3 > 0.1).sum()) == 14 and int(_E14.held.sum()) == 5
+      and "at most $1$ of the $14$ functions where it gains" in TEX and "(Spearman $0.03$; registered, $5$ of $6$)" in TEX, str(_bs))
 _T13 = pd.read_csv(R / "entrada313_per_function.csv").set_index("fun")
 _E13 = pd.read_csv(R / "entrada313_predictions_eval.csv")
 from scipy import stats as _st

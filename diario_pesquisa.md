@@ -6805,3 +6805,14 @@ Contagem: 68 de 81 em catorze baterias.
 - 20 execuções de teste por função.
 
 Contagem: 73 de 87 em quinze baterias.
+
+### v14 com a Entrada 314
+
+**Texto.** Uma frase depois do resultado de D = 20: "No online learner reaches it: all seven are below the validated strategy on average (−0.48 to −1.48 decades; random −0.32), beat the schedule in at most 1 of the 14 functions where it gains, and do not gain where it does (Spearman 0.03; registered, 5 of 6)". No resumo entrou "and no learner reaches it". Contagem: 73 de 87 em quinze baterias.
+
+**Cortes para caber:**
+- os números do ALNS em relação às melhores soluções conhecidas (1.89–2.51%);
+- "(cross-fitted)";
+- "(the best by 6.8±0.13 points)".
+
+**Verificação.** Auditoria 73/73. Build anônimo: 8 páginas.
