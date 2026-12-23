@@ -1,0 +1,7 @@
+id,prediction,rule
+P314-1,"No online strategy-selection learner (nor the learner validated per function) beats the validated three-segment schedule where the schedule has gain","for every learner and VL: beats the schedule beyond the margin (mean > 0.1, lower 90% end > 0) in at most 2 of the functions with L3 > 0.1"
+P314-2,"The best learner realises less than half of the schedule's mean gain over the validated strategy","mean over functions of gain over V of the best learner < 0.5 * mean L3"
+P314-3,"Most default learners are worse than the validated fixed strategy on average","at least 5 of 7 learners with mean gain over V < 0"
+P314-4,"Where the potential is, the best learner gains (headroom rule)","Spearman(L3, gain over V of the best learner) >= 0.4 over 24 functions"
+P314-5,"Random choice is worse than the validated fixed strategy on average","mean gain of rand over V < 0"
+P314-6,"The validated learner beats V beyond the margin in fewer functions than the validated schedule","count(VL beyond the margin over V) < count(schedule beyond the margin over V) = 13"
