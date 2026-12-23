@@ -153,11 +153,11 @@ check("anonymous PDF text: no diary 'Entry NNN' references", not re.search(r"Ent
 import pandas as _pd
 TEXSRC = TEX if isinstance(TEX, str) else Path(TEX).read_text(encoding="utf-8")
 _held = _tot = 0
-for _e in range(300, 313):
+for _e in range(300, 314):
     _d = _pd.read_csv(ROOT / "results" / f"entrada{_e}_predictions_eval.csv")
     _c = "holds" if "holds" in _d.columns else "held"
     _held += int(_d[_c].map(lambda v: str(v).strip().lower() in ("true", "yes", "1")).sum()); _tot += len(_d)
-check(f"prediction tally {_held} of {_tot} (Entries 300-312) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
+check(f"prediction tally {_held} of {_tot} (Entries 300-313) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
 check("tally sits next to the internal/sequential caveat", "not a public registry; batteries were sequential" in TEXSRC)
 check("anonymous PDF text: no identifying strings", not re.search(r"Ara.jo|carlos|uece|CarlosAraujo7", txt, flags=re.I))
 for _phrase in ("is, by construction, the value of the information", "as finite-horizon theory prescribes", "the potential of two-segment policies in DE",
@@ -174,7 +174,18 @@ check("E311: drift layers 2.22->2.45 (lambda=2), 1.50->2.09 (lambda=8), static 0
       [_ly(2.0, 100), _ly(2.0, 400), _ly(8.0, 100), _ly(8.0, 400), _ly(0.0, 100), _ly(0.0, 400)] == ["2.22", "2.45", "1.50", "2.09", "0.99", "0.60"]
       and "$2.22\\to2.45$ and $1.50\\to2.09$" in TEX and "$0.99\\to0.60$ without drift" in TEX)
 check("E311: 5 of 5 registered predictions held", int(_E11.held.sum()) == 5 and len(_E11) == 5 and "registered, $5$ of $5$" in TEX)
-check("tally 63 of 75 in thirteen batteries", "thirteen laboratory and DE-potential batteries, $63$ of $75$" in TEX)
+check("tally 68 of 81 in fourteen batteries", "fourteen laboratory and DE-potential batteries, $68$ of $81$" in TEX)
+_T13 = pd.read_csv(R / "entrada313_per_function.csv").set_index("fun")
+_E13 = pd.read_csv(R / "entrada313_predictions_eval.csv")
+from scipy import stats as _st
+_sig13 = int(((_T13.L3_lo > 0) & (_T13.L3 > 0.1)).sum())
+check("E313: three-segment schedule beats the validated strategy in 13 of 24, mean +0.63, max +3.4, Gallagher 101 (f21) -2.1",
+      _sig13 == 13 and f"{_T13.L3.mean():.2f}" == "0.63" and f"{_T13.L3.max():.1f}" == "3.4" and f"{-_T13.loc[21, 'L3']:.1f}" == "2.1"
+      and "in $13$ of $24$ functions (mean $+0.63$ decades, up to $+3.4$; it loses $2.1$ on Gallagher's $101$ peaks)" in TEX, f"{_sig13}")
+check("E313: no function at the floor; diagnostic Spearman 0.89; 5 of 6 held",
+      int(_T13.floor.sum()) == 0 and f"{_st.spearmanr(_T13.Dhat, _T13.L3).correlation:.2f}" == "0.89" and int(_E13.held.sum()) == 5
+      and "(Spearman $0.89$; registered, $5$ of $6$)" in TEX)
+check("E313 in the abstract", "at $D=20$ with a tight budget a validated three-segment schedule gains $0.63$ decades" in TEX)
 _T12 = pd.read_csv(R / "entrada312_table.csv").set_index(["learner", "lam", "n"])
 _E12 = pd.read_csv(R / "entrada312_predictions_eval.csv")
 _c = lambda a, l, n: f"{_T12.loc[(a, l, n), 'capture']:.2f}"

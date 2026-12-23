@@ -6749,3 +6749,21 @@ Contagem: 63 de 75 em treze baterias.
 - Isso NÃO é ganho de aprendizado online. Com o cronograma de três segmentos validado na afinação, a escada fica mais exigente para os aprendizes neste regime. Ainda não rodei nenhum aprendiz em D = 20 (próximo passo natural).
 
 Contagem: 68 de 81 em catorze baterias.
+
+### v14 com a Entrada 313
+
+**Texto.**
+- Novo trecho "\emph{A regime with potential.}" no parágrafo do DE de dois lados: D = 20 com orçamento apertado; cronograma de três segmentos validado em 13 de 24 funções, média +0.63, até +3.4, perde 2.1 em Gallagher 101; Spearman 0.89 do diagnóstico; "the validated schedule is the rung a learner must beat".
+- O resumo diz agora que o limite nulo é para D = 10 e acrescenta o ganho de 0.63 em D = 20.
+- Contagem: 68 de 81 em catorze baterias.
+
+**Cortes para caber:**
+- o parágrafo de controle de parâmetros foi comprimido, com os mesmos números;
+- saiu a frase da previsão que falhou na sonda sem custo (Bent Cigar/Rosenbrock 86% → 32%; continua no diário, Entrada 298);
+- saiu o parêntese da legenda (c) sobre K;
+- encurtei frases do laboratório: decomposição, "the level carries information", captura ≤ 0.23, aprendizado míope incompleto;
+- o Thompson com tabelas aprendidas foi reescrito em forma curta.
+
+**Verificação.** Auditoria 71/71. Build anônimo: 8 páginas, sem texto identificador. Testes OK.
+
+**Nota de transparência.** O corte da previsão falhada da Entrada 298 tira do texto um resultado negativo. Ele continua contado na contagem de previsões; se houver espaço na versão final, volta.
