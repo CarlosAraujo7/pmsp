@@ -1,0 +1,7 @@
+id,prediction,rule
+P313-1,"At D=20 with a tight budget the three-segment hindsight bound exceeds its noise-only null by more than the margin in a substantial number of functions","net3 = U3 - null3 > 0.1 decade in at least 6 of 24 functions"
+P313-2,"A three-segment policy chosen on tuning runs beats the validated fixed strategy on test runs in some functions","L3 > 0.1 and lower 90% end > 0 in at least 3 of 24 functions"
+P313-3,"The third segment widens the hindsight bound","mean over functions of U3 - U2 >= 0.1 decade"
+P313-4,"The pre-run diagnostic from tuning runs ranks the functions by realised offline gain","Spearman(Dhat, L3) >= 0.5 over 24 functions"
+P313-5,"The realised offline gain of segment policies stays small on average","mean over functions of L3 < 0.3 decade"
+P313-6,"The tight budget removes the error floor","at most 2 functions with all five fixed strategies at the floor in every test run"
