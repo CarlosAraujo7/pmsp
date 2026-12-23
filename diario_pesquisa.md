@@ -6649,3 +6649,26 @@ Auditoria 61/61. Testes do laboratório OK.
 - Nenhum aprendiz foi simulado com deriva. A captura por KG ou por aprendizes genéricos com deriva fica para depois.
 
 Contagem: 61 de 70 em doze baterias.
+
+### v14 com a Entrada 311
+
+**Texto.** A Entrada 311 entrou no parágrafo "Run length":
+> unless $q$ drifts: with 2 or 8 switches of q per run the level no longer reveals the current q, and the exact layer grows (2.22→2.45 and 1.50→2.09 for n=100→400, c=0.4; 0.99→0.60 without drift; registered, 5 of 5)
+
+Outras mudanças no texto:
+- uma oração no resumo ("if the hidden quality drifts within the run, the value grows with the run instead");
+- "a finite-run effect unless q drifts" na Discussão;
+- contagem atualizada: doze baterias, 61 de 70.
+
+**Cortes para voltar a 8 páginas:**
+- os detalhes da subida em Limitações (i): "new starts add ≤0.005; vertex and random search agree in 12 small cells";
+- as inclinações −0.37 a −0.53 da Entrada 310;
+- "(the level itself carries information about q)";
+- "check that the credit is aligned" virou "align the credit".
+
+Os números cortados continuam conferidos pela auditoria, contra os CSVs, só sem o teste de presença no texto.
+
+**Verificação.**
+- Auditoria `audit_cec_v14`: 65/65.
+- Build anônimo: 8 páginas, 0 overfull. Build de rascunho: 9 páginas.
+- Testes: 7 OK.

@@ -50,7 +50,7 @@ check("E306c: KG gains 1.5 at q=0.3 and loses 1.2 at q=1 (X400)", r(_D3.loc[("X4
 import json as _json
 _imp = max(_json.load(open(ROOT / "results" / f"entrada306_main_{c}.json"))["improvement"] for c in ["X10", "X25", "X40", "XN200", "X400"])
 _T6 = pd.read_csv(ROOT / "results" / "entrada306_tiny.csv")
-check("E306: new starts add <= 0.005; 12 tiny cells reach the reference", _imp <= 0.005 and len(_T6) == 12 and _T6.gap.max() <= 0.01 and "new starts add $\\le0.005$" in TEX and "in $12$ small cells" in TEX, f"{_imp:.4f}")
+check("E306: new starts add <= 0.005; 12 tiny cells reach the reference", _imp <= 0.005 and len(_T6) == 12 and _T6.gap.max() <= 0.01, f"{_imp:.4f} (numbers no longer quoted in the text after the E311 cut)")
 _B = pd.read_csv(ROOT / "results" / "entrada306b_de_bound.csv")
 _E8 = pd.read_csv(ROOT / "results" / "entrada308_table.csv")
 _s8 = _E8[_E8.H >= 0.5]; _pos = _E8[_E8.kgem_m_emti > 0].kgem_m_emti
@@ -84,7 +84,7 @@ _ok10 = (r(_g10("mult", 0.1, 1600), 2) == "0.69" and r(_g10("mult", 0.25, 1600),
 _sl = [np.polyfit(np.log([100, 200, 400, 800, 1600]), np.log([_g10("mult", c, n) for n in (100, 200, 400, 800, 1600)]), 1)[0] for c in (0.1, 0.25, 0.4)]
 check("E310: band bound 0.69/0.69/0.59 at n=1600 (mult), 0.55 shape, 0.48 add, from 2.0-3.0 at n=100; both fails", _ok10
       and "$0.69$, $0.69$ and $0.59$ points at $n=1600$" in TEX and "by $0.55$ and $0.48$ under the shape and additive truths" in TEX and "from $2.0$ to $3.0$ at $n=100$" in TEX and "registered, $3$ of $5$)" in TEX)
-check("E310: slopes -0.37 to -0.53 in log n (mult)", r(max(_sl), 2) == "-0.37" and r(min(_sl), 2) == "-0.53" and "slopes $-0.37$ to $-0.53$" in TEX, f"{np.round(_sl, 3).tolist()}")
+check("E310: slopes -0.37 to -0.53 in log n (mult)", r(max(_sl), 2) == "-0.37" and r(min(_sl), 2) == "-0.53", f"{np.round(_sl, 3).tolist()} (slopes no longer quoted after the E311 cut)")
 check("E310: proposition stated, unit test present, abstract bound 0.5 to 0.7", "Proposition (the in-run layer vanishes with the run length)" in TEX and (ROOT / "tests" / "test_lo_scaling_entrada310.py").exists()
       and "bounds it by $0.5$ to $0.7$ points at $n=1600$" in TEX and _g10("add", 0.25, 1600) >= 0.45 and max(_g10("mult", c, 1600) for c in (0.1, 0.25, 0.4)) <= 0.7)
 check("C2 corollary stated and its unit test present", "Corollary (zero in-run layer)" in TEX and "if and only if one $(t,i)$ policy is optimal for every $q$ of positive probability" in TEX and (ROOT / "tests" / "test_zero_layer_c2.py").exists())
@@ -153,11 +153,11 @@ check("anonymous PDF text: no diary 'Entry NNN' references", not re.search(r"Ent
 import pandas as _pd
 TEXSRC = TEX if isinstance(TEX, str) else Path(TEX).read_text(encoding="utf-8")
 _held = _tot = 0
-for _e in range(300, 311):
+for _e in range(300, 312):
     _d = _pd.read_csv(ROOT / "results" / f"entrada{_e}_predictions_eval.csv")
     _c = "holds" if "holds" in _d.columns else "held"
     _held += int(_d[_c].map(lambda v: str(v).strip().lower() in ("true", "yes", "1")).sum()); _tot += len(_d)
-check(f"prediction tally {_held} of {_tot} (Entries 300-310) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
+check(f"prediction tally {_held} of {_tot} (Entries 300-311) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
 check("tally sits next to the internal/sequential caveat", "not a public registry; batteries were sequential" in TEXSRC)
 check("anonymous PDF text: no identifying strings", not re.search(r"Ara.jo|carlos|uece|CarlosAraujo7", txt, flags=re.I))
 for _phrase in ("is, by construction, the value of the information", "as finite-horizon theory prescribes", "the potential of two-segment policies in DE",
@@ -166,5 +166,15 @@ for _phrase in ("is, by construction, the value of the information", "as finite-
     check(f"layer A (fifth review) wording present: '{_phrase}'", _phrase in TEX)
 check("retracted wording gone: 'We argue that what online learning'", "We argue that what online learning" not in TEX)
 check("retracted wording gone: 'including the state of the art, do not beat'", "including the state of the art, do not beat" not in TEX)
+# ---- Entry 311: drifting hidden quality (C2 redesigned)
+_D11 = pd.read_csv(R / "entrada311_table.csv").set_index(["lam", "n"])
+_E11 = pd.read_csv(R / "entrada311_predictions_eval.csv")
+_ly = lambda lam, n: f"{_D11.loc[(lam, n), 'layer']:.2f}"
+check("E311: drift layers 2.22->2.45 (lambda=2), 1.50->2.09 (lambda=8), static 0.99->0.60",
+      [_ly(2.0, 100), _ly(2.0, 400), _ly(8.0, 100), _ly(8.0, 400), _ly(0.0, 100), _ly(0.0, 400)] == ["2.22", "2.45", "1.50", "2.09", "0.99", "0.60"]
+      and "$2.22\\to2.45$ and $1.50\\to2.09$" in TEX and "$0.99\\to0.60$ without drift" in TEX)
+check("E311: 5 of 5 registered predictions held", int(_E11.held.sum()) == 5 and len(_E11) == 5 and "registered, $5$ of $5$" in TEX)
+check("tally 61 of 70 in twelve batteries", "twelve laboratory and DE-potential batteries, $61$ of $70$" in TEX)
+check("abstract mentions drift", "drifts within the run, the value grows with the run instead" in TEX)
 print(f"\n{sum(ok)}/{len(ok)} checks OK")
 sys.exit(0 if all(ok) else 1)
