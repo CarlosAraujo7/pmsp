@@ -1,0 +1,6 @@
+id,observed,held
+P311-1,lambda=2: 2.223 -> 2.450,True
+P311-2,lambda=8: 1.504 -> 2.093,True
+P311-3,(O-B)/(O-S): lambda=2 0.505 -> 0.320; lambda=8 0.579 -> 0.328,True
+P311-4,"lambda=2 layers [2.223, 2.382, 2.45]",True
+P311-5,"layer(400, lambda=2) - layer(400, lambda=0) = 1.853",True

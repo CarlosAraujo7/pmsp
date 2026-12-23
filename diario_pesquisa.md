@@ -6612,3 +6612,40 @@ Contagem: 56 de 65 em onze baterias.
 - O lock-in, encurtado.
 
 Auditoria 61/61. Testes do laboratório OK.
+
+## 2026-12-22/23 — Entrada 311 (camada C2 redesenhada): com qualidade oculta que deriva, a camada do histórico NÃO some — 5 de 5 previsões
+
+**Registro.** Pré-registro: `preregistro_entrada311_2026-12-23.md`, commit 0e4d506. O nome do arquivo tem a data local do dia seguinte; o congelamento foi em 2026-12-22T23:31:42Z. Os hashes foram conferidos na avaliação (`analysis/eval_entrada311.py`).
+
+**Código e testes.**
+- Código novo: `pmsp/lo_drift.py`, com os degraus exatos sobre a conjunta (z, i) e núcleos em numba.
+- Testes: `tests/test_lo_drift_entrada311.py`, 5 testes OK (limite estático, gradiente, simulação, ordem da escada, numba contra Python).
+- O piloto em Python puro levou 12 min em n = 100. Com numba o custo caiu cerca de 12 vezes.
+- Interrompi o piloto lento antes de terminar (processo meu).
+
+**Execução.** 9 trabalhos exatos, ~2h40 com 2 workers. O controle estático (λ = 0) reproduz as Entradas 305/306: B 89.633/90.584/91.184 e S 88.644/89.755/90.588.
+
+**Camada B − S**, com c = 0.4:
+
+| λ (trocas por execução) | n=100 | n=200 | n=400 |
+|---|---|---|---|
+| 0 (estático) | 0.99 | 0.83 | 0.60 |
+| 2 | 2.22 | 2.38 | 2.45 |
+| 8 | 1.50 | 1.86 | 2.09 |
+
+**Previsões.** As 5 valeram:
+- a camada não encolhe (cresce) com λ = 2 e λ = 8;
+- (O − B)/(O − S) cai de 0.51 para 0.32 (λ = 2) e de 0.58 para 0.33 (λ = 8): o Bayes-ótimo se aproxima do oráculo e a (t, i) não;
+- com λ = 2 a camada fica acima de 1 em todo n;
+- em n = 400, a diferença entre λ = 2 e o estático é 1.85.
+
+**Leitura.** Este é o complemento da Entrada 310. A camada do histórico some quando o estado acumulado acaba revelando a variável oculta (q fixo) e persiste, crescendo, quando a variável muda durante a execução: o estado acumulado não revela o valor ATUAL, e a história recente revela.
+- Em LeadingOnes a deriva é a situação em que o aprendizado dentro da execução tem valor que não pode ser substituído por realimentação de estado.
+- É também a motivação clássica da seleção adaptativa de operadores (não estacionariedade).
+
+**Ressalvas.**
+- n ≤ 400, porque o B* exato custa ~80 min em n = 400.
+- Uma só verdade (multiplicativa), uma troca uniforme e c = 0.4.
+- Nenhum aprendiz foi simulado com deriva. A captura por KG ou por aprendizes genéricos com deriva fica para depois.
+
+Contagem: 61 de 70 em doze baterias.
