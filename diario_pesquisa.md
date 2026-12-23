@@ -6816,3 +6816,23 @@ Contagem: 73 de 87 em quinze baterias.
 - "(the best by 6.8±0.13 points)".
 
 **Verificação.** Auditoria 73/73. Build anônimo: 8 páginas.
+
+## 2026-12-23 — Camada A do plano da sétima revisão (aprovado: "Sim, pode seguir com o plano e pode encurtar")
+
+**A1.**
+- O resumo diz agora que todo degrau é exato, com a ressalva de que a política (t,i) sai de subida de gradiente, certificada por reinícios e por busca por vértices e aleatória em células pequenas.
+- Recoloquei nas Limitações (i) o certificado da Entrada 306, que eu havia cortado por espaço ao incluir a Entrada 311 ("new starts add ≤0.005; vertex and random search agree in 12 small cells"). Acrescentei que, por isso, a camada é uma estimativa superior dentro dessa tolerância.
+- Três revisores pediram o certificado; o erro de tê-lo cortado foi meu.
+
+**A2.** "no learner reaches it" virou "none of seven state-blind learners with success-rate credit reaches it", no resumo e no texto.
+
+**A3/A4.** O KG em n = 400 está marcado como post hoc no resumo.
+
+**A6 e o corte autorizado.** Saíram do resumo a frase dos 90 casos práticos e a da política offline do DE que não ganha nada.
+
+**Cortes autorizados pelo Carlos:**
+- A Tabela de potencial (tab_potential_v12) saiu, e o parágrafo virou uma frase: limite inferior abaixo da margem em 73 de 90 células, o que não é evidência de ausência. Saíram também o Fisher p = 0.69 e o 3/17 contra 9/73.
+- Escalonamento e roteamento viraram uma frase.
+- O controle de parâmetros ficou como está: os revisores o elogiam como o controle certo.
+
+**Verificação.** Auditoria 76/76; as checagens que exigiam o texto removido foram retiradas ou atualizadas. Build anônimo: 8 páginas, agora com folga.

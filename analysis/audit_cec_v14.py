@@ -57,7 +57,7 @@ _s8 = _E8[_E8.H >= 0.5]; _pos = _E8[_E8.kgem_m_emti > 0].kgem_m_emti
 check("E308: right-form KG captures 0.56-0.92 in 7 cells; EM KG 0.2-1.9 above em_ti in 7 of 8; shape repaired", len(_s8) == 7 and r(_s8.cap_true.min(), 2) == "0.56" and r(_s8.cap_true.max(), 2) == "0.92" and len(_pos) == 7 and r(_pos.min(), 1) == "0.2" and r(_pos.max(), 1) == "1.9" and bool((_E8[_E8.truth == "shape"].kgem_m_fit3 > 0.5).all()) and "captures $0.56$ to $0.92$ of the layer in all $7$ cells" in TEX and "$0.2$ to $1.9$ points above the $(t,i)$ policy planned on that model in $7$ of $8$ cells" in TEX)
 check("R6-A: corollary states that B=S does not imply a common policy", "not conversely: $B=S<O$" in TEX and "and so $B=S$, if and only if" not in TEX)
 check("R6-A: SHADE reported as inconclusive, not as no difference", "SHADE is inconclusive against" in TEX and "no detectable difference" not in TEX)
-check("R6-A: KG capture claim restricted to n<=200 in the abstract", "of it for $n\\le200$ (a tie at $n=400$)" in TEX and "in four of five cells" not in TEX)
+check("R6-A: KG capture claim restricted to n<=200 in the abstract", "of it for $n\\le200$ (a tie at $n=400$, post hoc)" in TEX and "in four of five cells" not in TEX)
 check("R6-A: 'form-free' replaced by 'no assumed functional form'", "form-free" not in TEX and "no assumed functional form" in TEX)
 check("R6-A: DE floor functions flagged as without headroom; validated competitor knows the function", "so without headroom" in TEX and "unlike the learners, knows the function" in TEX)
 check("R6-A: prediction tally framed as a record, not confirmatory evidence", "not confirmatory evidence" in TEX)
@@ -161,7 +161,7 @@ check(f"prediction tally {_held} of {_tot} (Entries 300-314) stated in the text"
 check("tally sits next to the internal/sequential caveat", "not a public registry; batteries were sequential" in TEXSRC)
 check("anonymous PDF text: no identifying strings", not re.search(r"Ara.jo|carlos|uece|CarlosAraujo7", txt, flags=re.I))
 for _phrase in ("is, by construction, the value of the information", "as finite-horizon theory prescribes", "the potential of two-segment policies in DE",
-                "the learners tested, including SHADE", "Holm over the comparisons of each battery", "a test of little power",
+                "the learners tested, including SHADE", "Holm over the comparisons of each battery",
                 "when the form of the model is right", "what this theory predicts"):
     check(f"layer A (fifth review) wording present: '{_phrase}'", _phrase in TEX)
 check("retracted wording gone: 'We argue that what online learning'", "We argue that what online learning" not in TEX)
@@ -209,5 +209,10 @@ check("E312: fixed-q learners below S in all 12 drift comparisons; 2 of 5 held",
       all(float(_T12.loc[(a, l, n), "capture"]) < 0 for a in ("myopic_static", "kg_static") for l in (2.0, 8.0) for n in (100, 200, 400))
       and int(_E12.held.sum()) == 2 and "learners assuming a fixed $q$ fall below $S$ (registered, $2$ of $5$)" in TEX)
 check("abstract mentions drift", "drifts within the run, the value grows with the run instead" in TEX)
+# ---- seventh review, layer A
+check("R7-A: (t,i) certificate restored in Limitations", "new starts add $\\le0.005$; vertex and random search agree in $12$ small cells" in TEX and "upper estimate within that tolerance" in TEX)
+check("R7-A: exactness claim qualified in the abstract", "certified by restarts and by vertex and random search on small cells" in TEX)
+check("R7-A: D=20 negative restricted to the learners tested", "none of seven state-blind learners with success-rate credit reaches it" in TEX and "None of the seven online learners tested (state-blind, with success-rate credit)" in TEX and "no learner reaches it" not in TEX)
+check("R7-A: 90-cell potential claim removed from the abstract, table removed", "lower bounds on the potential do not predict" not in TEX and "tab_potential_v12" not in TEX)
 print(f"\n{sum(ok)}/{len(ok)} checks OK")
 sys.exit(0 if all(ok) else 1)
