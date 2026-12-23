@@ -1,0 +1,6 @@
+id,prediction,rule
+P316-1,"Even with aligned credit or knowledge of time, no online learner reaches the validated three-segment schedule where it gains","every method (and VL_all): beats the schedule beyond the margin in at most 2 of the functions with L3 > 0.1"
+P316-2,"The credit aligned with the objective (upper bound, uses f_opt) improves most host learners over success-rate credit","at least 5 of 7 host learners with a higher mean gain over V under log_incumbent than under success credit (Entry 314)"
+P316-3,"The best online method realises less than half of the schedule's mean gain over V","mean gain over V of the best method < 0.5 * mean L3"
+P316-4,"Time-aware segment learners with the practical aligned credit beat the best host learner with success credit","seg_eps|rel_incumbent and seg_ucb|rel_incumbent: mean gain over V > -0.48"
+P316-5,"Even the method chosen per function on tuning runs among all 20 stays below the validated strategy","mean gain over V of VL_all < 0"
