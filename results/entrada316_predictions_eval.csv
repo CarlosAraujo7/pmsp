@@ -1,0 +1,6 @@
+id,observed,held
+P316-1,"max functions where a method beats the validated schedule beyond the margin, of 14: 1 ({'pg|log_incumbent': 1, 'pg|rel_incumbent': 1, 'seg_ucb|log_incumbent': 1, 'VL_all': 1})",True
+P316-2,"host learners improved by the f_opt-aligned credit over success credit: 5 of 7 (['ucb', 'pg', 'pm', 'ap', 'etc'])",True
+P316-3,best method ql_std|rel_incumbent: mean gain over V -0.375 vs half the schedule's 0.317,True
+P316-4,"time-aware learners with practical aligned credit: seg_eps -1.387, seg_ucb -0.994 (> -0.48?)",False
+P316-5,VL_all mean gain over V = -0.345,True

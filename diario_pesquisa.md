@@ -6865,3 +6865,18 @@ O argumento da prova já dava a taxa; só a explicitei:
 **Autoauditoria.** O passo "o déficit é carregado até o fim, sem amplificação" é afirmado por acoplamento e não está provado em detalhe; continua sendo um esboço. O limite inferior não foi tentado.
 
 Auditoria 78/78; 8 páginas.
+
+## 2026-12-23 — Entrada 316: resultados (4 de 5 previsões registradas valeram)
+
+720 execuções × 20 métodos, nas sementes da Entrada 313; a análise é a congelada (eval_entrada316.py).
+
+**Resultados**
+- **Nenhum aprendiz alcança o cronograma validado.** Nenhum método o supera além da margem em mais de 1 de 14 funções (P316-1 valeu).
+- **Crédito alinhado.** O crédito alinhado ao objetivo (log_incumbent) melhora 5 de 7 aprendizes do hospedeiro: ucb, pg, pm, ap e etc (P316-2 valeu). Mesmo assim, todos seguem abaixo da estratégia validada V.
+- **Melhor método.** ql_std|rel_incumbent fica −0.375 abaixo de V, contra metade do ganho do cronograma, 0.317 (P316-3 valeu).
+- **Aprendizes por segmento de tempo** (que conhecem o tempo), com crédito prático: seg_eps −1.39 e seg_ucb −0.99. Ambos ficam piores que −0.48 (P316-4 FALHOU).
+- **Mistura validada (VL_all):** −0.345 (P316-5 valeu).
+
+**Leitura.** Crédito alinhado e consciência do tempo não fecham a lacuna em D=20. O negativo não se explica só por crédito de sucesso nem por cegueira ao estado.
+
+Falta: corrigir "state-blind" no v14 (ql_std, ql_rt e pg veem os terços de tempo) e acrescentar uma frase sobre a E316.
