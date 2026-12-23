@@ -1,0 +1,5 @@
+id,prediction,rule
+P317-1,"Without in-run information (K=1) the Bayes policy on the fitted model is the validated schedule","test gain G1 = 0 in at least 22 of 24 functions"
+P317-2,"A Bayes policy on a two-class latent model of segment outcomes fitted on tuning runs adds little to the validated schedule in DE at D=20","beats the schedule beyond the margin (mean > 0.1, lower 90% end > 0) in at most 2 of 24 functions"
+P317-3,"On average the fitted latent-class model adds nothing beyond time","|mean over functions of G2| <= 0.1 decade"
+P317-4,"Fitting 155 class means per class on 10 tuning runs overfits only mildly","worse than the schedule beyond the margin (mean < -0.1, upper 90% end < 0) in at most 4 of 24 functions"
