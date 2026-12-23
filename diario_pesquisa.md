@@ -6711,3 +6711,15 @@ Os números cortados continuam conferidos pela auditoria, contra os CSVs, só se
 - Uma só verdade (multiplicativa).
 
 Contagem: 63 de 75 em treze baterias.
+
+### v14 com a Entrada 312
+
+**Texto.** Entrou uma frase depois do resultado de deriva: "KG with the drift model captures a growing share (0.19→0.72, 0.33→0.69), myopic a shrinking one; learners assuming a fixed q fall below S (registered, 2 of 5)". A contagem passou para 63 de 75 em treze baterias.
+
+**Cortes para caber:**
+- a lista de características da sonda do DE foi encurtada;
+- saiu "The state is forked after the probe…";
+- saiu o p = 0.26 e o "+0.02 without it" do SHADE;
+- "strategy $A$" virou "$A$".
+
+**Verificação.** Auditoria 68/68. Build anônimo: 8 páginas. Testes: 9 OK.

@@ -153,11 +153,11 @@ check("anonymous PDF text: no diary 'Entry NNN' references", not re.search(r"Ent
 import pandas as _pd
 TEXSRC = TEX if isinstance(TEX, str) else Path(TEX).read_text(encoding="utf-8")
 _held = _tot = 0
-for _e in range(300, 312):
+for _e in range(300, 313):
     _d = _pd.read_csv(ROOT / "results" / f"entrada{_e}_predictions_eval.csv")
     _c = "holds" if "holds" in _d.columns else "held"
     _held += int(_d[_c].map(lambda v: str(v).strip().lower() in ("true", "yes", "1")).sum()); _tot += len(_d)
-check(f"prediction tally {_held} of {_tot} (Entries 300-311) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
+check(f"prediction tally {_held} of {_tot} (Entries 300-312) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
 check("tally sits next to the internal/sequential caveat", "not a public registry; batteries were sequential" in TEXSRC)
 check("anonymous PDF text: no identifying strings", not re.search(r"Ara.jo|carlos|uece|CarlosAraujo7", txt, flags=re.I))
 for _phrase in ("is, by construction, the value of the information", "as finite-horizon theory prescribes", "the potential of two-segment policies in DE",
@@ -174,7 +174,18 @@ check("E311: drift layers 2.22->2.45 (lambda=2), 1.50->2.09 (lambda=8), static 0
       [_ly(2.0, 100), _ly(2.0, 400), _ly(8.0, 100), _ly(8.0, 400), _ly(0.0, 100), _ly(0.0, 400)] == ["2.22", "2.45", "1.50", "2.09", "0.99", "0.60"]
       and "$2.22\\to2.45$ and $1.50\\to2.09$" in TEX and "$0.99\\to0.60$ without drift" in TEX)
 check("E311: 5 of 5 registered predictions held", int(_E11.held.sum()) == 5 and len(_E11) == 5 and "registered, $5$ of $5$" in TEX)
-check("tally 61 of 70 in twelve batteries", "twelve laboratory and DE-potential batteries, $61$ of $70$" in TEX)
+check("tally 63 of 75 in thirteen batteries", "thirteen laboratory and DE-potential batteries, $63$ of $75$" in TEX)
+_T12 = pd.read_csv(R / "entrada312_table.csv").set_index(["learner", "lam", "n"])
+_E12 = pd.read_csv(R / "entrada312_predictions_eval.csv")
+_c = lambda a, l, n: f"{_T12.loc[(a, l, n), 'capture']:.2f}"
+check("E312: KG with drift model 0.19->0.72 (lambda=2), 0.33->0.69 (lambda=8)",
+      [_c("kg_drift", 2.0, 100), _c("kg_drift", 2.0, 400), _c("kg_drift", 8.0, 100), _c("kg_drift", 8.0, 400)] == ["0.19", "0.72", "0.33", "0.69"]
+      and "$0.19\\to0.72$, $0.33\\to0.69$" in TEX)
+check("E312: myopic drift-aware capture shrinks with n", float(_T12.loc[("myopic_drift", 2.0, 400), "capture"]) < float(_T12.loc[("myopic_drift", 2.0, 100), "capture"])
+      and float(_T12.loc[("myopic_drift", 8.0, 400), "capture"]) < float(_T12.loc[("myopic_drift", 8.0, 100), "capture"]) and "myopic a shrinking one" in TEX)
+check("E312: fixed-q learners below S in all 12 drift comparisons; 2 of 5 held",
+      all(float(_T12.loc[(a, l, n), "capture"]) < 0 for a in ("myopic_static", "kg_static") for l in (2.0, 8.0) for n in (100, 200, 400))
+      and int(_E12.held.sum()) == 2 and "learners assuming a fixed $q$ fall below $S$ (registered, $2$ of $5$)" in TEX)
 check("abstract mentions drift", "drifts within the run, the value grows with the run instead" in TEX)
 print(f"\n{sum(ok)}/{len(ok)} checks OK")
 sys.exit(0 if all(ok) else 1)
