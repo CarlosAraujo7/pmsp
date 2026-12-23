@@ -1,0 +1,7 @@
+id,observed,held
+P314-1,"max over learners (and VL) of functions where it beats the validated schedule beyond the margin, among the 14 with schedule gain: 1 ({'ql_std': 0, 'ql_rt': 0, 'ucb': 0, 'pg': 1, 'pm': 0, 'ap': 0, 'etc': 0, 'VL': 1})",True
+P314-2,best learner ql_std: mean gain over V -0.480 vs half the schedule's 0.317,True
+P314-3,"learners with mean gain over V < 0: 7 of 7 ({'ql_std': -0.48, 'ql_rt': -0.624, 'ucb': -1.398, 'pg': -0.655, 'pm': -0.983, 'ap': -1.476, 'etc': -0.956})",True
+P314-4,"Spearman(L3, gain of best learner ql_std) = 0.034",False
+P314-5,random: mean gain over V = -0.319,True
+P314-6,"validated learner VL: mean gain over V -0.398, beyond the margin in 3 functions; schedule beyond in 13",True

@@ -6767,3 +6767,41 @@ Contagem: 68 de 81 em catorze baterias.
 **Verificação.** Auditoria 71/71. Build anônimo: 8 páginas, sem texto identificador. Testes OK.
 
 **Nota de transparência.** O corte da previsão falhada da Entrada 298 tira do texto um resultado negativo. Ele continua contado na contagem de previsões; se houver espaço na versão final, volta.
+
+## 2026-12-23 — Entrada 314: aprendizes online do DE em D = 20 contra o cronograma validado — 5 de 6 previsões
+
+**Registro.** Pré-registro em `preregistro_entrada314_2026-12-23.md` (commit 5e1e32a, congelado às 13:23:08Z). A análise, `analysis/eval_entrada314.py`, foi congelada junto.
+
+**Execução.** As 720 execuções da Entrada 313, pareadas pela semente e pela população inicial (teste de pareamento OK). Levou cerca de 35 minutos com 2 workers.
+
+**Resultados** (`results/entrada314_per_function.csv`):
+- Ganho médio sobre a estratégia fixa validada V, nas 24 funções:
+
+| método | ganho médio sobre V (décadas) |
+|---|---|
+| rand | −0.32 |
+| ql_std | −0.48 |
+| ql_rt | −0.62 |
+| pg | −0.66 |
+| etc | −0.96 |
+| pm | −0.98 |
+| ucb | −1.40 |
+| ap | −1.48 |
+| aprendiz validado por função (VL) | −0.40 |
+
+- O cronograma validado tem média +0.63.
+- Nenhum aprendiz supera o cronograma além da margem em mais de 1 das 14 funções em que o cronograma ganha. A única exceção: pg/VL em f5, +3.27 contra +2.26 do cronograma.
+- Além da margem sobre V: rand 4 funções, pg 4, pm 4, VL 3, contra 13 do cronograma.
+- P4 FALHOU: Spearman(L3, ganho do melhor aprendiz) = 0.03. Neste regime, os aprendizes não ganham onde está o potencial do cronograma. Ex.: f7 (L3 +3.43): todos os aprendizes −1.5 a −2.0; f13 (L3 +1.66): −0.8 a −1.9.
+- f1/f2 (esfera e elipsoide): V = rand/1 fixo é muito melhor do que qualquer mistura; os aprendizes perdem de 2 a 8.5 décadas.
+
+**Leitura.**
+- O potencial de D = 20 é de cronograma, realizável offline e previsto pela afinação. Os aprendizes online do hospedeiro não o realizam, nem quando validados por função; e perdem para a estratégia fixa validada.
+- É o mesmo padrão de D = 10 (Entrada 293), agora num regime COM potencial.
+- A metade positiva da regra do potencial (onde há potencial, os aprendizes ganham) não vale aqui, para estes aprendizes com crédito de taxa de sucesso.
+
+**Ressalvas.**
+- Hiperparâmetros padrão; o VL só escolhe entre os 7, sem afinar hiperparâmetros.
+- 20 execuções de teste por função.
+
+Contagem: 73 de 87 em quinze baterias.
