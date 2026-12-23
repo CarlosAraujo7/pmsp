@@ -1,0 +1,6 @@
+id,prediction,rule
+P312-1,"Under drift, learners whose model assumes a fixed q fall below the (t,i) policy","myopic_static and kg_static: capture + capture_hw < 0 in all 6 cells with lambda in {2,8} (12 comparisons)"
+P312-2,"The Bayes-myopic learner with the true drift model captures a substantial share of the drifting layer","myopic_drift capture >= 0.4 in at least 5 of the 6 drift cells"
+P312-3,"Under drift the horizon-aware KG (effective horizon from the mixing rate) does worse than the myopic drift-aware learner","mean(myopic_drift) > mean(kg_drift) in at least 5 of the 6 drift cells"
+P312-4,"Generic contextual Thompson sampling (with or without forgetting) stays below the (t,i) policy everywhere","ctx_ts and ctx_ts_disc: capture < 0 in all 9 cells (18 comparisons)"
+P312-5,"The capture of the drift-aware myopic learner does not shrink with n","capture(myopic_drift, n=400) >= capture(myopic_drift, n=100) - 0.1 for lambda=2 and for lambda=8"
