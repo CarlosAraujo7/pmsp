@@ -6836,3 +6836,19 @@ Contagem: 73 de 87 em quinze baterias.
 - O controle de parâmetros ficou como está: os revisores o elogiam como o controle certo.
 
 **Verificação.** Auditoria 76/76; as checagens que exigiam o texto removido foram retiradas ou atualizadas. Build anônimo: 8 páginas, agora com folga.
+
+## 2026-12-23 — Entrada 315 (camada B1): no DE em D = 20 o estado não acrescenta nada além do tempo — 3 de 3
+
+**Registro.** Pré-registro em `preregistro_entrada315_2026-12-23.md`, congelado às 14:00:14Z, antes de qualquer cálculo. É uma reanálise das bifurcações da Entrada 313.
+
+**Desenho.** Um degrau offline com realimentação de estado: limiares no erro observado nos cortes 200 e 400, ajustados nas 10 execuções de afinação, a partir da primeira estratégia do cronograma validado.
+
+**Resultado** (`results/entrada315_state_feedback.csv`):
+- SF − SCH tem média −0.095. Fica além da margem em 1 de 24 funções (f16, +0.15) e pior além da margem em 2 (f7 −1.68, f13 −0.77: sobreajuste com 10 execuções).
+- Escolher o terceiro segmento por execução em retrospecto, depois do prefixo do cronograma, não supera o nulo de ruído em nenhuma função (HB_net ≤ 0 em todas).
+
+**Leitura.** O potencial do DE em D = 20 é TEMPORAL (cronograma), não informação da execução. Não há deriva natural detectável por estado neste hospedeiro. É coerente com a tese: o que um aprendizado online poderia acrescentar além do offline é a informação da execução, e aqui ela é nula.
+
+**B2.** O intervalo da captura no laboratório tem denominador exato (B* e (t,i) exatos), então o intervalo é o de L, sem correção de Fieller. Isso foi dito no texto em poucas palavras.
+
+**v14.** Uma frase depois do resultado dos aprendizes em D = 20; contagem 76 de 90 em dezesseis baterias. Auditoria 77/77; 8 páginas.

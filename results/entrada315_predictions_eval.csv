@@ -1,0 +1,4 @@
+id,observed,held
+P315-1,state-feedback beats the validated schedule beyond the margin in 1 of 24,True
+P315-2,mean over functions of SF - SCH = -0.095,True
+P315-3,hindsight third-segment bound net of the noise null > margin in 0 of 24,True
