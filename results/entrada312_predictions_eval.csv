@@ -1,0 +1,6 @@
+id,observed,held
+P312-1,12 of 12,True
+P312-2,"4 of 6; captures [0.56, 0.34, 0.16, 0.8, 0.6, 0.52]",False
+P312-3,3 of 6,False
+P312-4,18 of 18,True
+P312-5,lambda=2 0.56->0.16; lambda=8 0.80->0.52,False

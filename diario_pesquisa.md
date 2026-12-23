@@ -6672,3 +6672,42 @@ Os números cortados continuam conferidos pela auditoria, contra os CSVs, só se
 - Auditoria `audit_cec_v14`: 65/65.
 - Build anônimo: 8 páginas, 0 overfull. Build de rascunho: 9 páginas.
 - Testes: 7 OK.
+
+## 2026-12-23 — Entrada 312: aprendizes com qualidade oculta que deriva — 2 de 5 previsões
+
+**Registro.** Pré-registro em `preregistro_entrada312_2026-12-23.md` (commit f011a9a, congelado às 03:06:00Z). Avaliação em `analysis/eval_entrada312.py`, com os hashes conferidos.
+
+**Execução.** 9 células × 7 aprendizes × 20.000 execuções, com sementes de teste. Levou cerca de 35 minutos com 2 workers.
+
+**Captura (L − S)/(B − S)**, com S e B exatos da Entrada 311:
+
+| aprendiz | λ=0: n=100 | 200 | 400 | λ=2: n=100 | 200 | 400 | λ=8: n=100 | 200 | 400 |
+|---|---|---|---|---|---|---|---|---|---|
+| kg_drift (horizonte efetivo) | 0.89 | 0.63 | 0.25 | 0.19 | 0.57 | **0.72** | 0.33 | 0.43 | **0.69** |
+| myopic_drift | 0.23 | −0.47 | −1.50 | 0.56 | 0.34 | 0.16 | 0.80 | 0.60 | 0.52 |
+| kg_static | 0.89 | 0.63 | 0.25 | −0.67 | −0.82 | −0.97 | −2.86 | −2.81 | −2.72 |
+| myopic_static | 0.23 | −0.47 | −1.50 | −1.04 | −1.19 | −1.35 | −3.96 | −3.57 | −3.32 |
+| ctx_ts | −7.0 | −8.1 | −10.2 | −1.15 | −0.85 | −0.53 | −2.10 | −1.02 | −0.42 |
+| ctx_ts_disc | −7.0 | −8.1 | −10.2 | −1.24 | −0.90 | −0.59 | −2.25 | −1.18 | −0.48 |
+
+(Com λ = 0 as versões _drift e _static são idênticas.)
+
+**Previsões:**
+- **P1 valeu (12/12).** Sob deriva, os aprendizes que supõem q fixo ficam ABAIXO da política (t,i): de 0.7 a 4 vezes a camada, isto é, de 1.5 a 6 pontos.
+- **P2 falhou (4/6).** A captura do míope com deriva cai com n.
+- **P3 falhou (3/6).** O míope vence o KG em n = 100 e em λ = 8 com n = 200; o KG vence em n = 400 e em λ = 2 com n = 200. O piloto (só n = 100) induziu a previsão errada.
+- **P4 valeu (18/18).** Thompson genérico, com ou sem esquecimento, fica abaixo de S em toda parte.
+- **P5 falhou.** O míope cai de 0.56 para 0.16 e de 0.80 para 0.52.
+
+**Leitura.**
+- A camada que persiste sob deriva é captável. Quem a capta é o aprendiz que (a) modela a deriva e (b) valoriza a informação pelo horizonte efetivo, isto é, o KG com a taxa de mistura. A captura dele CRESCE com n (0.19→0.72; 0.33→0.69).
+- O míope, que não valoriza a informação, capta cada vez menos. É o mesmo padrão do caso estático (Entradas 305/306), agora no regime em que a camada não some.
+- Supor estacionariedade quando há deriva é pior do que não aprender: o aprendiz fica preso a uma crença velha.
+- Esquecer sem modelo (Thompson com desconto) não basta.
+
+**Ressalvas.**
+- Os aprendizes conhecem a taxa h e as tabelas verdadeiras.
+- O horizonte efetivo do KG é uma escolha de desenho, fixada antes do piloto, não otimizada.
+- Uma só verdade (multiplicativa).
+
+Contagem: 63 de 75 em treze baterias.
