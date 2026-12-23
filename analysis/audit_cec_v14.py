@@ -153,11 +153,11 @@ check("anonymous PDF text: no diary 'Entry NNN' references", not re.search(r"Ent
 import pandas as _pd
 TEXSRC = TEX if isinstance(TEX, str) else Path(TEX).read_text(encoding="utf-8")
 _held = _tot = 0
-for _e in range(300, 316):
+for _e in range(300, 317):
     _d = _pd.read_csv(ROOT / "results" / f"entrada{_e}_predictions_eval.csv")
     _c = "holds" if "holds" in _d.columns else "held"
     _held += int(_d[_c].map(lambda v: str(v).strip().lower() in ("true", "yes", "1")).sum()); _tot += len(_d)
-check(f"prediction tally {_held} of {_tot} (Entries 300-315) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
+check(f"prediction tally {_held} of {_tot} (Entries 300-316) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
 check("tally sits next to the internal/sequential caveat", "not a public registry; batteries were sequential" in TEXSRC)
 check("anonymous PDF text: no identifying strings", not re.search(r"Ara.jo|carlos|uece|CarlosAraujo7", txt, flags=re.I))
 for _phrase in ("is, by construction, the value of the information", "as finite-horizon theory prescribes", "the potential of two-segment policies in DE",
@@ -174,7 +174,7 @@ check("E311: drift layers 2.22->2.45 (lambda=2), 1.50->2.09 (lambda=8), static 0
       [_ly(2.0, 100), _ly(2.0, 400), _ly(8.0, 100), _ly(8.0, 400), _ly(0.0, 100), _ly(0.0, 400)] == ["2.22", "2.45", "1.50", "2.09", "0.99", "0.60"]
       and "$2.22\\to2.45$ and $1.50\\to2.09$" in TEX and "$0.99\\to0.60$ without drift" in TEX)
 check("E311: 5 of 5 registered predictions held", int(_E11.held.sum()) == 5 and len(_E11) == 5 and "registered, $5$ of $5$" in TEX)
-check("tally 76 of 90 in sixteen batteries", "sixteen laboratory and DE batteries, $76$ of $90$" in TEX)
+check("tally 80 of 95 in seventeen batteries", "seventeen laboratory and DE batteries, $80$ of $95$" in TEX)
 _T15 = pd.read_csv(R / "entrada315_state_feedback.csv")
 _E15 = pd.read_csv(R / "entrada315_predictions_eval.csv")
 check("E315: state-feedback rule -0.10 on average, beyond the margin in 1 of 24, 3 of 3",
@@ -217,8 +217,14 @@ check("abstract mentions drift", "drifts within the run, the value grows with th
 # ---- seventh review, layer A
 check("R7-A: (t,i) certificate restored in Limitations", "new starts add $\\le0.005$; vertex and random search agree in $12$ small cells" in TEX and "upper estimate within that tolerance" in TEX)
 check("R7-A: exactness claim qualified in the abstract", "certified by restarts and by vertex and random search on small cells" in TEX)
-check("R7-A: D=20 negative restricted to the learners tested", "none of seven state-blind learners with success-rate credit reaches it" in TEX and "None of the seven online learners tested (state-blind, with success-rate credit)" in TEX and "no learner reaches it" not in TEX)
+check("R7-A: D=20 negative restricted to the learners tested", "none of $27$ online learners reaches it" in TEX and "None of the seven online learners tested (with success-rate credit; three see time thirds)" in TEX and "state-blind" not in TEX and "no learner reaches it" not in TEX)
 check("R7-A: 90-cell potential claim removed from the abstract, table removed", "lower bounds on the potential do not predict" not in TEX and "tab_potential_v12" not in TEX)
 check("R7-C3: rate O(n^{-1/2+eps}) stated, lower bound open, local slopes quoted", "$O-S=O(n^{-1/2+\\varepsilon})$" in TEX and "a matching lower bound is open" in TEX and "local slopes $-0.37$ to $-0.53$" in TEX)
+_P16 = pd.read_csv(R / "entrada316_per_function.csv") if (R / "entrada316_per_function.csv").exists() else None
+_E16 = pd.read_csv(R / "entrada316_predictions_eval.csv")
+check("E316: 4 of 5 registered, aligned credit improves 5 of 7, best -0.38, segment learners -0.99/-1.39, <=1 of 14",
+      int(_E16.held.map(lambda v: str(v).strip().lower() in ("true", "1")).sum()) == 4 and len(_E16) == 5
+      and "registered, $4$ of $5$" in TEX and "improves $5$ of $7$" in TEX and "best $-0.38$ decades" in TEX
+      and "($-0.99$ and $-1.39$)" in TEX and "more than $1$ of $14$ functions" in TEX)
 print(f"\n{sum(ok)}/{len(ok)} checks OK")
 sys.exit(0 if all(ok) else 1)

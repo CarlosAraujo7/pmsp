@@ -6880,3 +6880,14 @@ Auditoria 78/78; 8 páginas.
 **Leitura.** Crédito alinhado e consciência do tempo não fecham a lacuna em D=20. O negativo não se explica só por crédito de sucesso nem por cegueira ao estado.
 
 Falta: corrigir "state-blind" no v14 (ql_std, ql_rt e pg veem os terços de tempo) e acrescentar uma frase sobre a E316.
+
+## 2026-12-23 — v14 atualizado com a E316 e "state-blind" corrigido
+
+**Resumo e resultados**
+- O resumo agora diz "none of $27$ online learners reaches it, whether credited by success or by the objective, blind to time or aware of it". São 7 aprendizes da E314 mais 20 configurações da E316; a mistura validada VL não entra na conta, por não ser aprendiz online.
+- Nos resultados, "state-blind" virou "three see time thirds".
+- Acrescentei uma frase sobre a E316, com 4 de 5 previsões registradas.
+
+**Contagem e auditoria**
+- Contagem: 17 baterias, 80 de 95.
+- Auditoria 79/79, com uma checagem nova para a E316 e outra que garante que "state-blind" saiu do texto. A versão anônima tem 8 páginas.
