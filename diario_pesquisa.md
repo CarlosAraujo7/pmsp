@@ -6911,3 +6911,11 @@ Reanálise congelada das bifurcações da Entrada 313: política bayesiana sobre
 - P317-1 é um controle de implementação, não uma hipótese, e mesmo assim entra na contagem.
 
 **v14.** Uma frase nova; contagem em 18 baterias, 84 de 99; auditoria 80/80; 8 páginas. Com isso, o plano A-C da sétima revisão está completo.
+
+## 2026-12-25 — Oitava revisão cega (v14)
+
+- **Notas:** 57.5 de conteúdo, 50.5 geral, teto 69.5. Quatro weak rejects.
+- **Falha de método descoberta:** os revisores das rodadas 4 a 8 tinham no contexto o índice de memória do projeto, com notas anteriores. As notas podem estar ancoradas, e o platô não é evidência independente. A próxima rodada deve ser feita fora do projeto.
+- **Crítica central:** a política (t,i) identifica q implicitamente, então "it does not learn" está errado. Falta o degrau π(i).
+
+Síntese e plano A-D em `revisao_cega_cec_2026-12-25.md`, aguardando Carlos. O v14 não foi alterado.
