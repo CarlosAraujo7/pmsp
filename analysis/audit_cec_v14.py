@@ -153,11 +153,11 @@ check("anonymous PDF text: no diary 'Entry NNN' references", not re.search(r"Ent
 import pandas as _pd
 TEXSRC = TEX if isinstance(TEX, str) else Path(TEX).read_text(encoding="utf-8")
 _held = _tot = 0
-for _e in range(300, 317):
+for _e in range(300, 318):
     _d = _pd.read_csv(ROOT / "results" / f"entrada{_e}_predictions_eval.csv")
     _c = "holds" if "holds" in _d.columns else "held"
     _held += int(_d[_c].map(lambda v: str(v).strip().lower() in ("true", "yes", "1")).sum()); _tot += len(_d)
-check(f"prediction tally {_held} of {_tot} (Entries 300-316) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
+check(f"prediction tally {_held} of {_tot} (Entries 300-317) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
 check("tally sits next to the internal/sequential caveat", "not a public registry; batteries were sequential" in TEXSRC)
 check("anonymous PDF text: no identifying strings", not re.search(r"Ara.jo|carlos|uece|CarlosAraujo7", txt, flags=re.I))
 for _phrase in ("is, by construction, the value of the information", "as finite-horizon theory prescribes", "the potential of two-segment policies in DE",
@@ -174,7 +174,7 @@ check("E311: drift layers 2.22->2.45 (lambda=2), 1.50->2.09 (lambda=8), static 0
       [_ly(2.0, 100), _ly(2.0, 400), _ly(8.0, 100), _ly(8.0, 400), _ly(0.0, 100), _ly(0.0, 400)] == ["2.22", "2.45", "1.50", "2.09", "0.99", "0.60"]
       and "$2.22\\to2.45$ and $1.50\\to2.09$" in TEX and "$0.99\\to0.60$ without drift" in TEX)
 check("E311: 5 of 5 registered predictions held", int(_E11.held.sum()) == 5 and len(_E11) == 5 and "registered, $5$ of $5$" in TEX)
-check("tally 80 of 95 in seventeen batteries", "seventeen laboratory and DE batteries, $80$ of $95$" in TEX)
+check("tally 84 of 99 in eighteen batteries", "eighteen laboratory and DE batteries, $84$ of $99$" in TEX)
 _T15 = pd.read_csv(R / "entrada315_state_feedback.csv")
 _E15 = pd.read_csv(R / "entrada315_predictions_eval.csv")
 check("E315: state-feedback rule -0.10 on average, beyond the margin in 1 of 24, 3 of 3",
@@ -226,5 +226,12 @@ check("E316: 4 of 5 registered, aligned credit improves 5 of 7, best -0.38, segm
       int(_E16.held.map(lambda v: str(v).strip().lower() in ("true", "1")).sum()) == 4 and len(_E16) == 5
       and "registered, $4$ of $5$" in TEX and "improves $5$ of $7$" in TEX and "best $-0.38$ decades" in TEX
       and "($-0.99$ and $-1.39$)" in TEX and "more than $1$ of $14$ functions" in TEX)
+_T17 = pd.read_csv(R / "entrada317_latent_bayes.csv").set_index("fun")
+_E17 = pd.read_csv(R / "entrada317_predictions_eval.csv")
+_b17 = _T17[(_T17.G2 > 0.1) & (_T17.G2 - _T17.hw2 > 0)].index.tolist()
+check("E317: fitted latent-class Bayes policy beyond the margin only in f21 (= the schedule's loss there), 0.00 elsewhere, 4 of 4",
+      _b17 == [21] and abs(_T17.G2[21] + _T17.L3[21]) < 1e-3 and f"{abs(_T17.G2.drop(21).mean()):.2f}" == "0.00"
+      and int(_E17.held.sum()) == 4 and len(_E17) == 4
+      and "only in $f_{21}$" in TEX and "mean gain $0.00$ over the other $23$" in TEX)
 print(f"\n{sum(ok)}/{len(ok)} checks OK")
 sys.exit(0 if all(ok) else 1)

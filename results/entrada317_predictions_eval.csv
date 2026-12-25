@@ -1,0 +1,5 @@
+id,observed,held
+P317-1,K=1 control reproduces the validated schedule on test (G1 = 0) in 24 of 24,True
+P317-2,K=2 Bayes policy beats the validated schedule beyond the margin in 1 of 24,True
+P317-3,mean over functions of G2 = 0.089,True
+P317-4,K=2 Bayes policy worse than the schedule beyond the margin in 0 of 24,True

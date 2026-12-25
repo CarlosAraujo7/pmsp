@@ -6891,3 +6891,23 @@ Falta: corrigir "state-blind" no v14 (ql_std, ql_rt e pg veem os terços de temp
 **Contagem e auditoria**
 - Contagem: 17 baterias, 80 de 95.
 - Auditoria 79/79, com uma checagem nova para a E316 e outra que garante que "state-blind" saiu do texto. A versão anônima tem 8 páginas.
+
+## 2026-12-25 — Entrada 317 (camada C2): resultados (4 de 4 previsões registradas valeram) e v14
+
+Reanálise congelada das bifurcações da Entrada 313: política bayesiana sobre duas classes latentes, ajustada nas 10 execuções de afinação, contra o cronograma validado.
+
+**Execução.** A primeira tentativa foi interrompida em 10 de 24 funções, sem gravar os CSVs. Recomeçou do zero com o mesmo código congelado e sementes fixas, em 1 processo.
+
+**Resultados**
+- K=1 (sem informação da execução) reproduz o cronograma em 24 de 24.
+- K=2 supera o cronograma além da margem só na f21 (+2.14, meia-largura 1.61) e nunca fica pior além da margem.
+- A média é +0.089 com a f21 e 0.00 nas outras 23. Só em 9 de 24 funções a política segue mais de um caminho.
+
+**Leitura.** Na f21 o ganho é igual à perda do cronograma contra a estratégia validada (L3 = -2.144): a política começa por outra estratégia e recupera o nível de V. Não é evidência de informação da execução. O resultado concorda com a Entrada 315: em D=20 o potencial é temporal.
+
+**Autoauditoria**
+- As previsões eram fáceis, porque a Entrada 315 já limitava a informação do último corte.
+- São 10 execuções de afinação por função e 2 classes gaussianas. Um modelo mais rico, ou mais dados, não foi testado.
+- P317-1 é um controle de implementação, não uma hipótese, e mesmo assim entra na contagem.
+
+**v14.** Uma frase nova; contagem em 18 baterias, 84 de 99; auditoria 80/80; 8 páginas. Com isso, o plano A-C da sétima revisão está completo.
