@@ -1,0 +1,5 @@
+id,prediction,rule
+P320-1,"The time potential survives without knowing the function","pooled schedule over pooled strategy, mean over 24 functions > 0.1 decades"
+P320-2,"Few online learners beat a single strategy chosen for all functions","at most 3 of 27 learners have a mean gain > 0.1 over the pooled strategy"
+P320-3,"No online learner beats a single schedule chosen for all functions","0 of 27 learners have a mean gain > 0.1 over the pooled schedule"
+P320-4,"Knowing the function is worth something within single strategies","V (per function) over the pooled strategy >= 0.2 decades on average"
