@@ -1,0 +1,6 @@
+id,prediction,rule
+P318-1,"Seeing only the level is worse than seeing only the time under a hidden quality","V(i) < V(t) in at least 4 of 5 cells"
+P318-2,"Most of what an offline policy of time and level gains over a level-only policy is implicit identification of q, and it exceeds the value of explicit memory","V(t,i) - V(i) > B* - V(t,i) in 5 of 5 cells"
+P318-3,"The 50 time blocks do not inflate the in-run layer much","V(t,i) with 200 blocks minus 50 blocks <= 0.1 points in every cell"
+P318-4,"The explicit-memory layer survives the refinement","B* - V(t,i) with 200 blocks > 0.5 points in at least 4 of 5 cells"
+P318-5,"A free open-loop schedule (50 blocks) is close to the best one-switch schedule","V(t) - one switch <= 0.3 points in every cell"
