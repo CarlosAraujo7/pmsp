@@ -54,6 +54,32 @@ EXTRA = r"""
 }
 """
 EXTRA += r"""
+@inproceedings{CoviniEtal2025,
+  author    = {Gianluca Covini and Denis Antipov and Carola Doerr},
+  title     = {Enhancing parameter control policies with state information},
+  booktitle = {Proceedings of the 18th ACM/SIGEVO Conference on Foundations of Genetic Algorithms (FOGA 2025)},
+  year      = {2025},
+  note      = {arXiv:2507.08368}
+}
+
+@inproceedings{HongEtal2020,
+  author    = {Joey Hong and Branislav Kveton and Manzil Zaheer and Yinlam Chow and Amr Ahmed and Craig Boutilier},
+  title     = {Latent bandits revisited},
+  booktitle = {Advances in Neural Information Processing Systems 33 (NeurIPS 2020)},
+  pages     = {13423--13433},
+  year      = {2020}
+}
+
+@inproceedings{VermettenEtal2023,
+  author    = {Diederick Vermetten and Hao Wang and Kevin Sim and Emma Hart},
+  title     = {To switch or not to switch: predicting the benefit of switching between algorithms based on trajectory features},
+  booktitle = {Applications of Evolutionary Computation (EvoApplications 2023)},
+  pages     = {335--350},
+  year      = {2023},
+  doi       = {10.1007/978-3-031-30229-9_22}
+}
+"""
+EXTRA += r"""
 @article{DrakeEtal2020,
   author  = {John H. Drake and Ahmed Kheiri and Ender {\"O}zcan and Edmund K. Burke},
   title   = {Recent advances in selection hyper-heuristics},

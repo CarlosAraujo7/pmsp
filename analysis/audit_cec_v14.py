@@ -44,7 +44,7 @@ mid = ["X25", "X40", "XN200"]
 kc = M.kg_true_capture
 check("KG (true) captures 0.63 to 1.0 for n<=200", r(kc[small].min(), 2) == "0.63" and r(kc[small].max(), 1) == "1.0" and "$0.63$ to $1.0$" in TEX, kc.round(3).to_dict())
 # layer B (Entries 306, 306b, 306c)
-check("KG (true) at n=400 ties (t,i): difference within its half-width", abs(M.kg_true["X400"] - M.ti["X400"]) < M.kg_true_hw["X400"] and "at $n=400$ it only ties $(t,i)$" in TEX)
+check("KG (true) at n=400 ties (t,i): difference within its half-width", abs(M.kg_true["X400"] - M.ti["X400"]) < M.kg_true_hw["X400"] and "at $n=400$ it is no better than $(t,i)$" in TEX)
 _D3 = pd.read_csv(ROOT / "results" / "entrada306c_kg_by_q.csv").set_index(["cell", "q"])
 check("E306c: KG gains 1.5 at q=0.3 and loses 1.2 at q=1 (X400)", r(_D3.loc[("X400", 0.3), "kg_minus_ti"], 1) == "1.5" and r(-_D3.loc[("X400", 1.0), "kg_minus_ti"], 1) == "1.2" and "gains $1.5$ points at $q=0.3$ and loses $1.2$ at $q=1$" in TEX)
 import json as _json
@@ -57,9 +57,9 @@ _s8 = _E8[_E8.H >= 0.5]; _pos = _E8[_E8.kgem_m_emti > 0].kgem_m_emti
 check("E308: right-form KG captures 0.56-0.92 in 7 cells; EM KG 0.2-1.9 above em_ti in 7 of 8; shape repaired", len(_s8) == 7 and r(_s8.cap_true.min(), 2) == "0.56" and r(_s8.cap_true.max(), 2) == "0.92" and len(_pos) == 7 and r(_pos.min(), 1) == "0.2" and r(_pos.max(), 1) == "1.9" and bool((_E8[_E8.truth == "shape"].kgem_m_fit3 > 0.5).all()) and "captures $0.56$ to $0.92$ of the layer in all $7$ cells" in TEX and "$0.2$ to $1.9$ points above the $(t,i)$ policy planned on that model in $7$ of $8$ cells" in TEX)
 check("R6-A: corollary states that B=S does not imply a common policy", "not conversely: $B=S<O$" in TEX and "and so $B=S$, if and only if" not in TEX)
 check("R6-A: SHADE reported as inconclusive, not as no difference", "SHADE is inconclusive against" in TEX and "no detectable difference" not in TEX)
-check("R6-A: KG capture claim restricted to n<=200 in the abstract", "of it for $n\\le200$ (a tie at $n=400$, post hoc)" in TEX and "in four of five cells" not in TEX)
+check("R6-A: KG capture claim restricted to n<=200 in the abstract", "of it for $n\\le200$, but none at $n=400$" in TEX and "in four of five cells" not in TEX)
 check("R6-A: 'form-free' replaced by 'no assumed functional form'", "form-free" not in TEX and "no assumed functional form" in TEX)
-check("R6-A: DE floor functions flagged as without headroom; validated competitor knows the function", "so without headroom" in TEX and "unlike the learners, knows the function" in TEX)
+check("R6-A: DE floor functions flagged as without headroom; validated competitor knows the function", "all at the error floor" in TEX and "unlike the learners, knows the function" in TEX)
 check("R6-A: prediction tally framed as a record, not confirmatory evidence", "not confirmatory evidence" in TEX)
 _B1 = pd.read_csv(ROOT / "results" / "r6b1_capture_ci.csv")
 _b1 = _B1[(_B1.source == "E305 main") & (_B1.learner == "kg_true") & (_B1.cell != "X400")]
@@ -85,8 +85,8 @@ _sl = [np.polyfit(np.log([100, 200, 400, 800, 1600]), np.log([_g10("mult", c, n)
 check("E310: band bound 0.69/0.69/0.59 at n=1600 (mult), 0.55 shape, 0.48 add, from 2.0-3.0 at n=100; both fails", _ok10
       and "$0.69$, $0.69$ and $0.59$ points at $n=1600$" in TEX and "by $0.55$ and $0.48$ under the shape and additive truths" in TEX and "from $2.0$ to $3.0$ at $n=100$" in TEX and "registered, $3$ of $5$)" in TEX)
 check("E310: slopes -0.37 to -0.53 in log n (mult)", r(max(_sl), 2) == "-0.37" and r(min(_sl), 2) == "-0.53", f"{np.round(_sl, 3).tolist()} (slopes no longer quoted after the E311 cut)")
-check("E310: proposition stated, unit test present, abstract bound 0.5 to 0.7", "Proposition (the in-run layer vanishes with the run length)" in TEX and (ROOT / "tests" / "test_lo_scaling_entrada310.py").exists()
-      and "bounds it by $0.5$ to $0.7$ points at $n=1600$" in TEX and _g10("add", 0.25, 1600) >= 0.45 and max(_g10("mult", c, 1600) for c in (0.1, 0.25, 0.4)) <= 0.7)
+check("E310: proposition stated, unit test present, bound 0.45 to 0.7 at n=1600", "Proposition (the in-run layer vanishes with the run length)" in TEX and (ROOT / "tests" / "test_lo_scaling_entrada310.py").exists()
+      and "so the bound shows the trend, not the size" in TEX and _g10("add", 0.25, 1600) >= 0.45 and max(_g10("mult", c, 1600) for c in (0.1, 0.25, 0.4)) <= 0.7)
 check("C2 corollary stated and its unit test present", "Corollary (zero in-run layer)" in TEX and "if and only if one $(t,i)$ policy is optimal for every $q$ of positive probability" in TEX and (ROOT / "tests" / "test_zero_layer_c2.py").exists())
 _E7 = pd.read_csv(ROOT / "results" / "entrada307_table.csv")
 _ok = _E7[_E7.truth != "shape"].kg_m_plugin; _bad = _E7[_E7.truth == "shape"].kg_m_plugin
@@ -157,7 +157,7 @@ for _e in range(300, 318):
     _d = _pd.read_csv(ROOT / "results" / f"entrada{_e}_predictions_eval.csv")
     _c = "holds" if "holds" in _d.columns else "held"
     _held += int(_d[_c].map(lambda v: str(v).strip().lower() in ("true", "yes", "1")).sum()); _tot += len(_d)
-check(f"prediction tally {_held} of {_tot} (Entries 300-317) stated in the text", f"${_held}$ of ${_tot}$ predictions held" in TEXSRC)
+check(f"prediction tally {_held} of {_tot} (Entries 300-317) kept in the log, not in the text", "predictions held" not in TEXSRC and "The counts of predictions that held are a record" in TEXSRC and (_held, _tot) == (84, 99))
 check("tally sits next to the internal/sequential caveat", "not a public registry; batteries were sequential" in TEXSRC)
 check("anonymous PDF text: no identifying strings", not re.search(r"Ara.jo|carlos|uece|CarlosAraujo7", txt, flags=re.I))
 for _phrase in ("is, by construction, the value of the information", "as finite-horizon theory prescribes", "the potential of two-segment policies in DE",
@@ -174,7 +174,6 @@ check("E311: drift layers 2.22->2.45 (lambda=2), 1.50->2.09 (lambda=8), static 0
       [_ly(2.0, 100), _ly(2.0, 400), _ly(8.0, 100), _ly(8.0, 400), _ly(0.0, 100), _ly(0.0, 400)] == ["2.22", "2.45", "1.50", "2.09", "0.99", "0.60"]
       and "$2.22\\to2.45$ and $1.50\\to2.09$" in TEX and "$0.99\\to0.60$ without drift" in TEX)
 check("E311: 5 of 5 registered predictions held", int(_E11.held.sum()) == 5 and len(_E11) == 5 and "registered, $5$ of $5$" in TEX)
-check("tally 84 of 99 in eighteen batteries", "eighteen laboratory and DE batteries, $84$ of $99$" in TEX)
 _T15 = pd.read_csv(R / "entrada315_state_feedback.csv")
 _E15 = pd.read_csv(R / "entrada315_predictions_eval.csv")
 check("E315: state-feedback rule -0.10 on average, beyond the margin in 1 of 24, 3 of 3",
@@ -201,7 +200,7 @@ check("E313: three-segment schedule beats the validated strategy in 13 of 24, me
 check("E313: no function at the floor; diagnostic Spearman 0.89; 5 of 6 held",
       int(_T13.floor.sum()) == 0 and f"{_st.spearmanr(_T13.Dhat, _T13.L3).correlation:.2f}" == "0.89" and int(_E13.held.sum()) == 5
       and "(Spearman $0.89$; registered, $5$ of $6$)" in TEX)
-check("E313 in the abstract", "at $D=20$ with a tight budget a validated three-segment schedule gains $0.63$ decades" in TEX)
+check("E313 in the abstract", "at $D=20$ with a tight budget a three-segment schedule validated per function gains $0.63$ decades" in TEX)
 _T12 = pd.read_csv(R / "entrada312_table.csv").set_index(["learner", "lam", "n"])
 _E12 = pd.read_csv(R / "entrada312_predictions_eval.csv")
 _c = lambda a, l, n: f"{_T12.loc[(a, l, n), 'capture']:.2f}"
@@ -213,11 +212,11 @@ check("E312: myopic drift-aware capture shrinks with n", float(_T12.loc[("myopic
 check("E312: fixed-q learners below S in all 12 drift comparisons; 2 of 5 held",
       all(float(_T12.loc[(a, l, n), "capture"]) < 0 for a in ("myopic_static", "kg_static") for l in (2.0, 8.0) for n in (100, 200, 400))
       and int(_E12.held.sum()) == 2 and "learners assuming a fixed $q$ fall below $S$ (registered, $2$ of $5$)" in TEX)
-check("abstract mentions drift", "drifts within the run, the value grows with the run instead" in TEX)
+check("abstract mentions drift", "drifts within the run, the value persists, and grows from $n=100$ to $400$" in TEX)
 # ---- seventh review, layer A
-check("R7-A: (t,i) certificate restored in Limitations", "new starts add $\\le0.005$; vertex and random search agree in $12$ small cells" in TEX and "upper estimate within that tolerance" in TEX)
+check("R7-A: (t,i) certificate restored in Limitations", "new starts add $\\le0.005$; vertex and random search agree in $12$ small cells" in TEX and "so the in-run layer is an upper estimate" in TEX)
 check("R7-A: exactness claim qualified in the abstract", "certified by restarts and by vertex and random search on small cells" in TEX)
-check("R7-A: D=20 negative restricted to the learners tested", "none of $27$ online learners reaches it" in TEX and "None of the seven online learners tested (with success-rate credit; three see time thirds)" in TEX and "state-blind" not in TEX and "no learner reaches it" not in TEX)
+check("R7-A: D=20 negative restricted to the learners tested", "none of $27$ online learners reaches, though these are not given the function" in TEX and "None of the seven online learners tested (with success-rate credit; three see time thirds)" in TEX and "a finding about these learners and credits" in TEX and "state-blind" not in TEX and "no learner reaches it" not in TEX)
 check("R7-A: 90-cell potential claim removed from the abstract, table removed", "lower bounds on the potential do not predict" not in TEX and "tab_potential_v12" not in TEX)
 check("R7-C3: rate O(n^{-1/2+eps}) stated, lower bound open, local slopes quoted", "$O-S=O(n^{-1/2+\\varepsilon})$" in TEX and "a matching lower bound is open" in TEX and "local slopes $-0.37$ to $-0.53$" in TEX)
 _P16 = pd.read_csv(R / "entrada316_per_function.csv") if (R / "entrada316_per_function.csv").exists() else None
@@ -233,5 +232,13 @@ check("E317: fitted latent-class Bayes policy beyond the margin only in f21 (= t
       _b17 == [21] and abs(_T17.G2[21] + _T17.L3[21]) < 1e-3 and f"{abs(_T17.G2.drop(21).mean()):.2f}" == "0.00"
       and int(_E17.held.sum()) == 4 and len(_E17) == 4
       and "only in $f_{21}$" in TEX and "mean gain $0.00$ over the other $23$" in TEX)
+_K = pd.read_csv(R / "entrada305_table_main.csv") if (R / "entrada305_table_main.csv").exists() else None
+_cap = [(M.kg_true[x] - M.ti[x]) / (M.bstar[x] - M.ti[x]) for x in ("X40", "XN200", "X400")]
+check("R8-A: KG share falls with n (0.89, 0.63, -0.22)", [f"{v:.2f}" for v in _cap] == ["0.89", "0.63", "-0.22"] and "($0.89$, $0.63$ and $-0.22$ at $c=0.4$)" in TEX, _cap)
+check("R8-A: noise null of the D=10 bound in the abstract", "a noise-only null is as large; at $D=20$" in TEX)
+_L14 = pd.read_csv(R / "entrada314_per_function.csv")
+_L16 = pd.read_csv(R / "entrada316_per_function.csv")
+_m27 = [_L14[f"g_{m}"].mean() for m in ("ql_std", "ql_rt", "ucb", "pg", "pm", "ap", "etc")] + [_L16[c].mean() for c in _L16.columns if c.startswith("g_") and c != "g_VL_all"]
+check("R8-A: every one of the 27 online learners at D=20 is below random choice on average", len(_m27) == 27 and max(_m27) < _L14.g_rand.mean() and "As they do not even match random choice" in TEX, (len(_m27), max(_m27), _L14.g_rand.mean()))
 print(f"\n{sum(ok)}/{len(ok)} checks OK")
 sys.exit(0 if all(ok) else 1)

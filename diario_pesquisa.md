@@ -6919,3 +6919,22 @@ Reanálise congelada das bifurcações da Entrada 313: política bayesiana sobre
 - **Crítica central:** a política (t,i) identifica q implicitamente, então "it does not learn" está errado. Falta o degrau π(i).
 
 Síntese e plano A-D em `revisao_cega_cec_2026-12-25.md`, aguardando Carlos. O v14 não foi alterado.
+
+## 2026-12-25 — Oitava revisão, camada A (texto do v14)
+
+- **Resumo:** o nulo de ruído do D=10 foi declarado; o KG "não captura nada em n=400" no lugar de "tie"; deriva "persists, and grows from n=100 to 400"; em D=20, os aprendizes "are not given the function".
+- **Proposição:** a hipótese passou a "nondecreasing in q", porque o máximo das taxas empata onde o RLS_1 é o melhor para dois valores de q.
+- **Outros:** a contagem de previsões saiu do texto (84 de 99 continua no registro); o limite em n=1600 "shows the trend, not the size"; a discretização em 50 blocos foi declarada; três citações novas, conferidas (Covini et al. 2025, Hong et al. 2020, Vermetten et al. 2023).
+- O texto está com 9 páginas; o corte fica para o fim da camada B.
+
+## 2026-12-25 — Entrada 320 (camada D1): comparadores que não conhecem a função em D=20 (4 de 4)
+
+- O cronograma agregado (0,0,2) ganha +0.39 ± 0.21 década sobre a estratégia agregada (0).
+- Nenhum dos 27 aprendizes supera na média a estratégia agregada (melhor: ql_std com crédito relativo, −0.14 ± 0.48) nem o cronograma agregado (melhor −0.53 ± 0.53).
+- A estratégia por função vale +0.23 ± 0.15 sobre a agregada.
+
+**Leitura.** A assimetria de informação não explica o resultado negativo.
+
+**Ressalvas**
+- Os intervalos sobre as funções são largos: o melhor aprendiz não é significativamente pior que a estratégia agregada, e os aprendizes ganham da agregada além da margem em 4 a 10 funções, conforme o aprendiz.
+- Com a função avaliada fora da escolha, o cronograma agregado ganha só +0.09 ± 0.19: escolher um cronograma para uma função nova não está demonstrado.

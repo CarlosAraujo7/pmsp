@@ -1,0 +1,5 @@
+id,observed,held
+P320-1,pooled schedule lg002 over pooled strategy lg000: 0.390 +- 0.211,True
+P320-2,learners with mean gain > 0.1 over the pooled strategy: 0 of 27 (best ql_std|rel_incumbent -0.142),True
+P320-3,learners with mean gain > 0.1 over the pooled schedule: 0 of 27 (best ql_std|rel_incumbent -0.532),True
+P320-4,"label within strategies, V over the pooled strategy: 0.232 +- 0.145",True
