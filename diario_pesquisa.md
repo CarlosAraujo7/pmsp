@@ -7058,3 +7058,31 @@ Carlos aprovou o plano da nona revisão na ordem E, A, B, C, D.
 - A primeira versão usava log b2/b0 e errava na borda (37.68 em X10). Corrigida antes do registro.
 
 **Bateria:** as 5 células principais, 6 com deriva, 12 de dispersão, 6 de verdades alternativas e 44 ajustes EM do diagnóstico. Previsões em `results/entrada323_predictions.csv`, sem as duas células do piloto. Duas malhas por célula, menos nos ajustes EM; a diferença entre elas mede o erro.
+
+## 2026-12-26 — Entrada 323: resultados (3 de 5) e falha parcial do resolvedor novo
+
+Hashes conferidos. `analysis/eval_entrada323.py` rodou sem alteração.
+
+**Células principais e com deriva.** B* novo, camada em pontos (antes → agora):
+
+| célula | B* antigo | B* novo | simulação | camada antes → agora | captura do KG antes → agora |
+|---|---|---|---|---|---|
+| X10 | 40.374 | 40.237 | 40.220 ± 0.030 | 0.610 → 0.473 | 0.71 → 0.92 ± 0.06 |
+| X25 | 70.508 | 70.299 | 70.289 ± 0.037 | 1.168 → 0.959 | 0.79 → 0.96 ± 0.04 |
+| X40 | 89.633 | 89.454 | 89.422 ± 0.037 | 0.963 → 0.784 | 0.82 → 1.01 ± 0.05 |
+| XN200 | 90.584 | 90.435 | 90.479 ± 0.051 | 0.786 → 0.637 | 0.65 → 0.80 ± 0.08 |
+| X400 | 91.184 | 91.045 | 91.006 ± 0.054 | 0.534 → 0.395 | 0.19 → 0.26 ± 0.15 |
+
+- Deriva, 2 trocas: camada 1.77, 1.92, 2.02 (n = 100, 200, 400). Com 8 trocas: 1.27, 1.60, 1.84. A do KG: 0.24, 0.70, 0.88 e 0.39, 0.50, 0.78.
+- Em níveis, a camada estática cresce com n (0.78, 1.27, 1.58 em c = 0.4).
+
+**Previsões:** P323-1, 4 e 5 confirmadas. P323-2 falhou (0.80 em XN200, limiar 0.85). P323-3 falhou: a queda do KG em n = 400 NÃO era erro de grade.
+
+**Ressalva da deriva:** a simulação fica abaixo do valor em todas as células (0.05 a 0.15 ponto; mais de 3 erros-padrão em n = 400). O intervalo ali passa do critério de 0.1. Com o limite inferior simulado, o crescimento com 2 trocas é pequeno.
+
+**Falha:** o resolvedor novo dá valores impossíveis em parte das outras células. Em s = 30 passa do limite superior da grade linear, e vários ajustes EM caem fora de [S, O] (um deu 99.99 com oráculo 51.05). O Spearman de 0.38/0.50 que o avaliador imprimiu para o diagnóstico NÃO vale. O registro não previa checar S <= B* <= O; deveria.
+- Causa em s = 10 e 30: a borda. Cortar x e y em separado altera a razão entre as qualidades restantes. Com domínio ±16 o valor volta a ficar entre a simulação e o limite antigo.
+- Nos ajustes EM (probabilidades quase nulas), alargar não resolve.
+- As células principais e a deriva em n = 100 não mudam com o domínio ±16 (diferença < 0.001).
+
+**Conserto (Entrada 323b, post hoc):** `experiment/run_e_bstar_entrada323b.py`. Verdades e dispersão com domínio alargado e simulação; ajustes EM com a grade linear em G = 30 e 60 (limites superiores) e extrapolação. O diagnóstico do v15 (Spearman 0.89) fica suspenso até lá.

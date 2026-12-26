@@ -1,0 +1,6 @@
+id,observed,held
+P323-1,layer at n=400: 0.395 (old 0.534),True
+P323-2,"KG capture at X25, XN200: 0.96, 0.80",False
+P323-3,KG capture at n=400: 0.26 +- 0.15,False
+P323-4,"drift, lam=2: layer 1.77 -> 2.02",True
+P323-5,"static layer in levels at c=0.4: 0.78, 1.27, 1.58",True
