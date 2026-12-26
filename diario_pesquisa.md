@@ -6982,3 +6982,27 @@ Limite superior exato de O − S, em níveis: política que sonda com RLS_2 por 
 - C=4: incrementos entre 0.63 e 0.77 em todas as células e tamanhos calculados. É o padrão de log n, e é o que a prova prevê quando C é grande o bastante.
 
 São limites superiores de O − S. Não dizem que o log é necessário, e o piloto (n até 400) foi visto antes do registro.
+
+## 2026-12-25 — Entrada 321 (camada C): captura do KG medida com precisão (2 de 4)
+
+Sementes novas, 6 mil a 200 mil execuções por célula, pós-estratificadas em q. S é o melhor V(t,i) da Entrada 318.
+
+| célula | n | c | KG | KG − S (90%) | parcela da camada |
+|---|---|---|---|---|---|
+| X10 | 100 | 0.10 | 40.20 | +0.43 ± 0.03 | 0.71 ± 0.05 |
+| X25 | 100 | 0.25 | 70.26 | +0.92 ± 0.04 | 0.79 ± 0.03 |
+| X40 | 100 | 0.40 | 89.46 | +0.79 ± 0.04 | 0.82 ± 0.04 |
+| XN200 | 200 | 0.40 | 90.31 | +0.51 ± 0.05 | 0.65 ± 0.07 |
+| X400 | 400 | 0.40 | 90.75 | +0.10 ± 0.06 | 0.19 ± 0.11 |
+| X800 | 800 | 0.40 | 91.08 | +0.12 ± 0.10, contra um limite inferior de S | -- |
+
+- P321-1 (a parcela cai com n) e P321-4 (mais da metade em n=100) valeram.
+- P321-2 e P321-3 FALHARAM: em n=400 o KG não fica abaixo de S, fica um pouco acima.
+
+**Correção.** O v14 dizia que o KG "não captura nada em n=400" (−0.22 da camada). Aquilo vinha de 4 mil execuções e era ruído somado a um S de 50 blocos. O certo é 0.19 ± 0.11. A queda com n fica de pé; "none" sai do texto. Em n=800 o S usado é só um limite inferior, então o sinal contra o S verdadeiro não está determinado.
+
+**KG de trajetória (piloto, descartado).** Uma versão que desconta a informação que o nível vai revelar de graça foi testada no piloto e ficou de 0.003 a 0.058 pontos abaixo do KG nas quatro células (melhor em q=0.3, pior em q=1). Não entrou na bateria. Código em `pmsp/lo_tkg.py`.
+
+## 2026-12-25 — Prova da taxa O(log n)
+
+`cec/prova_taxa_log_2026-12-25.md`: O − S = O(log n) níveis, para T = cn² e q num conjunto finito, fixo na execução. Substitui a taxa O(n^{-1/2+ε}) do v14. Os dois lemas de monotonia têm teste exato (`tests/test_lo_rate_lemmas.py`). O limite inferior segue aberto e a prova não teve leitura externa.
