@@ -7036,3 +7036,12 @@ Cinco cópias da mesma estratégia; uma cópia oculta, sorteada por execução, 
 - **Corrigido em relação ao v14:** o KG em n=400 captura 0.19 da camada, não "nenhuma".
 - V(t,i) agora é o melhor valor entre 50, 100 e 200 blocos. A camada de memória passa a 16 a 29% da vantagem do oráculo sobre o cronograma (no v14, 18 a 30%).
 - Auditoria `analysis/audit_cec_v15.py`: 57 de 57. Previsões registradas das Entradas 300 a 322: 102 de 119, só no registro.
+
+## 2026-12-26 — Nona revisão cega (v15) e ERRO em B*
+
+- **Notas:** 60.75 de conteúdo, 56.25 geral, teto 76. Quatro "borderline". Primeira rodada sem vazamento conhecido (sessão e pasta isoladas).
+- **Erro confirmado:** B* não é exato. A grade de crença G=30 com interpolação linear o superestima. Em X10, B* cai de 40.374 (G=30) para 40.300 (G=60) e 40.261 (G=120); em X40, de 89.633 para 89.544 (G=60). O v15 chama esses valores de exatos, e isso está errado.
+- **Consequência:** a camada de memória está inflada e a captura do KG subestimada. A queda 0.82, 0.65, 0.19 e o crescimento sob deriva ficam SUSPENSOS até o conserto. V(t), V(i), V(t,i), O, a prova O(log n), a Entrada 319 e o DE não usam essa grade.
+- O erro da grade já estava anotado na Entrada 300 e não chegou ao texto.
+
+Síntese, conferência das críticas e plano E, A, B, C, D em `revisao_cega_cec_2026-12-26.md`, aguardando Carlos. O v15 não foi alterado.
