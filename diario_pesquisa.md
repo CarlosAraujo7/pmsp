@@ -7086,3 +7086,16 @@ Hashes conferidos. `analysis/eval_entrada323.py` rodou sem alteração.
 - As células principais e a deriva em n = 100 não mudam com o domínio ±16 (diferença < 0.001).
 
 **Conserto (Entrada 323b, post hoc):** `experiment/run_e_bstar_entrada323b.py`. Verdades e dispersão com domínio alargado e simulação; ajustes EM com a grade linear em G = 30 e 60 (limites superiores) e extrapolação. O diagnóstico do v15 (Spearman 0.89) fica suspenso até lá.
+
+## 2026-12-26 — Entrada 323b (post hoc): células consertadas
+
+`analysis/eval_entrada323b.py`. Conferido em todas as células: V(t,i) <= B* <= grade linear (verdades) e S <= B* <= O (ajustes EM), sem nenhuma violação.
+
+- **Verdades e dispersão** (domínio ±16, malha 0.25): valor e simulação diferem no máximo 0.04 ponto. ±16 e ±24 concordam a 0.001.
+- **Dispersão, n = 100:** camada no máximo 0.28 em s = 1.5 (antes 0.49) e 1.05 a 1.61 em s = 30 (antes 1.15 a 1.72). O crescimento com s se mantém.
+- **Ajustes EM** (grade linear 30 e 60, extrapolados): em 20 ajustes moderados, a extrapolação e o resolvedor em log-razões diferem de -0.015 a +0.036.
+- **Diagnóstico, 500 execuções:** Spearman 0.87 (publicado 0.89), lado certo da margem em 21 de 22 (publicado 19), superestima 0.27 em média, em 20 das 22 células. Com o limite superior G = 60, sem extrapolar: 0.87, 19 de 22, 0.35.
+- **Ressalva:** duas células ficam rente ao limiar no diagnóstico (0.482 e 0.499), então 21 de 22 é frágil; citar junto o 19 do limite superior. O erro é s = 30, T = 1000: camada 1.05, diagnóstico 0.08.
+- **Com 100 execuções:** Spearman 0.83, lado certo em 15 de 22.
+- **Borda:** células principais e deriva com 2 trocas, n = 100 e 200, não mudam com ±16 (até 0.001). Não testado em n = 400.
+- **Deriva, diferença valor - simulação (n = 100, 2 trocas, 600.000 execuções):** vinha da malha grossa da política, não do valor. Malhas 0.5, 0.25 e 0.125: valor 92.167, 92.143, 92.133; simulação 92.055, 92.113, 92.126 (± 0.023). Em n = 400 a mesma verificação está rodando na malha 1/3.
