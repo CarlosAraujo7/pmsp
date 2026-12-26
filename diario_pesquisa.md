@@ -6938,3 +6938,23 @@ Síntese e plano A-D em `revisao_cega_cec_2026-12-25.md`, aguardando Carlos. O v
 **Ressalvas**
 - Os intervalos sobre as funções são largos: o melhor aprendiz não é significativamente pior que a estratégia agregada, e os aprendizes ganham da agregada além da margem em 4 a 10 funções, conforme o aprendiz.
 - Com a função avaliada fora da escolha, o cronograma agregado ganha só +0.09 ± 0.19: escolher um cronograma para uma função nova não está demonstrado.
+
+## 2026-12-25 — Entrada 318 (camada B): a escada de memória (5 de 5)
+
+| célula | V(t) | V(i) | V(t,i) 200 blocos | B* | O |
+|---|---|---|---|---|---|
+| X10 | 38.54 | 38.55 | 39.76 | 40.37 | 41.49 |
+| X25 | 67.13 | 63.80 | 69.33 | 70.51 | 71.77 |
+| X40 | 87.43 | 84.80 | 88.67 | 89.63 | 90.73 |
+| XN200 | 87.93 | 85.44 | 89.80 | 90.58 | 91.25 |
+| X400 | 88.13 | 85.79 | 90.65 | 91.18 | 91.53 |
+
+**Leitura**
+- Os revisores estavam certos: "it does not learn" era enganoso. Só o nível perde do tempo em 4 de 5 células. Acrescentar o tempo ao nível vale 1.2 a 5.5 pontos, que com q conhecido valeriam zero: é identificação implícita de q.
+- A memória explícita, B* − V(t,i), vale 0.53 a 1.18 pontos com 200 blocos (0.59 a 1.18 com 50). O refinamento muda no máximo 0.058.
+- O cronograma livre não melhora a troca única (no máximo 0.003).
+
+**Ressalvas**
+- Na célula X25, 2500 passos não se dividem em 200 blocos iguais, os blocos não se encaixam e o valor com 200 (69.334) fica abaixo do com 100 (69.340). O efeito é de 0.006.
+- V(t), V(i) e V(t,i) são ótimos locais da subida de gradiente; três partidas concordam a 0.003 em V(i).
+- P318-2 era quase certa, dado o valor conhecido da miópica da classe.

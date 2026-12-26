@@ -1,0 +1,6 @@
+id,observed,held
+P318-1,V(i) < V(t) in 4 of 5,True
+P318-2,"implicit identification V(t,i)-V(i) > explicit memory B*-V(t,i) in 5 of 5 (min 1.21)",True
+P318-3,"refining 50 to 200 blocks raises V(t,i) by at most 0.058",True
+P318-4,layer after refinement > 0.5 in 5 of 5,True
+P318-5,free schedule beats one switch by at most 0.003,True

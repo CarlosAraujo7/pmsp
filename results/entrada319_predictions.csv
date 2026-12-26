@@ -1,0 +1,4 @@
+id,prediction,rule
+P319-1,"The oracle's lead over the best time-and-level policy grows like log n levels, not sqrt(n)","band gap at n=1600, c=0.4 <= 8 levels (sqrt growth from 4.8 at n=400 gives 9.6, log growth about 6.6)"
+P319-2,"The local power of the gap in n is far below 1/2","log-log slope from n=800 to 3200 < 0.35 for c = 0.1, 0.25 and 0.4"
+P319-3,"The increment per doubling does not accelerate","increment 1600 to 3200 <= 1.5 times the mean of the increments up to n=800, c=0.4"
