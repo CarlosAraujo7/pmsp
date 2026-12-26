@@ -1,0 +1,5 @@
+frozen 2026-12-26T00:40:07Z
+507fa3f2a6d100d05fd34b6db653fe4b  pmsp/lo_horizon.py
+acc9e4085ede12f0bdad26aecee51c03  pmsp/lo_tkg.py
+7b2a5879240278de0546bcf22742e2d7  experiment/run_c_kgprecise_entrada321.py
+88d37c3a9674ab5d79d65c0f278ce6bd  results/entrada321_predictions.csv

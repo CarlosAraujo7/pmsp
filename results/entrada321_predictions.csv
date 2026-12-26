@@ -1,0 +1,5 @@
+id,prediction,rule
+P321-1,"The share of the memory layer that KG captures falls with n at c=0.4","capture(100) > capture(200) > capture(400)"
+P321-2,"At n=400 KG is below the best time-and-level policy","KG - S below zero with its 90% interval"
+P321-3,"At n=800 KG is below an explicit time-and-level policy","KG - S_lower below zero with its 90% interval"
+P321-4,"At n=100 KG captures more than half of the layer in the three budgets","capture > 0.5 at c = 0.1, 0.25 and 0.4"
