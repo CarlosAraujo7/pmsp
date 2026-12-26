@@ -1,0 +1,6 @@
+id,prediction,rule
+P323-1,"At n=400 the memory layer is much smaller than published","new layer < 0.75 x 0.534"
+P323-2,"KG is near-optimal for n <= 200 also outside the two piloted cells","capture >= 0.85 at X25 and XN200"
+P323-3,"The fall of the KG share at n=400 was mostly the grid","capture at n=400 >= 0.5"
+P323-4,"Under drift the layer still grows from n=100 to 400","lam=2: layer(400) > layer(100)"
+P323-5,"In levels the static layer grows with n at c=0.4","levels(100) < levels(200) < levels(400)"

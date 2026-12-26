@@ -7045,3 +7045,16 @@ Cinco cópias da mesma estratégia; uma cópia oculta, sorteada por execução, 
 - O erro da grade já estava anotado na Entrada 300 e não chegou ao texto.
 
 Síntese, conferência das críticas e plano E, A, B, C, D em `revisao_cega_cec_2026-12-26.md`, aguardando Carlos. O v15 não foi alterado.
+
+## 2026-12-26 — Entrada 323 (passo E): pré-registro do recálculo de B*
+
+Carlos aprovou o plano da nona revisão na ordem E, A, B, C, D.
+
+**Resolvedor novo** (`pmsp/lo_bstar.py`): crença em log-razões de qualidades vizinhas e interpolação cúbica. Cada observação vira um deslocamento, então a difusão numérica da grade antiga desaparece. A política também é simulada com crença exata, o que dá um limite inferior de B*. Testes: recursão exata sem grade, prior concentrada igual ao oráculo, valor abaixo da grade linear, simulação igual ao valor.
+
+**Visto antes do registro (piloto):**
+- X10: 40.240 na malha 0.25 (publicado: 40.374).
+- X40: 89.461 na malha 0.25 (publicado: 89.633), igual ao KG da Entrada 321 (89.461 ± 0.037).
+- A primeira versão usava log b2/b0 e errava na borda (37.68 em X10). Corrigida antes do registro.
+
+**Bateria:** as 5 células principais, 6 com deriva, 12 de dispersão, 6 de verdades alternativas e 44 ajustes EM do diagnóstico. Previsões em `results/entrada323_predictions.csv`, sem as duas células do piloto. Duas malhas por célula, menos nos ajustes EM; a diferença entre elas mede o erro.
