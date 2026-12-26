@@ -7006,3 +7006,33 @@ Sementes novas, 6 mil a 200 mil execuções por célula, pós-estratificadas em 
 ## 2026-12-25 — Prova da taxa O(log n)
 
 `cec/prova_taxa_log_2026-12-25.md`: O − S = O(log n) níveis, para T = cn² e q num conjunto finito, fixo na execução. Substitui a taxa O(n^{-1/2+ε}) do v14. Os dois lemas de monotonia têm teste exato (`tests/test_lo_rate_lemmas.py`). O limite inferior segue aberto e a prova não teve leitura externa.
+
+**Correção à Entrada 320 (achada pela auditoria do v15).** A meia-largura do ganho do cronograma agregado com a função fora da escolha é 0.18 (0.1845), não 0.19 como está na entrada. A leitura não muda.
+
+## 2026-12-26 — Entrada 322 (camada D2): controle positivo dos aprendizes do DE em D=20 (4 de 4)
+
+Cinco cópias da mesma estratégia; uma cópia oculta, sorteada por execução, funciona sempre e as outras perdem a geração com probabilidade 0.9 (dose forte) ou 0.5 (fraca). 480 linhas, 24 funções, 7 aprendizes × 3 créditos.
+
+- **P322-1 valeu.** Dose forte, crédito de sucesso: 6 de 7 aprendizes ganham além da margem (a exceção é pg, +0.07).
+- **P322-2 valeu.** Melhor eficiência 0.87 (etc). O oráculo ganha 1.54 década.
+- **P322-3 valeu, mas por pouco.** A melhor eficiência cai de 0.87 para 0.84.
+- **P322-4 valeu.** Configurações que ganham além da margem: 17 de 21 na dose forte e 10 na fraca.
+
+**Leitura.** Os aprendizes aprendem com o retorno quando há um efeito constante. O negativo da tarefa real não é defeito geral de implementação.
+
+**Post hoc.** A eficiência com o efeito plantado e o ganho na tarefa real têm Spearman −0.54 (21 configurações, que não são independentes).
+
+**Ressalvas**
+- O efeito plantado é grande, constante e visível em todos os créditos. O controle não prova que os aprendizes detectariam diferenças reais, que mudam com a fase da busca.
+- O pg quase não aprende nem no controle, então o negativo dele na tarefa real informa pouco.
+- Os dois aprendizes por segmento de tempo não entraram no controle.
+
+## 2026-12-26 — v15 do artigo do CEC (camadas B, C e D da oitava revisão)
+
+- `cec/cec2027_v15.tex`: 7 páginas na versão anônima; o v14 fica intacto. Título: "When Does an Operator Selector Need Memory? Implicit and Explicit Identification of a Hidden Operator Quality".
+- **Tese nova:** identificação implícita, V(t,i) − V(i), contra memória explícita, B* − V(t,i).
+- **Entrou:** V(i) na Tabela I, a prova O(log n), o limite calculado até n=3200, a captura precisa do KG, os comparadores agregados em D=20, o controle positivo e a tabela que junta os dois.
+- **Saiu:** a figura do DE em D=10, a figura do rótulo oculto, a seção de mecanismos, o caso de qualidade homogênea e o IDS.
+- **Corrigido em relação ao v14:** o KG em n=400 captura 0.19 da camada, não "nenhuma".
+- V(t,i) agora é o melhor valor entre 50, 100 e 200 blocos. A camada de memória passa a 16 a 29% da vantagem do oráculo sobre o cronograma (no v14, 18 a 30%).
+- Auditoria `analysis/audit_cec_v15.py`: 57 de 57. Previsões registradas das Entradas 300 a 322: 102 de 119, só no registro.

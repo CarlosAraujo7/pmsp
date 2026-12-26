@@ -201,3 +201,21 @@ cec/cec2027_v11*.out
 cec/cec2027_v11*.pdf
 cec/cec2027_v11_anon.tex
 cec/cec_v11.build.log
+# --- v14 draft of the paper: build products
+cec/cec2027_v14*.aux
+cec/cec2027_v14*.bbl
+cec/cec2027_v14*.blg
+cec/cec2027_v14*.log
+cec/cec2027_v14*.out
+cec/cec2027_v14*.pdf
+cec/cec2027_v14_anon.tex
+cec/cec_v14.build.log
+# --- v15 draft of the paper: build products
+cec/cec2027_v15*.aux
+cec/cec2027_v15*.bbl
+cec/cec2027_v15*.blg
+cec/cec2027_v15*.log
+cec/cec2027_v15*.out
+cec/cec2027_v15*.pdf
+cec/cec2027_v15_anon.tex
+cec/cec_v15.build.log
