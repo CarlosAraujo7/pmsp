@@ -1,0 +1,5 @@
+id,prediction,rule
+P322-1,"The learners work when there is something to learn: with a strong planted effect most of them gain","at delta=0.9 at least 4 of 7 success-credit learners gain > 0.1 decades with 90% lower end > 0 over the best uninformed competitor"
+P322-2,"The best learner realises at least half of the planted potential at the strong dose","max efficiency >= 0.5 at delta = 0.9"
+P322-3,"Efficiency falls with a weaker effect","max efficiency at 0.5 < max efficiency at 0.9"
+P322-4,"Fewer configurations gain with the weaker effect","count beyond the margin at 0.5 < count at 0.9"
