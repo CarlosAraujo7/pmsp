@@ -11,7 +11,7 @@ RLS_1/RLS_2 em LeadingOnes com aceitação estrita, T = cn² com c > 0 fixo, q n
 - P_1(i) = 1/n e P_2^q(i) = 2q(n−i−1)/(n(n−1)) (n grande o bastante para ser ≤ 1).
 - Depois de uma melhora em i, o nível vai a min(n, i+1+G), P(G ≥ g) = 2^{−g}, seja qual for o operador.
 - r_q(i) = max(P_1(i), P_2^q(i)) para i < n, r_q(n) = 0. Pela proposição da otimalidade míope, seguir r_q é ótimo para q conhecido.
-- Valores com 2q ≤ 1 têm todos r_q = 1/n: o oráculo é o mesmo, e confundi-los não custa nada. Eles são fundidos numa classe L. Os outros têm limiar i/n = 1 − 1/(2q) > 0 e taxas iniciais 2q/n distintas.
+- Valores com 2q ≤ 1 têm todos r_q = 1/n: o oráculo é o mesmo, e confundi-los não custa nada. Confundi-los não é um erro no sentido abaixo. Mantém-se uma trajetória por valor de q (na sondagem elas são distintas, com taxa 2q/n). Os outros têm limiar i/n = 1 − 1/(2q) > 0 e taxas iniciais 2q/n distintas.
 
 ## Lema 1 (o déficit esperado não cresce)
 
@@ -28,7 +28,7 @@ Jogar RLS_2 por s = ⌈C n ln n⌉ passos e depois o oráculo de q perde no máx
 
 ## Política
 
-Sonda até s. Em t ≥ s, seja q̂(t, i) a classe cuja curva fluida m_q(t) (da trajetória "sonda e depois o oráculo de q") está mais perto de i; joga o operador do oráculo de q̂. É uma função determinística de (t, i).
+Sonda até s. Em t ≥ s, seja q̂(t, i) o valor de q cuja curva fluida m_q(t) (da trajetória "sonda e depois o oráculo de q") está mais perto de i; joga o operador do oráculo de q̂. É uma função determinística de (t, i).
 
 Chame de Z^q a trajetória "sonda e depois o oráculo de q" com o q verdadeiro, e de A o evento em que, em algum t em [s, T), a ação de q̂(t, Z_t) difere da ação do oráculo de q. Fora de A a política e Z^q coincidem, e em A a perda é no máximo n. Portanto
 
@@ -40,7 +40,7 @@ Basta P(A) = O(log n / n).
 
 Existem s0, κ > 0, que não dependem de n nem de C, com P(erro de leitura em t) ≤ 2e^{−κ t/n}.
 
-*Prova.* Até s0 n² o nível fica abaixo de ε n, fora de um evento de probabilidade e^{−Ω(n)}. Nessa faixa as taxas de cada classe estão a um fator 1 − O(ε) das iniciais: na sondagem 2q/n, depois dela max(1, 2q)/n. Nas duas fases as classes estão na mesma ordem e separadas por um fator constante, de modo que as curvas distam pelo menos δ t/n. O nível é uma soma de incrementos com cauda geométrica e variância condicional O(1/n) por passo, logo variância total O(t/n). A desigualdade de Freedman para incrementos subexponenciais dá P(|Z_t − m_q(t)| ≥ δ t/(3n)) ≤ 2e^{−κ t/n}. ∎
+*Prova.* Até s0 n² o nível fica abaixo de ε n, fora de um evento de probabilidade e^{−Ω(n)}. Nessa faixa as taxas de cada classe estão a um fator 1 − O(ε) das iniciais: na sondagem 2q/n, depois dela max(1, 2q)/n. Nas duas fases as classes estão na mesma ordem e separadas por um fator constante, de modo que as curvas distam pelo menos δ t/n. Isso vale para as classes cuja confusão é um erro. O compensador (a soma das médias condicionais) fica a O(ε) t/n da curva, pois cada taxa está a um fator 1 − O(ε) da inicial; toma-se ε pequeno diante de δ. A parte martingal tem incrementos de cauda geométrica e variância condicional O(1/n) por passo, logo variância total O(t/n). Freedman clássico exige incrementos limitados e não se aplica; uma desigualdade de Bernstein para martingales com incrementos de cauda geométrica dá P(|Z_t − m_q(t)| ≥ δ t/(3n)) ≤ 2e^{−κ t/n} + e^{−Ω(n)}. ∎
 
 Somando em t ≥ s: Σ 2e^{−κ t/n} = O(n·n^{−κC}). Com C > 2/κ isso é o(1/n).
 
@@ -48,10 +48,14 @@ Somando em t ≥ s: Σ 2e^{−κ t/n} = O(n·n^{−κC}). Com C > 2/κ isso é o
 
 A probabilidade de um erro de leitura que muda a ação é e^{−Ω(n)}.
 
-*Prova.* Em unidades x = i/n e τ = t/n², a curva é x' = 2 max(1, 2q(1−x)), com lado direito lipschitziano, até x = 1. Um passo tem variância O(1/n), logo a parte martingal tem variância O(n) até T, e Freedman mais Gronwall dão sup_t |Z_t − n x_q(t/n²)| ≤ εn com probabilidade 1 − e^{−Ω(n)}.
+*Prova.* Em unidades x = i/n e τ = t/n², a curva é x' = 2 max(1, 2q(1−x)), com lado direito lipschitziano, até x = 1. Um passo tem variância O(1/n), logo a parte martingal tem variância O(n) até T, e a mesma desigualdade de Bernstein mais Gronwall dão sup_t |Z_t − n x_q(t/n²)| ≤ εn com probabilidade 1 − e^{−Ω(n)}.
 Acima do maior limiar, x* = 1 − 1/(2 q_max), todos os oráculos jogam RLS_1 e nenhum erro muda a ação. Só importa Z_t/n ≤ x*, o que obriga x_q ≤ x* + ε < 1. Nessa região as curvas de classes distintas são estritamente ordenadas: em s0 já estão separadas, uma curva atrasada segue taxas menores ou iguais nível a nível e nunca alcança a outra antes de x = 1. Por continuidade no compacto {τ ∈ [s0, c] : x_q(τ) ≤ x* + ε}, a distância mínima é γ > 0. Com ε < γ/3 não há erro. ∎
 
 Juntando: P(A) = o(1/n) + e^{−Ω(n)}, e O − S = O(log n). ∎
+
+## Correções de 2026-12-26 (nona revisão)
+
+Trocada a desigualdade de Freedman pela de Bernstein para caudas geométricas; explicitado o compensador na fase inicial; uma trajetória por valor de q, contando como erro só a leitura que muda o operador. O enunciado não muda; c, os valores de q e a prior não dependem de n.
 
 ## O que a prova não diz
 

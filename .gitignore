@@ -219,3 +219,12 @@ cec/cec2027_v15*.out
 cec/cec2027_v15*.pdf
 cec/cec2027_v15_anon.tex
 cec/cec_v15.build.log
+# --- v16 draft of the paper: build products
+cec/cec2027_v16*.aux
+cec/cec2027_v16*.bbl
+cec/cec2027_v16*.blg
+cec/cec2027_v16*.log
+cec/cec2027_v16*.out
+cec/cec2027_v16*.pdf
+cec/cec2027_v16_anon.tex
+cec/cec_v16.build.log

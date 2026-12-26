@@ -654,6 +654,57 @@ EXTRA += r"""
 extra_keys = {"RyzhovPowellFrazier2012", "RussoVanRoy2018IDS", "Howard1966", "Duff2002", "DoshiVelezKonidaris2016", "GhavamzadehEtal2015","BottcherDoerrNeumann2010", "DoerrDoerrYang2020", "Rothschild1974", "EasleyKiefer1988", "HarrisonKeskinZeevi2012", "BiedenkappEtal2022","AntipovDoerr2026", "KostovskaEtal2022", "VermettenEtal2019", "FrancescaEtal2011", "YuanEtal2014", "TanabeFukunaga2020", "DoerrDoerr2020", "AdriaensenEtal2022", "VermettenEtal2020", "MencaroniEtal2026", "GarivierMoulines2011", "LevineEtal2017", "BrestEtal2006", "ZhangSanderson2009", "TanabeFukunaga2013", "Hooker1995", "OzcanEtal2008", "LissovoiEtal2020", "DoerrEtal2018", "FawcettHoos2016", "CampeloTakahashi2019", "TurkesEtal2021", "StornPrice1997", "QinEtal2009", "HansenEtal2009", "AlanaziLehre2014", "OchoaEtal2012", "WoudaLan2023", "UchoaEtal2017", "SharmaEtal2019", "LiFialhoEtal2014", "BiedenkappEtal2020", "Rice1976", "KerschkeEtal2019", "BischlEtal2016", "LiEtAl2010", "MnihEtAl2015", "Williams1992", "DrakeEtal2020", "Talbi2021", "LaTorreEtal2021", "EibenSmit2011", "Lakens2017", "Goldberg1990", "SonneratEtal2021", "BartzBeielsteinEtal2020", "Russo2018", "DaCostaEtal2008"}
 missing = sorted(k for k in cited if k not in entries and k not in extra_keys)
 assert not missing, f"chaves citadas sem entrada: {missing}"
+EXTRA += r"""
+@inproceedings{SinghEtal1994,
+  author    = {Satinder P. Singh and Tommi Jaakkola and Michael I. Jordan},
+  title     = {Learning without state-estimation in partially observable {M}arkovian decision processes},
+  booktitle = {Machine Learning Proceedings 1994},
+  pages     = {284--292},
+  year      = {1994},
+  doi       = {10.1016/B978-1-55860-335-6.50042-8}
+}
+
+@inproceedings{Littman1994,
+  author    = {Michael L. Littman},
+  title     = {Memoryless policies: Theoretical limitations and practical results},
+  booktitle = {From Animals to Animats 3},
+  pages     = {238--246},
+  publisher = {MIT Press},
+  year      = {1994},
+  doi       = {10.7551/mitpress/3117.003.0041}
+}
+
+@article{FrazierPowell2010,
+  author  = {Peter I. Frazier and Warren B. Powell},
+  title   = {Paradoxes in learning and the marginal value of information},
+  journal = {Decision Analysis},
+  volume  = {7},
+  number  = {4},
+  pages   = {378--403},
+  year    = {2010},
+  doi     = {10.1287/deca.1100.0190}
+}
+
+@inproceedings{GhoshEtal2021,
+  author    = {Dibya Ghosh and Jad Rahme and Aviral Kumar and Amy Zhang and Ryan P. Adams and Sergey Levine},
+  title     = {Why generalization in {RL} is difficult: Epistemic {POMDP}s and implicit partial observability},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {34},
+  pages     = {25502--25515},
+  year      = {2021}
+}
+
+@article{CohenParmentier2023,
+  author  = {Victor Cohen and Axel Parmentier},
+  title   = {Future memories are not needed for large classes of {POMDP}s},
+  journal = {Operations Research Letters},
+  volume  = {51},
+  number  = {3},
+  pages   = {270--277},
+  year    = {2023},
+  doi     = {10.1016/j.orl.2023.02.011}
+}
+"""
 out = "\n\n".join(entries[k] for k in sorted(cited) if k in entries) + "\n" + EXTRA
 out = out.replace("{P}||{C}max", "{P}$||${C}max")
 out = re.sub(r",\s*note\s*=\s*\{Report date.*?1982 report\}", "", out, flags=re.S)

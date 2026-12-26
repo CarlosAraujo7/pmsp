@@ -1,0 +1,168 @@
+%% Draft v16 (2026-12-26): corrections of the ninth review (step A of revisao_cega_cec_2026-12-26.md) and corrected Bayes-optimal values (Entries 323, 323b); v15 stays untouched as the reviewed version.
+%% Format: IEEE conference, double-anonymous, 8 pages including references (CEC 2027). Red text marks what is still to be decided or verified.
+%% Build: bash cec/build_v16.sh   (draft)   |   bash cec/build_v16.sh anon   (anonymous version).
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\newif\ifdraftmarks \draftmarkstrue
+\newif\ifanon \anonfalse % CEC 2027 is double-anonymous: build with `bash cec/build_v16.sh anon`
+\newcommand{\todonote}[1]{\ifdraftmarks\textcolor{red}{\textbf{[#1]}}\fi}
+\newcommand{\Cmax}{C_{\max}}
+\hyphenation{learn-heu-ris-tics}
+
+\begin{document}
+
+\title{When Does an Operator Selector Need Memory? Implicit and Explicit Identification of a Hidden Operator Quality}
+
+\ifanon
+\author{\IEEEauthorblockN{Anonymous Authors}}
+\else
+\author{\IEEEauthorblockN{Carlos Vinicio Dantas Ara\'ujo\IEEEauthorrefmark{1}\todonote{add advisor/coauthor}}
+\IEEEauthorblockA{Graduate Program in Computer Science, State University of Cear\'a (UECE), Fortaleza, Brazil\\
+\IEEEauthorrefmark{1}carlos.vinicio@aluno.uece.br}}
+\fi
+
+\maketitle
+
+\begin{abstract}
+What does an operator selector gain by remembering the outcomes of its run, beyond the best offline policy with the same actions?
+We answer in a laboratory that needs no simulation: RLS$_k$ on LeadingOnes, with one operator's quality hidden in each run.
+A policy that sees the time and the level gains $1.2$ to $2.5$ points of the final level over the better of a schedule and a policy of the level alone, because the pace of the run reveals the hidden quality \emph{implicitly}.
+The whole history adds $0.4$ to $1.0$ points more.
+For a fixed quality we prove that an oracle is at most $O(\log n)$ levels ahead of a time-and-level policy when the budget grows as $n^2$: relative to $n$ the value of memory vanishes, although in levels it grows over the sizes computed. If the quality drifts, it does not shrink even relative to $n$.
+Bayes-myopic and Thompson learners capture at most about a quarter of the value of memory. A knowledge-gradient learner captures almost all of it at $n=100$, but only a quarter at $n=400$.
+In differential evolution on BBOB ($D=20$) one schedule for all functions gains $0.39$ decades over one strategy for all, but only $0.09\pm0.18$ when it is chosen without the function it is tested on. None of $27$ online learner configurations has a better mean than random choice; against the single strategy the best is inconclusive ($-0.14\pm0.48$).
+When a good action is planted, six of seven learners find it at a strong dose and four at a weak one.
+\end{abstract}
+
+\begin{IEEEkeywords}
+adaptive operator selection, parameter control, hyper-heuristics, value of information, differential evolution
+\end{IEEEkeywords}
+
+\section{Introduction}
+Metaheuristics that learn while they search are a prominent line of work: adaptive operator selection (AOS)~\cite{FialhoEtal2010,AletiMoser2016}, selection hyper-heuristics~\cite{BurkeEtal2013} and \emph{learnheuristics}~\cite{CalvetEtal2017}.
+A typical design embeds a reinforcement-learning agent, often tabular Q-Learning~\cite{WatkinsDayan1992,SuttonBarto2018}, as a selector of operators inside a host such as differential evolution (DE)~\cite{StornPrice1997}, and reports that it beats the host without the agent~\cite{KarimiMamaghanEtal2023,MissaouiOSullivan2026,QinEtal2009}.
+Three confounds make that reading fragile: the \emph{search structure} that hosts the agent, the \emph{budget}, and the \emph{offline tuning} of a competitor that most studies omit~\cite{KarafotiasEtal2015}.
+
+That an offline-validated choice can beat online adaptation is not new~\cite{FrancescaEtal2011,YuanEtal2014}; a meta-analysis of adaptive large neighbourhood search found that the adaptive layer improves the objective by only $0.14\%$ on average~\cite{TurkesEtal2021}. Theory explains part of this: classical mechanisms need not improve on random selection~\cite{AlanaziLehre2014}, while a learning period lets a simple rule control a neighbourhood size optimally~\cite{LissovoiEtal2020}.
+What has not been measured is the part that only a memory of the run can deliver. An offline policy may already react to the time and to the state of the search. A learner can do more only by using what the outcomes reveal about something hidden, such as the quality of an operator on this instance; and part of that information is already in the state, since a run that is far ahead for its age probably has a good operator.
+We separate the two. The state is itself a compressed history: the level of a run is its accumulated success. \emph{Implicit identification} is what a policy of time and state gains by reading that summary; \emph{explicit memory} is what the full record of actions and outcomes adds to it.
+
+\textbf{RQ1:} in a laboratory with computable values, how much is each worth, how do they scale with the length of the run, and which learners realise the second?
+\textbf{RQ2:} in a practical host (DE), do the learners of the literature realise a gain over offline competitors? (Here we compare learners with offline policies; we do not measure the value of memory.)
+\textbf{RQ3:} where the host hides a label (the BBOB function), can a learner whose model is built offline realise its value?
+Our contributions are (i) an extension of the LeadingOnes control benchmark~\cite{BiedenkappEtal2022} with a hidden quality per run, in which the values of time, level, both, the whole history and the oracle are computed, and which shows how much of what looks like online adaptation is available to an offline policy; (ii) a proof that the oracle leads the best time-and-level policy by $O(\log n)$ levels when the quality is fixed, and numerical evidence that the lead of memory does not shrink when it drifts; (iii) the finding that, of the learners tested, only the one that values information by the remaining budget captures most of the value of memory, and that it loses this in long runs; and (iv) in DE, a comparison of $27$ learner configurations with comparators that know the function and comparators that do not, and a planted-effect control of those learners.
+
+\section{Related Work}
+Parameter-control surveys~\cite{KarafotiasEtal2015,AletiMoser2016} note that the static baseline is rarely tuned, and tuning handles the dependence on the problem but not on the state of the optimisation~\cite{DoerrDoerr2020}.
+Direct comparisons found the offline-tuned operator better~\cite{FrancescaEtal2011,YuanEtal2014}; runtime analyses show that classical hyper-heuristics perform alike~\cite{AlanaziLehre2014}, that a learning period controls the neighbourhood size optimally~\cite{DoerrEtal2018,LissovoiEtal2020}, and that switching between two algorithms can be asymptotically faster than either~\cite{AntipovDoerr2026}.
+Dynamic algorithm configuration (DAC) trains a policy offline across instances~\cite{BiedenkappEtal2020,AdriaensenEtal2022}; its LeadingOnes benchmark with known optimal policies~\cite{BiedenkappEtal2022} contains our laboratory without the hidden quality, and the value of a richer state for RLS$_k$ on it was studied recently~\cite{CoviniEtal2025}; a DAC policy was reported to equal a tuned static configuration in distribution and to beat it under shift~\cite{MencaroniEtal2026}.
+The potential of switching during a run was quantified for CMA-ES variants~\cite{VermettenEtal2019} and on BBOB~\cite{VermettenEtal2020}, and predicted from trajectory features~\cite{VermettenEtal2023}; per-run algorithm selection reads the trajectory of a first optimiser to choose the next~\cite{KostovskaEtal2022}, which uses explicit memory in our terms.
+In DE the best known adaptive designs select strategies with success-based credit~\cite{QinEtal2009} or adapt $F$ and $CR$~\cite{BrestEtal2006,ZhangSanderson2009,TanabeFukunaga2013}, and control methods have been benchmarked against an oracle~\cite{TanabeFukunaga2020}.
+AOS uses probability matching~\cite{Goldberg1990}, adaptive pursuit~\cite{Thierens2005}, bandits~\cite{AuerEtal2002,DaCostaEtal2008} or reinforcement learning with a state~\cite{SharmaEtal2019}.
+Controlling a process with an unknown parameter is classical in economics: optimal experimentation may stop before the parameter is learned~\cite{Rothschild1974,EasleyKiefer1988}, and a myopic Bayesian policy can stop learning needlessly~\cite{HarrisonKeskinZeevi2012}. In decision-theoretic terms the oracle's advantage is an expected value of perfect information~\cite{Howard1966}, the best use of the history solves a Bayes-adaptive MDP~\cite{Duff2002}, a hidden quality per run gives a hidden-parameter MDP~\cite{DoshiVelezKonidaris2016} and learning on a model fitted offline is a latent bandit~\cite{HongEtal2020}; the knowledge gradient~\cite{RyzhovPowellFrazier2012} is an online rule that values information explicitly, although the value of a single observation can be misleadingly small~\cite{FrazierPowell2010}. How well a policy without memory can do in a partially observable process is also an old question~\cite{SinghEtal1994,Littman1994}, with recent conditions under which memory is not needed~\cite{CohenParmentier2023}, and uncertainty about the instance turns generalisation itself into partial observability~\cite{GhoshEtal2021}. That a horizon-aware rule captures what a myopic one misses is what this theory predicts; what is new here is the split between implicit and explicit identification in operator control, its size and its scaling.
+
+\section{Method}
+\subsection{Hosts and actions}
+\label{sec:hosts}
+\textbf{Laboratory.} At every iteration a selector chooses a randomised local search that flips $k\in\{1,2\}$ random bits (RLS$_k$) on LeadingOnes with strict acceptance. The process is a Markov chain on the number $i$ of leading ones: after an improvement the level moves to $i+1+G$ (at most $n$) with $P(G\ge g)=2^{-g}$, so the expected final level of any policy of the time $t$ and the level $i$ follows from a forward distribution, with no simulation. RLS$_1$ improves with probability $P_1=1/n$ and RLS$_2$ with $P_2^q(i)=2q(n-i-1)/(n(n-1))$, where the quality $q\in\{0.3,1,3\}$ is drawn once per run with equal probability ($q\ne1$ is a synthetic multiplier, not a flip of two bits); the selector observes the outcomes but not $q$. The budget is $T=cn^2$ and performance is the final level in percent of $n$ (\emph{points}).
+\textbf{Differential evolution.} A generational DE (population $100$, $1000$ generations) minimises the $24$ noiseless BBOB functions~\cite{HansenEtal2009} in $D=10$ (reference implementations of the \texttt{cma} package). In \emph{strategy selection} one decision per generation chooses one of five strategies (rand/1/bin, best/1/bin, current-to-best/1/bin, rand/2/bin, current-to-rand/1; $F=0.5$, $CR=0.9$) and the reward is the success rate of the generation, the credit of SaDE-style methods~\cite{QinEtal2009}. In \emph{parameter control} the operator is fixed (current-to-pbest/1/bin with archive) and jDE, JADE and SHADE, re-implemented on it, adapt $(F,CR)$~\cite{BrestEtal2006,ZhangSanderson2009,TanabeFukunaga2013}. Each function is a class: instances $1$--$5$ tune and $6$--$15$ test ($3$ seeds); performance is $\log_{10}$ of the final error (floor $10^{-8}$) and a gain over random choice is in decades.
+At $D=20$ the budget is tight ($600$ generations; no function reaches the floor).
+
+\subsection{The memory ladder}
+\label{sec:protocol}
+All rungs share the learner's actions and iterations. $V(t)$ is the best schedule, $V(i)$ the best policy of the level, $V(t,i)$ the best policy of both, $B^*$ the Bayes-optimal policy of the whole history and $O$ the oracle that knows $q$. If $q$ were known, the level alone would suffice (Proposition~1), so what $V(t,i)$ adds to the better of $V(t)$ and $V(i)$ is the value of reading $q$ from time and level together: \emph{implicit identification}. $V(t)$ and $V(i)$ are themselves better than $V(\varnothing)$, the best fixed mixture of the operators, but a schedule observes nothing and identifies nothing. $B^*-V(t,i)$, the \emph{memory layer}, is the value of explicit memory, and $O-B^*$ the price of not knowing $q$.
+
+Every policy of time and level is evaluated exactly. $V(t)$, $V(i)$ and $V(t,i)$ come from projected gradient ascent on that value, over up to $200$ time blocks and every level, so they are lower bounds, and the memory layer is a slight overestimate. $O$ is an exact dynamic program. $B^*$ is a dynamic program over time, level and belief, and the belief is continuous: we solve it on a grid of log-odds, where an observation is a shift, with cubic interpolation. Halving the mesh moves the static values by at most $0.04$ points, and simulating the resulting policy with the exact belief agrees with them within $0.05$ points.
+The \emph{capture} of a learner is the share of the memory layer it realises, $(L-V(t,i))/(B^*-V(t,i))$.
+
+In DE the offline policies are chosen on tuning instances and evaluated on test instances: a strategy or a schedule validated \emph{per function} (it knows the function, which the learners are not told), and a strategy or a schedule \emph{pooled} over all functions. A pooled choice does not use the label at test time, but it was tuned on other instances of the same functions; we therefore also choose the schedule without the function it is tested on (\emph{leave-one-function-out}).
+
+\subsection{Learners}
+\label{sec:learners}
+\emph{Laboratory, given the process and the prior on $q$:} after every iteration the posterior of $q$ is updated. The \emph{Bayes-myopic} learner plays the operator with the larger posterior-mean success probability; the \emph{Thompson} learner plays the best operator for a draw of $q$; the \emph{knowledge-gradient} (KG) learner~\cite{RyzhovPowellFrazier2012} plays RLS$_2$ if its posterior-mean success probability plus the remaining budget times the expected one-step gain of the greedy decision exceeds that of RLS$_1$. Only RLS$_2$ carries information on $q$.
+\emph{Laboratory, fitted:} the same rules on tables and a distribution of quality factors estimated from tuning runs with random operators, and generic contextual Thompson learners with a Beta posterior per operator and level band.
+\emph{DE:} tabular Q-Learning ($\alpha=0.1$, $\gamma=0.9$, $\varepsilon$-greedy; ties broken by the lowest index or at random)~\cite{WatkinsDayan1992}, UCB1~\cite{AuerEtal2002}, a policy gradient with a baseline, probability matching, adaptive pursuit ($p_{\min}=0.05$) and explore-then-commit ($20$ trials per strategy), all with default settings, not tuned for this host. Each of the seven is run with three credits: the success rate of the generation, the reduction of the log error of the incumbent (which uses $f_{\rm opt}$, so it is an idealised aligned credit), and the improvement of the incumbent relative to the spread of the population. Two bandits with a table per time segment and the same three credits complete the $27$ configurations; three of the seven see the thirds of the run.
+
+\subsection{Statistics and registration}
+Differences are paired by run in the simulations, with $90\%$ intervals and a margin~\cite{Lakens2017} of $0.5$ points in the laboratory and $0.1$ decade in DE; a gain is \emph{beyond the margin} when it exceeds the margin and its interval excludes zero. Means over functions use the $24$ functions as units.
+Hypotheses, decision rules and predictions were recorded, with md5 hashes of the code, in a dated internal log before each battery (\emph{registered}: internal, not a public registry; batteries were sequential, so earlier results shaped later ones, and pilots are disclosed there); analyses that follow a result are marked \emph{post hoc}. Not all predictions held; the log lists each of them, and we state in the text the failures that bear on a claim. All runs used one laptop; the code is covered by unit tests.
+
+\section{Results}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_cec_v16.pdf}
+\caption{(a) The memory ladder of the laboratory: computed values (lines) and simulated learners (markers) minus the best schedule $V(t)$. (b) Upper bound of the oracle's lead over the best time-and-level policy, in levels, for a probe of $Cn\ln n$ steps; a logarithm is a straight line. (c) The seven DE learners with the success credit at $D=20$: efficiency when a good action is planted (strong dose) against the mean gain over the pooled strategy in the real task ($90\%$ intervals over $24$ functions).}
+\label{fig:lab}
+\end{figure*}
+
+\subsection{RQ1: implicit and explicit identification}
+\label{sec:lab}
+\input{tab_ladder_v16.tex}
+\emph{The ladder.} Table~\ref{tab:ladder} and Fig.~\ref{fig:lab}a give the values. The best fixed mixture is the floor. Reacting to the time alone is worth $4.0$ to $4.4$ points over it in four cells and nothing in the shortest; reacting to the level alone, $0.0$ to $1.7$. Together they are worth $1.2$ to $6.6$, which is $1.2$ to $2.5$ points more than the better of the two: this is implicit identification, and it needs an offline model and the state, not a learner. Explicit memory adds $0.4$ to $1.0$ points, that is, $12$ to $24\%$ of the oracle's advantage over the schedule, and the remaining $0.5$ to $1.5$ points are the price of not knowing $q$.
+
+\emph{Proposition 1 (known quality).} If $q$ is known, the operator with the larger improvement probability at the current level maximises the expected final level for every horizon, over all randomised, history-dependent policies. This is the fixed-budget version of a known result for the optimisation time~\cite{BottcherDoerrNeumann2010,DoerrDoerrYang2020}. \emph{Proof sketch.} The jump after an improvement does not depend on the operator, so two policies can be coupled to visit the same sequence of levels. At each level the waiting time for the next improvement is stochastically smallest under the operator with the larger probability, whatever the other policy does and remembers. Hence its $m$-th improvement comes no later, for every $m$, and its level at any time is at least as high. $\square$
+
+\emph{Corollary (when memory is worthless).} $O=V(t,i)$ if and only if one $(t,i)$ policy is optimal for every $q$ of positive probability, and then $B^*=V(t,i)$ (not conversely: the history may reveal $q$ too late). In the laboratory this holds when the thresholds in $i$ at which RLS$_1$ overtakes RLS$_2$ coincide across $q$.
+
+\emph{Proposition 2 (the lead of the oracle is logarithmic).} Let $T=cn^2$, and let $q$ be fixed during the run and take finitely many positive values; $c>0$, these values and their prior do not depend on $n$. Then $O-V(t,i)=O(\log n)$ levels, that is, $O(\log n/n)$ points, and the same bound holds for the memory layer $B^*-V(t,i)$.
+
+\emph{Proof.} Let $r_q(i)=\max(P_1,P_2^q(i))$ be the rate of the oracle. All values with $2q\le1$ have the same oracle, so confusing them costs nothing; an \emph{error} below is a reading that leads to a wrong operator.
+\emph{(a) Deficits do not grow.} Under the oracle the expected progress per step is $r_q(i)$ times the mean jump, both nonincreasing in $i$. The chain is stochastically monotone, because $r_q(i)\le2r_q(i+1)$ for $n\ge2q+1$. Two runs ordered at some step can therefore be coupled to stay ordered, and their expected distance does not grow.
+\emph{(b) The probe.} Play RLS$_2$ for $s=\lceil Cn\ln n\rceil$ steps and then the oracle's operator. At every level the oracle's rate is at least that of the probe, so by (a) the oracle can be coupled to stay ahead during the probe. The deficit at $s$ is at most the oracle's progress, $O(s/n)=O(\log n)$ levels, and afterwards it does not grow.
+\emph{(c) The policy.} After the probe, find the value of $q$ whose expected trajectory under ``probe, then oracle'' is closest to $(t,i)$, with one trajectory per value, and play its oracle's operator; this depends on $(t,i)$ only. The policy differs from ``probe, then oracle'' only on the event $A$ that some reading is an error, and then it loses at most $n$ levels, so $O-V(t,i)\le O(\log n)+n\Pr(A)$.
+\emph{(d) Early steps,} $s\le t\le s_0n^2$ for a small constant $s_0$. Except on an event of probability $e^{-\Omega(n)}$ the level is below $\epsilon n$, so every rate is within a factor $1-O(\epsilon)$ of its initial value, and the sum of the conditional means (the compensator) is within $O(\epsilon)t/n$ of the trajectory. Trajectories whose confusion is an error advance at rates that differ by constant factors, in the same order during and after the probe, so they are at least $\delta t/n$ apart; take $\epsilon$ small against $\delta$. The martingale part has increments with geometric tails and total conditional variance $O(t/n)$, so by a Bernstein inequality for such increments a reading at $t$ is an error with probability at most $2e^{-\kappa t/n}$ plus the excluded event. Summed over $t\ge s$ the first term is $O(n^{1-\kappa C})$, which is $o(1/n)$ if $C>2/\kappa$.
+\emph{(e) Later steps.} In the scale $x=i/n$, $\tau=t/n^2$ the trajectories follow $x'=2\max(1,2q(1-x))$, and by the same inequality and Gronwall's the run stays within $\epsilon n$ of its trajectory with probability $1-e^{-\Omega(n)}$. Above $x^*=1-1/(2q_{\max})$ every oracle plays RLS$_1$ and no reading is an error. On the compact set of times in $[s_0,c]$ at which the trajectory of the true $q$ is at most $x^*+\epsilon<1$, trajectories of different oracles are strictly ordered, hence $\Omega(n)$ levels apart. So $n\Pr(A)=o(1)$. $\square$
+
+The constant $\kappa$ is not computed, and the proof gives no lower bound: whether the logarithm is necessary is open. The result is about points: in levels the memory layer of Table~\ref{tab:ladder} \emph{grows} at $c=0.4$ ($0.8$, $1.3$ and $1.6$ levels for $n=100$, $200$ and $400$), and at $n=100$ it is smallest in the shortest run.
+
+\emph{The bound, computed.} The exact value of this policy (the best of $C\in\{1,2,4\}$) bounds $O-V(t,i)$, and hence the memory layer, by $4.3$ to $4.9$ levels at $n=400$ and $7.7$ to $8.6$ at $n=3200$, which is $0.24$ to $0.27$ points, below the margin (Fig.~\ref{fig:lab}b). With $C=4$ the bound grows by a steady $0.63$ to $0.77$ levels per doubling of $n$, whereas with $C=1$ the misreadings dominate and it reaches $13.6$ to $17.0$ levels (post hoc).
+
+\emph{When memory keeps its value.} The proposition needs a quality that is fixed and orders the progress of the runs. If $q$ changes within the run, with $2$ or $8$ switches on average, the level no longer reveals the current $q$, and on a common grid of $50$ time blocks the memory layer grows from $1.77$ to $2.02$ and from $1.27$ to $1.84$ points for $n=100\to400$, whereas without drift it falls from $0.81$ to $0.46$. Simulating the policy with the exact belief agrees with these values within $0.01$ points at $n=100$; at $n=400$, on a coarser mesh, it is $0.10$ to $0.15$ lower, so with two switches the growth is not certified. If $q$ helps one operator and hurts the other, the trajectories cross and the bound fails. The layer also grows with the spread of the quality: for $q\in\{1/s,1,s\}$ and $n=100$ it rises from at most $0.3$ points at $s=1.5$ to $1.05$--$1.61$ at $s=30$.
+
+\emph{Which learners realise it.} Bayes-myopic and Thompson, although they are given the process, sit on the time-and-level rung: the better of them is at most $0.20$ points above it, about a quarter of the memory layer, and below it for $n\ge200$. KG is close to optimal at $n=100$, where it captures $0.92\pm0.06$, $0.96\pm0.04$ and $1.01\pm0.05$ of the layer, but its share falls to $0.80\pm0.08$ at $n=200$ and $0.26\pm0.15$ at $n=400$ ($30{,}000$ to $200{,}000$ fresh runs per cell). We had predicted at least $0.85$ and $0.5$ in the last two. Under drift, KG with the drift model captures a growing share ($0.24\to0.88$ and $0.39\to0.78$ for $n=100\to400$), while learners that assume a fixed $q$ end below $V(t,i)$.
+
+\emph{From tuning runs only.} The generic learners stay below the schedule in all cells. With tables and prior fitted on tuning runs, KG is $0.3$ to $1.2$ points above the $(t,i)$ policy planned on the same model in all five cells; against the $(t,i)$ policy planned on the true process it gains for $c\ge0.25$ at $n\le200$ and loses at $c=0.1$ and at $n=400$. If the fitted form is wrong, KG stays $1.5$ to $3.7$ points above the fitted policy under two level errors and falls $0.4$ to $0.5$ below it when $q$ changes the shape of the curve; a latent-class model of no assumed form, fitted by EM, repairs this in $7$ of $8$ cells.
+
+\emph{A diagnostic before building a learner.} $B^*$ minus the best $(t,i)$ policy, both computed on such a latent-class model from $500$ tuning runs, ranks the true memory layer across $22$ cells (Spearman $0.87$). It overestimates the layer by $0.27$ points on average and is on the correct side of the margin in $21$ cells, or in $19$ if the upper bound of $B^*$ is used instead of its extrapolation; two of the estimates lie within $0.02$ of the margin.
+
+\subsection{RQ2: differential evolution}
+\label{sec:rq2}
+This host does not give the memory layer, only comparisons between learners and offline policies. \emph{Potential.} At $D=10$ with $1000$ generations we ran all $25$ two-segment policies from the same run, forking the state and the generator at the switch. Beyond the policy validated per function, the best of them in hindsight is zero in $13$ of $24$ functions (all at the error floor) and above the margin in $10$, where a noise-only null with the same covariance is as large (post hoc): no potential can be told from noise. At $D=20$ with a tight budget there is some, and it is temporal. A three-segment schedule chosen on the tuning instances of each function beats the validated strategy in $13$ of $24$ functions (mean $+0.63$ decades, up to $+3.4$; it loses $2.1$ on Gallagher's $101$ peaks). An offline rule that picks the next strategy from the error observed at each cut adds nothing to it ($-0.10$ decades, beyond the margin in $1$ of $24$), and neither does a Bayes policy over two latent run classes (beyond the margin only in $f_{21}$, where it recovers what the schedule loses). Two models fitted on ten runs per function cannot exclude a value of memory.
+
+\input{tab_de20_v15.tex}
+\emph{Learners against comparators that know the function.} All $27$ configurations are below the validated strategy on average (best $-0.38$ decades; random choice $-0.32$; Table~\ref{tab:de20}), and none beats the schedule beyond the margin in more than $1$ of the $14$ functions where it gains. Crediting the improvement of the incumbent instead of the success rate improves $5$ of $7$ learners, and a table per time segment does not help (best $-0.87$).
+
+\emph{Learners against comparators that do not.} The learners are not told the function, so we repeated the comparison with pooled comparators. One schedule for all functions gains $+0.39\pm0.21$ decades over one strategy for all, but chosen without the function it is tested on its gain is $+0.09\pm0.18$: a schedule that transfers to a new function is not established. Random choice is at $-0.09\pm0.57$, and \emph{no learner has a better mean than random choice}. Against the pooled strategy the best learner is inconclusive ($-0.14\pm0.48$) and $10$ of the $27$ are behind, with intervals that exclude zero, although each is ahead in some functions. Against the pooled schedule the best has $-0.53\pm0.53$, but that schedule saw the test functions. Knowing the function is worth only $+0.23\pm0.15$.
+
+\emph{Do the learners work at all?} We planted an effect. The five actions become copies of one strategy; a hidden copy, drawn per run, always works, and each of the others loses the generation with probability $0.9$ (strong dose) or $0.5$ (weak). No offline choice can know the copy, so any gain over random choice is learning within the run. With the success-rate credit, six of the seven learners gain beyond the margin at the strong dose, where the oracle gains $1.54$ decades, and four at the weak dose, where it gains $0.78$. Explore-then-commit realises $0.87$ and $0.84$ of the oracle's gain, but the median learner only $0.46$ and $0.16$. Over the three credits, $17$ of $21$ configurations gain at the strong dose and $10$ at the weak one; the policy gradient hardly learns in either. So most of these learners detect a large, constant effect that every credit shows, and few detect a moderate one. The control does not say what they can do when the value of a strategy changes with the phase of the search, or when trying a poor one damages the population, as in the real task.
+
+\emph{Parameter control.} When $F$ and $CR$ are adapted instead of the strategy ($D=10$), SHADE gains $+0.83$ decades over random pairs of a grid, and a static distribution validated per function over the same continuous space gains $+0.81$: the difference is inconclusive ($+0.016$, interval wider than the margin). SHADE thus matches, untuned, a distribution tuned for each function. JADE is $0.11$ behind that distribution and jDE $0.40$; random pairs from the continuous space lose $0.20$, so diversity alone does not explain the gain.
+
+\subsection{RQ3: a hidden label in a practical host}
+\label{sec:phase3}
+In DE ($D=10$) the hidden variable of a run is the BBOB function. A probe of $K$ generations reads the feedback of the run (success rates, diversity, stagnation; not $f_{\rm opt}$), a linear discriminant fitted on the tuning instances gives the posterior of the function among the $24$, and the learner commits to the strategy that minimises the expected final error. This is explicit memory with a model built offline. A probe that plays only the pooled strategy costs nothing, since its own feedback reveals the function ($0.87$ of the runs): on ten fresh instances the learner gains $+0.59$ decades over the single pooled strategy ($p=0.002$) and is level with the strategy validated per function ($+0.01$). The model covers a \emph{known family} only: for a function left out of the training the net gain is $+0.02$ on average, with a loss of up to $5.6$ decades.
+
+\section{Discussion, Limitations and Conclusion}
+\label{sec:limits}
+\emph{When does a selector need memory?} In the laboratory, a policy of time and state computed offline already reads a fixed hidden quality from the pace of the run. What explicit memory adds is real but small, and relative to $n$ it vanishes as the run grows with $T=cn^2$. Memory keeps its value when the hidden variable drifts or does not order the progress of the runs. To realise it, a learner needs a model of the feedback and a rule that values information by the remaining budget. Even that rule, which is close to optimal at $n=100$, realises little of it at $n=400$; why is open.
+In DE at $D=20$ the measurable gain is temporal and tied to the functions it was tuned on, and no learner tested beats random choice on average. The wide intervals leave room for gains in other settings, and we did not measure what an optimal use of the history would give there.
+
+\emph{A rule of use.} Before crediting a learner, compare it with random choice, with a tuned schedule and with an offline policy of time and state that share its actions; report comparators that know the problem class and comparators that do not; estimate the memory layer on a model fitted to the tuning runs; and check that the learner recovers a planted effect.
+
+\emph{Limitations.} (i) The laboratory has two operators and one scalar hidden quality, and its offline policies use the process model and the prior, as the structure-aware learners do. $V(t)$, $V(i)$ and $V(t,i)$ come from gradient ascent: new starts and vertex and random search on small cells agree, and refining the time grid from $50$ to $200$ blocks changes $V(t,i)$ by at most $0.06$ points, so the memory layer is a slight overestimate. (ii) The ladder stops at $n=400$; beyond it we have the bound, whose constants depend on the values of $q$, and no lower bound. (iii) In DE the units are $24$ functions and the intervals of the means are wide; the learners use default settings at $D=20$ (at $D=10$, tuning fourteen of them per function produced no gain over random choice). (iv) The label of RQ3 has value mainly in three functions. (v) JADE, SHADE and jDE are re-implementations on a common operator.
+\ifanon\else Not yet externally reviewed.\fi\todonote{decide: advisor as coauthor; Zenodo DOI; AI-use disclosure wording (author's decision)}
+
+\vspace{1mm}
+\noindent\textbf{Availability.} Code, instances, results, the research diary with hypotheses and md5 hashes, the protocol library and the scripts that recompute every number:
+\ifanon an anonymized repository (link in the submission system).\else\url{https://github.com/CarlosAraujo7/pmsp}. \todonote{funding statement: CAPES/FUNCAP/CNPq to confirm}\fi
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs_cec}
+
+\end{document}

@@ -7099,3 +7099,19 @@ Hashes conferidos. `analysis/eval_entrada323.py` rodou sem alteração.
 - **Com 100 execuções:** Spearman 0.83, lado certo em 15 de 22.
 - **Borda:** células principais e deriva com 2 trocas, n = 100 e 200, não mudam com ±16 (até 0.001). Não testado em n = 400.
 - **Deriva, diferença valor - simulação (n = 100, 2 trocas, 600.000 execuções):** vinha da malha grossa da política, não do valor. Malhas 0.5, 0.25 e 0.125: valor 92.167, 92.143, 92.133; simulação 92.055, 92.113, 92.126 (± 0.023). Em n = 400 a mesma verificação está rodando na malha 1/3.
+- **Deriva com 8 trocas, n = 100:** mesma convergência. Malha 0.125: valor 95.638, simulação 95.634 ± 0.018 (`results/entrada323b_drift_mesh.csv`).
+
+## 2026-12-26 — Passo A: rascunho v16
+
+`cec/cec2027_v16.tex` (7 páginas, anônimo), v15 intacto. Tabela, figura e auditoria próprias (`make_tables_cec_v16`, `make_fig_cec_v16`, `audit_cec_v16`).
+
+- **Números:** B* corrigido em todo o texto. Decomposição a partir de V(vazio), a melhor mistura fixa (`analysis/lo_v0_entrada323.py`): identificação implícita 1.2 a 2.5 pontos acima do melhor entre V(t) e V(i), memória explícita 0.4 a 1.0.
+- **Escala:** o texto diz que a memória some em relação a n e cresce em níveis.
+- **DE:** o resumo traz +0.09 ± 0.18 fora da amostra; -0.14 ± 0.48 é "inconclusivo"; nenhuma das 27 configurações tem média melhor que a escolha aleatória; 10 de 27 ficam atrás da estratégia agregada com intervalo que exclui zero; dose fraca relatada (4 de 7 aprendizes, mediana 0.16).
+- **SHADE:** retirada a frase "diversidade, não adaptação".
+- **Turkeš et al. 2021:** o v15 citava como caso em que a escolha offline vence. O artigo relata melhora média de 0.14% com a camada adaptativa. Corrigido.
+- **Provas:** esboço da Proposição 1 por contagem de melhoras; Bernstein para caudas geométricas no lugar de Freedman; uma trajetória por valor de q.
+- **Referências novas, conferidas (Crossref ou página da conferência):** Singh et al. 1994, Littman 1994, Frazier e Powell 2010, Ghosh et al. 2021, Cohen e Parmentier 2023.
+- **Cortes:** tabelas de controle de parâmetros e da sondagem, escalonamento, roteamento e as contagens "x de y".
+- **Auditoria:** passa a conferir também o método (B* entre V(t,i) e o limite superior, malha, simulação).
+- **Pendente:** simulação da deriva em n = 400 na malha 1/3; o texto diz que o crescimento com 2 trocas não está certificado.
