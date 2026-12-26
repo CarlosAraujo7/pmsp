@@ -6958,3 +6958,27 @@ Síntese e plano A-D em `revisao_cega_cec_2026-12-25.md`, aguardando Carlos. O v
 - Na célula X25, 2500 passos não se dividem em 200 blocos iguais, os blocos não se encaixam e o valor com 200 (69.334) fica abaixo do com 100 (69.340). O efeito é de 0.006.
 - V(t), V(i) e V(t,i) são ótimos locais da subida de gradiente; três partidas concordam a 0.003 em V(i).
 - P318-2 era quase certa, dado o valor conhecido da miópica da classe.
+
+## 2026-12-25 — Entrada 319 (camada C): a vantagem do oráculo sobre a melhor política de tempo e nível cresce como log n? (3 de 3)
+
+Limite superior exato de O − S, em níveis: política que sonda com RLS_2 por C·n·ln n passos e depois segue o oráculo do q mais provável dado (t, i). Menor valor entre C = 1, 2 e 4:
+
+| c | n=100 | 200 | 400 | 800 | 1600 | 3200 |
+|---|---|---|---|---|---|---|
+| 0.10 | 1.95 | 2.94 | 4.28 | 5.40 | 6.84 | 8.62 |
+| 0.25 | 2.95 | 3.95 | 4.94 | 5.91 | 7.15 | 8.53 |
+| 0.40 | 2.45 | 3.64 | 4.86 | 5.79 | 6.84 | 7.73 |
+
+**Previsões registradas**
+- P319-1: 6.84 níveis em n=1600, c=0.4 (limite 8). Valeu.
+- P319-2: potência local de n entre 800 e 3200 de 0.337, 0.264 e 0.209 (limite 0.35). Valeu, mas por pouco em c=0.1.
+- P319-3: último incremento 0.90, contra média anterior de 1.11. Valeu.
+
+**Ressalva.** O mínimo sobre C não é um logaritmo limpo: em c=0.1 os incrementos por duplicação sobem (1.12, 1.44, 1.78) e em c=0.25 também (0.97, 1.24, 1.38).
+
+**Leitura post hoc, por tamanho de sondagem**
+- C=1: os incrementos crescem com n na maior parte da faixa (17.0 níveis em c=0.1, n=3200). A sondagem é curta demais e os erros de leitura de q dominam.
+- C=2: em c=0.4 os incrementos ficam entre 0.88 e 1.05; em c=0.1 e 0.25 ainda sobem.
+- C=4: incrementos entre 0.63 e 0.77 em todas as células e tamanhos calculados. É o padrão de log n, e é o que a prova prevê quando C é grande o bastante.
+
+São limites superiores de O − S. Não dizem que o log é necessário, e o piloto (n até 400) foi visto antes do registro.

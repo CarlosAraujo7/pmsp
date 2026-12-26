@@ -1,0 +1,4 @@
+id,observed,held
+P319-1,"gap at n=1600, c=0.4: 6.84 levels",True
+P319-2,"local power of the gap in n, 800 to 3200: {0.1: 0.337, 0.25: 0.264, 0.4: 0.209}",True
+P319-3,last increment per doubling at c=0.4: 0.90 vs mean of the earlier ones 1.11,True
