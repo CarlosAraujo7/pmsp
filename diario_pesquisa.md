@@ -7235,3 +7235,14 @@ Sem f7, a regra recupera em média 0.24, 0.39, 0.47 e 0.53 do teto. Regras da hi
 - **Teto do bloco** (`analysis/rev10_block_cap.py`): 8n não muda nada até n = 6400, mas estraga a regra no limite.
 
 Conferência completa e plano A, B, C em `revisao_cega_cec_2026-12-27.md`, aguardando Carlos. O v16 não foi alterado.
+
+## 2026-12-27 — Passo A da décima revisão: v17
+
+Carlos aprovou o plano A, B, C com os cortes. `cec/cec2027_v17.tex`; o v16 fica intacto.
+
+- **Atribuição:** bloco apresentado como versão online do KG(*) (Ryzhov, Frazier e Powell 2010); Lai e Robbins na Proposição 3; Jansen e Zarges no orçamento fixo; Edwards et al. Metadados conferidos no Crossref, textos completos não lidos.
+- **DE:** tudo passa a ter a escolha aleatória como base, pareado por função. Nenhuma das 27 configurações é melhor; 24 piores (individual), 19 (simultâneo). Robustez: mediana negativa nas 27; Wilcoxon com p < 0.1 em 26. Post hoc.
+- **Novo no texto:** tabela da deriva, a relação inversa entre controle plantado e tarefa real (-0.64, p = 0.12), camada contra a margem, alcance restrito do teste de histórico.
+- **Cortado:** D = 10, controle de parâmetros, RQ3, modelo mal especificado, contagens por crédito no controle plantado. Os números seguem no v16 e aqui.
+- **Proposição 4:** a lacuna apontada por R1 e R4 não existe na prova escrita: no evento usado, o aprendiz faz no máximo Kn tentativas, todas falhas, pare quando parar. O texto agora diz isso.
+- 8 páginas, mais de uma livre. Auditoria nova `analysis/audit_cec_v17.py`: 68/68.

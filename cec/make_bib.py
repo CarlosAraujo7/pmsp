@@ -704,6 +704,49 @@ EXTRA += r"""
   year    = {2023},
   doi     = {10.1016/j.orl.2023.02.011}
 }
+
+@article{LaiRobbins1985,
+  author  = {T. L. Lai and Herbert Robbins},
+  title   = {Asymptotically efficient adaptive allocation rules},
+  journal = {Advances in Applied Mathematics},
+  volume  = {6},
+  number  = {1},
+  pages   = {4--22},
+  year    = {1985},
+  doi     = {10.1016/0196-8858(85)90002-8}
+}
+
+@article{RyzhovFrazierPowell2010,
+  author  = {Ilya O. Ryzhov and Peter I. Frazier and Warren B. Powell},
+  title   = {On the robustness of a one-period look-ahead policy in multi-armed bandit problems},
+  journal = {Procedia Computer Science},
+  volume  = {1},
+  number  = {1},
+  pages   = {1635--1644},
+  year    = {2010},
+  doi     = {10.1016/j.procs.2010.04.183}
+}
+
+@article{EdwardsEtal2017,
+  author  = {James Edwards and Paul Fearnhead and Kevin Glazebrook},
+  title   = {On the identification and mitigation of weaknesses in the knowledge gradient policy for multi-armed bandits},
+  journal = {Probability in the Engineering and Informational Sciences},
+  volume  = {31},
+  number  = {2},
+  pages   = {239--263},
+  year    = {2017},
+  doi     = {10.1017/S0269964816000279}
+}
+
+@article{JansenZarges2014,
+  author  = {Thomas Jansen and Christine Zarges},
+  title   = {Performance analysis of randomised search heuristics operating with a fixed budget},
+  journal = {Theoretical Computer Science},
+  volume  = {545},
+  pages   = {39--58},
+  year    = {2014},
+  doi     = {10.1016/j.tcs.2013.06.007}
+}
 """
 out = "\n\n".join(entries[k] for k in sorted(cited) if k in entries) + "\n" + EXTRA
 out = out.replace("{P}||{C}max", "{P}$||${C}max")
