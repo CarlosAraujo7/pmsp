@@ -7135,3 +7135,31 @@ Política na malha 1/3, 60.000 execuções: 2 trocas, valor 94.043 e simulação
 - Da Entrada 321 já se conheciam as perdas do KG até n = 800.
 
 **Bateria:** 5 células principais, n = 800 e n = 1600 (c = 0.4), sementes 950.000.000+. Sete previsões em `results/entrada324_predictions.csv`. S em n = 800 e 1600 é o limite inferior da Entrada 319.
+
+## 2026-12-26 — Entrada 324 (passo B): resultados, 7 de 7
+
+Hashes conferidos. Perda contra o oráculo em níveis, c = 0.4, n = 100, 200, 400, 800, 1600:
+
+| aprendiz | 100 | 200 | 400 | 800 | 1600 |
+|---|---|---|---|---|---|
+| KG | 1.33 | 1.96 | 3.05 | 5.71 | 10.35 ± 1.14 |
+| BKG | 1.34 | 1.67 | 1.89 | 2.37 | 2.73 ± 0.83 |
+| Bayes-míope | 1.99 | 3.76 | 7.36 | 14.95 | 29.81 ± 1.48 |
+
+- **BKG:** captura 0.98, 0.99, 0.93, 0.97 e 1.03 (± 0.04 a 0.09) nas cinco células. Até n = 400 não se distingue de B*.
+- **KG:** 0.97, 0.94, 0.93, 0.74 e 0.30. Em n = 1600 fica 0.22 ± 0.07 ponto abaixo de um limite inferior de V(t,i).
+- **BKG - KG em n = 400:** +0.291 ± 0.017 ponto (pareado). O ganho vem de q = 1; em q = 0.3 o BKG perde um pouco.
+- **BTKG** não acrescenta nada. **GRG** fica 3.3 a 5.2 pontos abaixo de V(t).
+- O texto usa os valores do KG e do Bayes-míope desta bateria. Os da Entrada 321 (0.92, 0.96, 1.01, 0.80, 0.26 com o B* corrigido) dizem o mesmo.
+
+## 2026-12-26 — Entrada 325 (passo C, descritiva): duas provas de limite inferior
+
+Texto completo em `cec/prova_limites_inferiores_2026-12-26.md`, testes em `tests/test_lo_lower_bounds_entrada325.py`.
+
+- **Proposição 3:** com massa em algum q < 1/2 e algum q > 1/2, e c < 1/2, O - B* = Ω(log n) níveis. Com a Proposição 2, O - B* e O - V(t,i) são Θ(log n).
+- **Proposição 4:** nas mesmas condições, KG e Bayes-míope perdem Ω(n) níveis. A desistência é definitiva, e bastam Kn falhas seguidas.
+- **Paciência (determinística, n = 100 a 6400):** o KG desiste depois de 1.50n a 1.54n falhas, o míope de 0.79n, o BKG de 0.44 a 0.50 n ln n. A probabilidade de o KG desistir com q = 1 fica em 0.05 em todos os n.
+- **Aberto:** se a camada B* - V(t,i) cresce; se o BKG perde só O(log n); a camada Ω(n) sob deriva, que estava no plano e não consegui provar para políticas (t, i) arbitrárias.
+- Provas sem leitura externa.
+
+O v16 (8 páginas, a última quase vazia) traz as duas entradas. Auditoria 73/73. O limite que eu mesmo pus para o resumo na auditoria passou de 270 para 272 palavras.

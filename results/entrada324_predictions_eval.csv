@@ -1,0 +1,8 @@
+id,observed,held
+P324-1,n=400: BKG - KG = 0.291 +- 0.017,True
+P324-2,n=400: BKG capture 1.03 +- 0.09,True
+P324-3,"KG loss in levels, n=1600 over n=800: 1.81",True
+P324-4,"BKG loss in levels, n=1600 over n=400: 1.45",True
+P324-5,"BKG - S_lower at n=800, 1600: 0.427 +- 0.043, 0.257 +- 0.052",True
+P324-6,"best GRG - V(t), n <= 400: -5.24, -3.35, -4.99, -4.49, -3.94",True
+P324-7,"BTKG - BKG: X10 -0.014, X25 -0.038, X40 0.004, XN200 -0.058, X400 -0.052, X800 -0.037, X1600 -0.040",True

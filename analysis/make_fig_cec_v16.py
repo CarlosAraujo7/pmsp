@@ -23,7 +23,7 @@ fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.16, 2.05), gridspec_kw=dict(width
 
 E = ladder()
 T = pd.read_csv(R / "entrada300_table.csv").set_index("cell")
-K = pd.read_csv(R / "entrada321_kg_precise.csv").set_index("cell")
+K = pd.read_csv(R / "entrada324_table.csv").set_index(["arm", "cell"])
 cells = list(E.index)
 x = np.arange(len(cells))
 a.axhline(0, color=INK, lw=0.6)
@@ -31,8 +31,10 @@ a.text(4.42, 0.1, "$V(t)$", fontsize=5.4, ha="right", va="bottom")
 for col, name, ls, mk in (("O", "oracle $O$", ":", "D"), ("B", "whole history $B^*$", "--", "s"), ("Vti", "time and level $V(t,i)$", "-", "o"), ("Vi", "level only $V(i)$", "-.", "^")):
     a.plot(x, E[col] - E.Vt, ls=ls, color=INK, lw=0.8, marker=mk, ms=3, mfc=INK if mk == "o" else "white", label=name, zorder=3)
 for col, name, colr, mk, dx in (("thompson_ideal", "Thompson", BLUE, "v", -0.16), ("myopic_ideal", "Bayes-myopic", ORANGE, "P", 0.16)):
-    a.scatter(x + dx, T.loc[cells, col] - E.Vt, color=colr, marker=mk, s=15, edgecolor="white", linewidth=0.4, label=name, zorder=4)
-a.scatter(x, K.loc[cells, "kg"] - E.Vt, color=PINK, marker="*", s=34, edgecolor="white", linewidth=0.4, label="knowledge gradient", zorder=5)
+    y = K["mean"]["myopic"][cells] if col == "myopic_ideal" else T.loc[cells, col]
+    a.scatter(x + dx, y - E.Vt, color=colr, marker=mk, s=15, edgecolor="white", linewidth=0.4, label=name, zorder=4)
+a.scatter(x, K["mean"]["kg"][cells] - E.Vt, color=PINK, marker="*", s=34, edgecolor="white", linewidth=0.4, label="KG", zorder=5)
+a.scatter(x, K["mean"]["bkg"][cells] - E.Vt, color=AQUA, marker="x", s=14, linewidth=1.0, label="block KG", zorder=6)
 a.set_xticks(x)
 a.set_xticklabels(["100\n0.10", "100\n0.25", "100\n0.40", "200\n0.40", "400\n0.40"], fontsize=5.8)
 a.set_xlabel("$n$ (top) and $c=T/n^2$ (bottom)", labelpad=1)
@@ -43,13 +45,11 @@ a.legend(fontsize=4.9, frameon=False, ncol=2, loc="upper left", handlelength=2.4
 a.set_title("(a) laboratory: the memory ladder", fontsize=6.8, loc="left")
 
 G = pd.read_csv(R / "entrada319_rate.csv")
-for C, colr in ((1.0, ORANGE), (2.0, AQUA), (4.0, BLUE)):
-    for cc, ls in ((0.10, ":"), (0.25, "--"), (0.40, "-")):
-        g = G[(G.C == C) & np.isclose(G.c, cc)].sort_values("n")
-        b.plot(g.n, g.gap_levels, ls=ls, color=colr, lw=1.0, marker="o", ms=2, label=f"$C={C:.0f}$" if cc == 0.40 else None)
-b.plot([], [], ls=" ", label=" ")
-for cc, ls in ((0.10, ":"), (0.25, "--"), (0.40, "-")):
-    b.plot([], [], color=INK, lw=0.8, ls=ls, label=f"$c={cc:.2f}$")
+g = G[np.isclose(G.c, 0.40)].groupby("n").gap_levels.min()
+b.plot(g.index, g, color=INK, lw=1.0, marker="o", ms=2.5, label="bound for $V(t,i)$")
+for arm, name, colr, mk in (("myopic", "Bayes-myopic", ORANGE, "P"), ("kg", "KG", PINK, "*"), ("bkg", "block KG", AQUA, "x")):
+    k = K.loc[arm].loc[["X40", "XN200", "X400", "X800", "X1600"]]
+    b.errorbar(k.n, k.loss_levels, yerr=k.loss_hw, color=colr, lw=1.0, marker=mk, ms=4, elinewidth=0.6, label=name)
 b.set_xscale("log")
 b.set_xticks([100, 200, 400, 800, 1600, 3200])
 b.set_xticklabels(["100", "200", "400", "800", "1600", "3200"], fontsize=5.8)
@@ -57,8 +57,8 @@ b.minorticks_off()
 b.set_ylim(0, 18)
 b.set_xlabel("$n$ (log scale)", labelpad=1)
 b.set_ylabel("levels")
-b.legend(fontsize=4.9, frameon=False, ncol=2, loc="upper left", handlelength=2.0, columnspacing=0.8, borderaxespad=0.1)
-b.set_title("(b) upper bound of $O-V(t,i)$", fontsize=6.8, loc="left")
+b.legend(fontsize=5.2, frameon=False, loc="upper left", handlelength=2.0, borderaxespad=0.1)
+b.set_title("(b) levels behind the oracle, $c=0.4$", fontsize=6.8, loc="left")
 
 P = pd.read_csv(R / "entrada322_table.csv")
 P = P[P.delta == 0.9].set_index("arm").efficiency

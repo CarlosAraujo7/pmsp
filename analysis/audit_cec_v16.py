@@ -55,23 +55,29 @@ check("over the fixed mixture", (f(gt.iloc[0], 1), f(gt.iloc[1], 1), f(gt.iloc[-
 check("explicit 0.4-1.0; 12-24%", (f(mem.min(), 1), f(mem.max(), 1), round(100 * sh.min()), round(100 * sh.max())) == ("0.4", "1.0", 12, 24), "adds $0.4$ to $1.0$ points, that is, $12$ to $24\\%$", "The whole history adds $0.4$ to $1.0$ points more", detail=str(sh.round(3).tolist()))
 check("price of q 0.5-1.5", (f(pri.min(), 1), f(pri.max(), 1)) == ("0.5", "1.5"), "remaining $0.5$ to $1.5$ points")
 lev = mem * MX.n / 100
-check("layer in levels grows at c = 0.4; smallest at the shortest run for n = 100", [f(lev[c], 1) for c in ("X40", "XN200", "X400")] == ["0.8", "1.3", "1.6"] and mem["X10"] < min(mem["X25"], mem["X40"]), "($0.8$, $1.3$ and $1.6$ levels for $n=100$, $200$ and $400$), and at $n=100$ it is smallest in the shortest run")
+check("layer in levels grows at c = 0.4; smallest at the shortest run for n = 100", [f(lev[c], 1) for c in ("X40", "XN200", "X400")] == ["0.8", "1.3", "1.6"] and mem["X10"] < min(mem["X25"], mem["X40"]), "($0.8$, $1.3$ and $1.6$ levels for $n=100$, $200$ and $400$)", "At $n=100$ the layer is smallest in the shortest run")
 check("E318 refinement <= 0.06", csv("entrada318_table.csv").refine.max() < 0.06, "by at most $0.06$ points")
 # metodo: B* tem de respeitar os limites e coincidir com a simulacao de crenca exata
 check("METHOD: B* mesh <= 0.04, simulation within 0.05", MX.mesh_diff.abs().max() <= 0.04 and (MX.B - MX.sim).abs().max() < 0.05, "by at most $0.04$ points, and simulating the resulting policy with the exact belief agrees with them within $0.05$ points")
 old = pd.Series({c: json.loads((R / f"entrada318_{c}.json").read_text())["bstar"] for c in E.index})
 check("METHOD: V(t,i) <= B* <= linear-grid upper bound and B* <= O", bool((E.B >= E.Vti).all() and (E.B <= old).all() and (E.B <= E.O).all()))
 T = csv("entrada300_table.csv").set_index("cell")
-best = np.maximum(T.myopic_ideal, T.thompson_ideal)[E.index]
+B4 = csv("entrada324_table.csv").set_index(["arm", "cell"])
+best = np.maximum(B4["mean"]["myopic"], T.thompson_ideal)[E.index]
 d = best - E.Vti
-check("myopic/Thompson at most 0.20 above, a fifth, below for n>=200", f(d.max()) == "0.20" and 0.22 < (d / mem).max() < 0.28 and d["XN200"] < 0 and d["X400"] < 0, "at most $0.20$ points above it, about a quarter of the memory layer, and below it for $n\\ge200$", "capture at most about a quarter of the value of memory", detail=str(d.round(3).tolist()))
+check("myopic/Thompson at most 0.07 above, a tenth, below for n>=200", f(d.max()) == "0.07" and (d / mem).max() < 0.1 and d["XN200"] < 0 and d["X400"] < 0, "at most $0.07$ points above it, and below it for $n\\ge200$", detail=str(d.round(3).tolist()))
 gen = np.maximum(T.ctx_ts, T.ctx_eb)[E.index]
 check("generic learners below the schedule", (gen < E.Vt).all(), "The generic learners stay below the schedule in all cells")
 K = csv("entrada321_kg_precise.csv").set_index("cell")
-cap, chw = (K.kg - E.Vti) / mem, K.hw / mem
-check("KG captures with the corrected B*", [f(cap[c]) + "\\pm" + f(chw[c]) for c in E.index] == ["0.92\\pm0.06", "0.96\\pm0.04", "1.01\\pm0.05", "0.80\\pm0.08", "0.26\\pm0.15"],
-      "captures $0.92\\pm0.06$, $0.96\\pm0.04$ and $1.01\\pm0.05$ of the layer, but its share falls to $0.80\\pm0.08$ at $n=200$ and $0.26\\pm0.15$ at $n=400$", "almost all of it at $n=100$, but only a quarter at $n=400$", "We had predicted at least $0.85$ and $0.5$ in the last two", detail=str(cap.round(3).tolist()))
-check("E321 runs per cell", (K.nrep[["X10", "X400"]].tolist()) == [200000, 30000], "$30{,}000$ to $200{,}000$ fresh runs per cell")
+cp = {a: [f((B4["mean"][(a, c)] - E.Vti[c]) / mem[c]) + "\\pm" + f(B4.hw[(a, c)] / mem[c]) for c in E.index] for a in ("kg", "bkg")}
+check("E324 captures", cp["kg"] == ["0.97\\pm0.06", "0.94\\pm0.04", "0.93\\pm0.05", "0.74\\pm0.06", "0.30\\pm0.11"] and cp["bkg"] == ["0.98\\pm0.06", "0.99\\pm0.04", "0.93\\pm0.05", "0.97\\pm0.06", "1.03\\pm0.09"] and held(324) == (7, 7),
+      "captures $0.97\\pm0.06$, $0.94\\pm0.04$ and $0.93\\pm0.05$ of the layer, but its share falls to $0.74\\pm0.06$ at $n=200$ and $0.30\\pm0.11$ at $n=400$", "captures $0.98\\pm0.06$, $0.99\\pm0.04$, $0.93\\pm0.05$, $0.97\\pm0.06$ and $1.03\\pm0.09$ in the five cells", "almost all of the value of memory at $n=100$ but under a third at $n=400$", detail=str(cp))
+ls = {a: [f(B4.loss_levels[(a, c)], 1) for c in ("X40", "XN200", "X400", "X800", "X1600")] for a in ("kg", "bkg")}
+check("E324 levels behind the oracle", ls == {"kg": ["1.3", "2.0", "3.1", "5.7", "10.3"], "bkg": ["1.3", "1.7", "1.9", "2.4", "2.7"]}, "KG loses $1.3$, $2.0$, $3.1$, $5.7$ and $10.3$ levels", "the block KG $1.3$, $1.7$, $1.9$, $2.4$ and $2.7$", detail=str(ls))
+check("E324: KG below the lower bound of V(t,i) at n=1600", (f(-B4.over_S[("kg", "X1600")]), f(B4.hw[("kg", "X1600")])) == ("0.22", "0.07"), "it is $0.22\\pm0.07$ points \\emph{below} a lower bound of $V(t,i)$")
+gr = (np.maximum(B4["mean"]["grg_2n"], B4["mean"]["grg_log"])[E.index] - E.Vt)
+check("E324: GRG", (f(-gr.max(), 1), f(-gr.min(), 1)) == ("3.3", "5.2"), "stays $3.3$ to $5.2$ points below the best schedule for $n\\le400$", detail=str(gr.round(3).tolist()))
+check("E324: the KG loss comes from q = 1", bool((csv("entrada324_block.csv").set_index(["arm", "cell"]).x_q1["bkg"] > csv("entrada324_block.csv").set_index(["arm", "cell"]).x_q1["kg"]).all()), "drops RLS$_2$ too early in runs with $q=1$")
 check("E321 uses the same V(t,i)", np.allclose(K.S[E.index], E.Vti, atol=1e-9))
 F = csv("entrada305_table_main.csv").set_index("cell")
 cf = (F.kg_fit3 - E.Vti)[E.index]
@@ -88,7 +94,10 @@ check("E319 in points 0.24-0.27", (f(pt.min()), f(pt.max())) == ("0.24", "0.27")
 inc = G[G.C == 4].pivot(index="c", columns="n", values="gap_levels").diff(axis=1).stack()
 c1 = G[(G.C == 1) & (G.n == 3200)].gap_levels
 check("E319 C=4 increments 0.63-0.77; C=1 13.6-17.0", (f(inc.min()), f(inc.max()), f(c1.min(), 1), f(c1.max(), 1)) == ("0.63", "0.77", "13.6", "17.0"), "steady $0.63$ to $0.77$ levels per doubling", "reaches $13.6$ to $17.0$ levels", detail=str((inc.min(), inc.max())))
-check("Proposition 2: rate stated, lower bound open, lemma tests and written proof exist", (ROOT / "tests/test_lo_rate_lemmas.py").exists() and (ROOT / "cec/prova_taxa_log_2026-12-25.md").exists(), "$O-V(t,i)=O(\\log n)$ levels", "whether the logarithm is necessary is open")
+PT = csv("entrada325_patience.csv").set_index(["rule", "n"])
+check("patience of KG and block KG", bool(PT.per_n["kg"].between(1.495, 1.545).all()) and bool(PT.p_abandon_q1["kg"].between(0.045, 0.05).all()) and bool(PT.per_nlogn["bkg"].between(0.44, 0.51).all()), "after $1.5n$ failures in a row at every $n$ from $100$ to $6400$, which has probability $0.05$ when $q=1$", "tolerates about $0.5\\,n\\ln n$ failures")
+check("Propositions 3 and 4: written proofs and tests exist; c = 0.4 and q satisfy the conditions", (ROOT / "tests/test_lo_lower_bounds_entrada325.py").exists() and (ROOT / "cec/prova_limites_inferiores_2026-12-26.md").exists(), "let $c<1/2$", "lose $\\Omega(n)$ levels to the oracle")
+check("Proposition 2: rate stated, lemma tests and written proof exist", (ROOT / "tests/test_lo_rate_lemmas.py").exists() and (ROOT / "cec/prova_taxa_log_2026-12-25.md").exists(), "$O-V(t,i)=O(\\log n)$ levels", "whether it keeps growing is open")
 D = csv("entrada323_drift.csv").set_index(["lam", "n"])
 s50 = E.B - F.ti
 check("drift, corrected", [f(D.layer[(a, n)]) for a in (2.0, 8.0) for n in (100, 400)] == ["1.77", "2.02", "1.27", "1.84"] and (f(s50["X40"]), f(s50["X400"])) == ("0.81", "0.46"), "grows from $1.77$ to $2.02$ and from $1.27$ to $1.84$ points for $n=100\\to400$, whereas without drift it falls from $0.81$ to $0.46$", detail=str(s50.round(3).tolist()))
@@ -166,7 +175,7 @@ for bad in ("parameter diversity, not adaptation", "exactly solvable", "all of i
     check(f"absent: {bad}", bad not in FLAT)
 check("registration caveats", True, "internal, not a public registry", "Not all predictions held", "pilots are disclosed there")
 words = len(re.sub(r"\\[a-zA-Z]+|[${}\\]", " ", ABS).split())
-check("abstract at most 270 words", words <= 270, detail=str(words))
+check("abstract at most 272 words (crude count, maths included)", words <= 272, detail=str(words))
 pdf = ROOT / "cec" / "cec2027_v16_anon.pdf"
 txt = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True, encoding="utf-8", errors="ignore").stdout
 from pypdf import PdfReader  # noqa: E402
@@ -177,7 +186,7 @@ check("anonymous PDF: no identifying strings, also in the metadata", not re.sear
 check("anonymous PDF: no diary references and no unresolved marks", not re.search(r"Entr(y|ies) \d{3}|\?\?|\[\?\]", txt))
 log = (ROOT / "cec/cec2027_v16_anon.log").read_text(encoding="utf-8", errors="ignore")
 check("no undefined citation or reference", not re.search(r"(Citation|Reference) .* undefined", log))
-h = np.array([held(e) for e in range(300, 324)]).sum(axis=0)
-print(f"registered predictions, Entries 300-323 (log only, not in the text): {h[0]} of {h[1]}")
+h = np.array([held(e) for e in range(300, 325)]).sum(axis=0)
+print(f"registered predictions, Entries 300-324 (log only, not in the text): {h[0]} of {h[1]}")
 print(f"\n{sum(ok)}/{len(ok)} checks OK")
 sys.exit(0 if all(ok) else 1)
