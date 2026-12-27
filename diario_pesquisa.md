@@ -7172,3 +7172,17 @@ O v16 (8 páginas, a última quase vazia) traz as duas entradas. Auditoria 73/73
 - **Aprendizes:** os sete do hospedeiro, crédito de sucesso. No desenho por fase, também seg_eps, seg_ucb e um explore-then-commit reiniciado em cada corte. Os três conhecem os cortes, então não são comparáveis aos sete em informação.
 - **Piloto:** só tempo de execução (0.25 a 0.34 s por execução). Nenhum resultado do desenho por fase foi visto, fora os testes (f1, instância 1, onde o reiniciado acerta mais a cópia boa que o ETC).
 - **Previsões:** cinco, em `results/entrada326_predictions.csv`.
+
+## 2026-12-26 — Entrada 326: resultados, 5 de 5
+
+Hashes conferidos. Ganho sobre a escolha aleatória, crédito de sucesso, 24 funções. O oráculo ganha 0.37, 0.78, 1.22 e 1.53 década nas doses 0.25, 0.5, 0.75 e 0.9 (desenho por fase).
+
+- **P326-1:** a eficiência do explore-then-commit cai de 0.87 (constante) para 0.12 (por fase) na dose forte.
+- **P326-2:** melhor dos sete, por fase contra constante: 0.39/0.73, 0.57/0.84, 0.63/0.86, 0.66/0.87.
+- **P326-3:** reiniciar o ETC nos cortes devolve 0.67 ± 0.32 década.
+- **P326-4:** na dose 0.25 por fase, só 1 de 7 (perseguição adaptativa) passa da margem.
+- **P326-5:** aprendizes além da margem por dose: 1, 3, 6, 6 (fase) e 2, 4, 6, 6 (constante).
+
+**Leitura.** A mudança de fase derruba quem se compromete uma vez. Os que esquecem (perseguição adaptativa, probability matching) quase não sentem: 0.74 para 0.66 e 0.58 para 0.54. O epsilon-guloso por terço, que conhece os cortes, chega a 0.90. Então a mudança de fase, sozinha, não explica o negativo da tarefa real: seis de sete aprendizes ainda detectam um efeito forte que muda.
+
+**Ressalvas.** Os cortes coincidem com os do seg_eps e do ETC reiniciado, o que os favorece. As cópias ruins só desperdiçam a geração, não estragam a população. Só o crédito de sucesso foi testado.
