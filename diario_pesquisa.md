@@ -7186,3 +7186,15 @@ Hashes conferidos. Ganho sobre a escolha aleatória, crédito de sucesso, 24 fun
 **Leitura.** A mudança de fase derruba quem se compromete uma vez. Os que esquecem (perseguição adaptativa, probability matching) quase não sentem: 0.74 para 0.66 e 0.58 para 0.54. O epsilon-guloso por terço, que conhece os cortes, chega a 0.90. Então a mudança de fase, sozinha, não explica o negativo da tarefa real: seis de sete aprendizes ainda detectam um efeito forte que muda.
 
 **Ressalvas.** Os cortes coincidem com os do seg_eps e do ETC reiniciado, o que os favorece. As cópias ruins só desperdiçam a geração, não estragam a população. Só o crédito de sucesso foi testado.
+
+## 2026-12-26 — Entrada 327 (passo D, segunda parte): pré-registro da camada de memória no DE
+
+**Pergunta:** no DE real (D = 20, T = 600), quanto uma regra que vê o histórico da execução ganha de uma que vê só o estado, com muito mais dados que as 10 execuções por função das Entradas 315 e 317?
+
+- **Desenho:** o primeiro terço joga sempre a estratégia 0. A execução é bifurcada nas gerações 200 e 400, o que dá o erro final das 25 continuações. 300 instâncias novas (101 a 400) por função, 240 no treino.
+- **Funções:** 7, 6, 12, 2, 13, 10, 11 e 14, as oito de maior ganho em retrospecto nos dados da Entrada 313 com esse primeiro terço. A regra favorece achar potencial.
+- **Regras:** constante, ridge e árvores, escolhidas por validação interna. A classe da história inclui as do estado. As duas classes veem o erro até f_opt.
+- **Controle:** um bit oculto plantado nos custos, visível só no histórico.
+- **Oito funções juntas,** com a função oculta: mesma comparação.
+- **Visto antes:** duas execuções na instância 20, só para medir o tempo, os testes (f10, instância 101, com segmentos de 50 gerações) e a avaliação em ruído sintético. Reduzi de 500 para 300 instâncias pelo tempo.
+- **Limites do desenho:** só duas decisões por execução, e nenhuma exploração no primeiro terço. O resultado vale para essa classe de regras, não para o valor da memória em geral.

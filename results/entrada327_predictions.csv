@@ -1,0 +1,7 @@
+id,prediction,rule
+P327-1,"In most functions the history of the run adds less than the margin to the state","upper 90% limit of memory < 0.1 decade in at least 6 of 8 functions"
+P327-2,"The mean memory layer over the eight functions is below the margin","mean < 0.1"
+P327-3,"The state itself rarely beats the best fixed continuation","state beyond the margin in at most 3 of 8"
+P327-4,"The estimator finds memory when it is planted","detected in at least 6 of 8 and at least half of the ceiling recovered"
+P327-5,"When the function is hidden, the state beats the pooled schedule","gain > 0.1 and interval above 0"
+P327-6,"When the function is hidden, the history adds less than the margin to the state","upper 90% limit < 0.1"

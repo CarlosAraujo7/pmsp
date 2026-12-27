@@ -1,0 +1,6 @@
+Entrada 327, 2026-12-26
+9489eda2bb84658b1165816f8bcaebda  pmsp/de_memory.py
+8469aaeed3a23b21b9f1afba4f5acdf4  tests/test_de_memory_entrada327.py
+a1112979b2d95609521b62213a7366a8  experiment/run_d_memory_entrada327.py
+d8066faf37c7099338d73ae40ff5ab21  analysis/eval_entrada327.py
+ed8bb369235a56138b0bf45de650235c  results/entrada327_predictions.csv
