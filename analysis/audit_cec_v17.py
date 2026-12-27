@@ -108,7 +108,7 @@ check("METHOD: drift value against simulation; growth holds with the simulated l
 check("METHOD: drift B* below the linear-grid upper bound", bool((D.B <= D.B_old).all()))
 W = csv("entrada310_table.csv")
 w = W[(W.truth == "both") & np.isclose(W.c, 0.25)].set_index("n").gap
-check("E310: bound fails when q acts on both operators in opposite directions", w[1600] > w[100] and held(310) == (3, 5), "the bound fails")
+check("E310: bound fails when q acts on both operators in opposite directions", w[1600] > w[100] and held(310) == (3, 5), "the bound of Proposition~2 fails")
 S = csv("entrada323b_diagnostic.csv").query("N == 500").set_index("cell").H_new
 s1, s30 = S[S.index.str.endswith("s1.5")], S[S.index.str.endswith("s30")]
 check("spread, corrected", f(s1.max(), 1) == "0.3" and (f(s30.min()), f(s30.max())) == ("1.05", "1.61"), "from at most $0.3$ points at $s=1.5$ to $1.05$--$1.61$ at $s=30$", detail=str((s1.max(), s30.min(), s30.max())))

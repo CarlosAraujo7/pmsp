@@ -7254,3 +7254,13 @@ Carlos aprovou o plano A, B, C com os cortes. `cec/cec2027_v17.tex`; o v16 fica 
 **329, laboratório.** Regra de limiar (joga o RLS_2 enquanto a probabilidade a posteriori de ele ser o melhor for ao menos 1/n) e Thompson, até n = 1600, nas células e sementes da 324. Quatro previsões.
 
 **Visto antes:** uma execução da 328 (f10, instância 20) para medir o tempo; na 329, X40 com 20 mil execuções e outras sementes (regra 88.83, Thompson 88.61, isto é, perdas de 1.90 e 2.12 níveis). Os valores do Thompson até n = 400 já estavam na Entrada 300.
+
+## 2026-12-27 — Passo B da décima revisão: Proposições 5, 6 e 7
+
+Provas em `cec/prova_regra_implicita_deriva_2026-12-27.md`, resumidas no v17. Escritas e conferidas só aqui, sem leitor externo.
+
+- **5:** nem o tempo nem o nível bastam sozinhos; os dois perdem Ω(n). A identificação implícita vale Θ(n) níveis (c < 1/2).
+- **6:** a regra de limiar (RLS_2 enquanto a probabilidade a posteriori de ele ser o melhor for ao menos 1/n) perde O(log n). A prova é da regra de limiar, NÃO do KG em bloco, que segue só com evidência numérica.
+- **7:** sob deriva, um aprendiz perde O(√(n log n)) e uma tabela de tempo e nível com K células perde Ω(n/K).
+- **O que não saiu:** a dicotomia para políticas (t, i) arbitrárias. Ela provavelmente é falsa no limite, porque a política pode usar os dígitos baixos do nível como memória (argumento heurístico). O texto diz que está em aberto, e que a cota não cobre políticas que mudam a cada nível.
+- **Correções na leitura final:** a legenda da Fig. 1c dizia "sobre a estratégia única", mas o eixo é sobre a escolha aleatória (erro que entrou no commit do passo A).
