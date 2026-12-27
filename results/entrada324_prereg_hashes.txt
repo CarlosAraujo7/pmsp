@@ -1,0 +1,6 @@
+Entrada 324, 2026-12-26
+bc5a30a060e6d735ad4949589fc7b05b  pmsp/lo_block.py
+97441ce641b16d272c3f29358f3165ae  tests/test_lo_block_entrada324.py
+3548e6f06bff8a44dab3802ef925b2c3  experiment/run_b_block_entrada324.py
+1a52949b2d533e5c71dab47c20b1a5df  analysis/eval_entrada324.py
+022c96f065784d5f89cd34416efef3b6  results/entrada324_predictions.csv

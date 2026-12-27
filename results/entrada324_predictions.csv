@@ -1,0 +1,8 @@
+id,prediction,rule
+P324-1,"At n=400 the block KG beats the KG","paired difference, 90% interval above 0"
+P324-2,"At n=400 the block KG captures most of the memory layer","capture >= 0.75"
+P324-3,"The loss of the KG against the oracle grows about linearly in n (levels)","loss(1600)/loss(800) >= 1.5"
+P324-4,"The loss of the block KG grows about logarithmically","loss(1600)/loss(400) <= 1.6"
+P324-5,"The block KG stays above the lower bound of the best (t,i) policy at n=800 and 1600","interval above 0 in both"
+P324-6,"GRG, which uses no model, stays below the best schedule for n <= 400","both tau, all five cells"
+P324-7,"Following the trajectory adds nothing to the block","BTKG - BKG < 0.1 points in all seven cells"

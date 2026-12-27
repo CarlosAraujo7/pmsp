@@ -7119,3 +7119,19 @@ Hashes conferidos. `analysis/eval_entrada323.py` rodou sem alteração.
 ## 2026-12-26 — Passo E fechado: deriva em n = 400
 
 Política na malha 1/3, 60.000 execuções: 2 trocas, valor 94.043 e simulação 94.030 ± 0.053; 8 trocas, 97.501 e 97.519 ± 0.037. Mesmo com o limite inferior simulado, a camada em n = 400 supera a de n = 100 nas duas doses. O crescimento com a deriva fica certificado (S é o melhor V(t,i) em 50 blocos nos dois tamanhos). Texto e auditoria do v16 atualizados.
+
+## 2026-12-26 — Entrada 324 (passo B): pré-registro dos aprendizes em bloco
+
+**Pergunta:** por que o KG, quase ótimo em n = 100, captura 0.26 da camada em n = 400?
+
+**Hipótese:** o KG avalia uma observação por vez. O valor marginal da informação não é côncavo (Frazier e Powell 2010), então ele abandona o RLS_2 cedo demais, com probabilidade que não some com n. Isso custa Ω(n) níveis. Um KG em bloco, que pergunta se alguma quantidade m de tentativas se paga, não deveria sofrer disso.
+
+**Aprendizes** (`pmsp/lo_block.py`): BKG (bloco no nível atual), BTKG (bloco somado ao longo da trajetória, M = 12), KG, Bayes-míope e GRG (sem modelo, tau = 2n e 0.4 n ln n). A regra do BKG foi conferida contra uma conta direta com scipy.
+
+**Visto antes do registro (piloto, sementes 7.100.000+, n = 100 e 200, c = 0.4):**
+- n = 100: KG 89.41, BKG 89.42, BTKG 89.41 a 89.43 (± 0.08).
+- n = 200: KG 90.32, BKG 90.46, BTKG 90.41 a 90.43 (± 0.12); B* = 90.44. O KG perde em q = 1.
+- GRG: tau = 2n foi o melhor de cinco nos dois tamanhos (82.4 e 83.3), abaixo de V(t).
+- Da Entrada 321 já se conheciam as perdas do KG até n = 800.
+
+**Bateria:** 5 células principais, n = 800 e n = 1600 (c = 0.4), sementes 950.000.000+. Sete previsões em `results/entrada324_predictions.csv`. S em n = 800 e 1600 é o limite inferior da Entrada 319.
