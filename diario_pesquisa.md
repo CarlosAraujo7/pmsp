@@ -7225,3 +7225,13 @@ Sem f7, a regra recupera em média 0.24, 0.39, 0.47 e 0.53 do teto. Regras da hi
 **Leitura.** Os limites superiores da Entrada 327 são da regra ajustada, não do valor da memória. O resultado torna improvável um valor grande (efeito de 0.3 década ou mais) em sete funções. Não exclui um pequeno, e nada diz sobre f7. Só há duas decisões por execução.
 
 **v16.** Parágrafo novo com o nulo, o controle reprovado e a sensibilidade; resumo e discussão ajustados. 8 páginas, auditoria 83/83. Contagem no registro: 122 de 142 (Entradas 300 a 327; a 325 não tinha previsões). O plano E, A, B, C, D da nona revisão está executado, menos a prova da camada Ω(n) sob deriva, que ficou aberta.
+
+## 2026-12-27 — Décima revisão cega (v16)
+
+- **Notas:** 64.0 de conteúdo, 58.25 geral, teto 77.25. Quatro "borderline". Mesmas condições da nona (60.75 / 56.25 / 76).
+- **Erro de atribuição nosso:** o KG em bloco tem antecedente direto, o KG(*) de Ryzhov, Frazier e Powell (2010). O v16 cita os autores só pela falha, não pelo remédio.
+- **Reanálise post hoc** (`analysis/rev10_paired_random.py`): pareadas por função, 24 das 27 configurações do DE em D = 20 são piores que a escolha aleatória (90% individual), 19 com intervalos simultâneos, nenhuma é melhor. O v16 dizia só que nenhuma tem média melhor.
+- **RQ3** (`analysis/rev10_rq3_state_only.py`): só com o estado, a sonda já obtém 0.41 dos 0.53 de ganho.
+- **Teto do bloco** (`analysis/rev10_block_cap.py`): 8n não muda nada até n = 6400, mas estraga a regra no limite.
+
+Conferência completa e plano A, B, C em `revisao_cega_cec_2026-12-27.md`, aguardando Carlos. O v16 não foi alterado.
