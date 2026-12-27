@@ -164,6 +164,8 @@ T22 = csv("entrada322_table.csv")
 check("E322: 480 rows, no duplicates", len(C22) == 480 and not C22.duplicated(["delta", "fun", "inst", "seed_i"]).any())
 from analysis.audit_cec_v16_e322 import run as run322  # noqa: E402  (escrito depois do resultado)
 run322(check, f, T22, held(322), Q)
+from analysis.audit_cec_v16_e326 import run as run326  # noqa: E402
+run326(check, f, R)
 
 # ---------------------------------------------------------------- RQ3 e controle de parametros (conferidos nas tabelas geradas antes)
 tp, td = (ROOT / "cec/tab_probe_v12.tex").read_text(encoding="utf-8"), (ROOT / "cec/tab_de_pc.tex").read_text(encoding="utf-8")
