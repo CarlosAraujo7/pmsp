@@ -7264,3 +7264,21 @@ Provas em `cec/prova_regra_implicita_deriva_2026-12-27.md`, resumidas no v17. Es
 - **7:** sob deriva, um aprendiz perde O(√(n log n)) e uma tabela de tempo e nível com K células perde Ω(n/K).
 - **O que não saiu:** a dicotomia para políticas (t, i) arbitrárias. Ela provavelmente é falsa no limite, porque a política pode usar os dígitos baixos do nível como memória (argumento heurístico). O texto diz que está em aberto, e que a cota não cobre políticas que mudam a cada nível.
 - **Correções na leitura final:** a legenda da Fig. 1c dizia "sobre a estratégia única", mas o eixo é sobre a escolha aleatória (erro que entrou no commit do passo A).
+
+## 2026-12-27 — Entradas 328 e 329: resultados (passo C concluído, conteúdo do v17 congelado)
+
+Hashes conferidos depois das execuções. 9 de 9 previsões (328: 5 de 5; 329: 4 de 4); total das Entradas 300 a 329: 131 de 151.
+
+**328, DE com rodízio das cinco estratégias no primeiro terço.**
+- Histórico sobre o estado: de -0.024 a +0.009 década; todos os limites superiores abaixo de 0.1. Função oculta: +0.033 ± 0.008, detectável e abaixo da margem.
+- Controle plantado registrado (0.3): detectado em 3 de 3 sorteios em 7 funções e 2 de 3 na f13.
+- Valor líquido de explorar: -0.79 em média, pior em 6 funções e melhor em 2 (f6 +1.93, f11 +0.50).
+
+**Ressalvas (post hoc, todas no artigo).**
+- A melhor das 25 continuações em retrospecto, sorte incluída, vale só de 0.07 a 0.44 década, e menos que a margem em f7 e f12. Nessas duas a previsão não podia falhar por esse lado.
+- A média de -0.79 é quase toda da f7 (-5.84); sem ela, cerca de -0.07. P328-4 é portanto uma confirmação fraca.
+- Em f6 e f11 o ganho é do próprio rodízio: a melhor continuação fixa ganha o mesmo.
+
+**329, laboratório (c = 0.4, n = 100 a 1600), perda em níveis.** Limiar 2.07, 2.30, 2.40, 2.87, 3.13; Thompson 2.25, 3.01, 3.77, 4.82, 4.23; KG em n = 1600: 10.35. Em n = 1600 as meias-larguras são de 0.8, então a queda do Thompson não quer dizer nada.
+
+**v17:** novo parágrafo do DE, resumo, Fig. 1b, auditoria 75/75, 8 páginas. Plano da décima revisão concluído. A partir daqui, só polimento.

@@ -155,7 +155,7 @@ T22 = csv("entrada322_table.csv")
 check("E322: 480 rows, no duplicates", len(C22) == 480 and not C22.duplicated(["delta", "fun", "inst", "seed_i"]).any())
 from analysis.audit_cec_v17_de import run as run17  # noqa: E402
 run17(check, f, R, T22, ROOT)
-from analysis.audit_cec_v16_e327 import run as run327  # noqa: E402
+from analysis.audit_cec_v17_e328 import run as run327  # noqa: E402
 run327(check, f, R)
 
 # ---------------------------------------------------------------- RQ3 e controle de parametros (conferidos nas tabelas geradas antes)
@@ -176,7 +176,7 @@ check("anonymous PDF: no identifying strings, also in the metadata", not re.sear
 check("anonymous PDF: no diary references and no unresolved marks", not re.search(r"Entr(y|ies) \d{3}|\?\?|\[\?\]", txt))
 log = (ROOT / "cec/cec2027_v17_anon.log").read_text(encoding="utf-8", errors="ignore")
 check("no undefined citation or reference", not re.search(r"(Citation|Reference) .* undefined", log))
-h = np.array([held(e) for e in range(300, 328) if e != 325]).sum(axis=0)
-print(f"registered predictions, Entries 300-327 (log only, not in the text): {h[0]} of {h[1]}")
+h = np.array([held(e) for e in range(300, 330) if e != 325]).sum(axis=0)
+print(f"registered predictions, Entries 300-329 (log only, not in the text): {h[0]} of {h[1]}")
 print(f"\n{sum(ok)}/{len(ok)} checks OK")
 sys.exit(0 if all(ok) else 1)

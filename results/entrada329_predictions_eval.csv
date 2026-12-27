@@ -1,0 +1,5 @@
+id,observed,held
+P329-1,threshold rule from n=800 to 1600: 2.87 -> 3.13 levels,True
+P329-2,"n=1600: threshold rule 3.13 +- 0.80, KG 10.35",True
+P329-3,n=400: threshold rule 2.40 behind block KG 1.89,True
+P329-4,Thompson from n=400 to 1600: ratio 1.12 (linear would be 4),True

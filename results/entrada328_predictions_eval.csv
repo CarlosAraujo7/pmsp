@@ -1,0 +1,6 @@
+id,observed,held
+P328-1,planted memory (0.3 decades) detected in at least 2 of 3 draws: 8 of 8 functions,True
+P328-2,functions where the memory layer is below the margin: 8 of 8,True
+P328-3,mean memory layer over the 8 functions: -0.001,True
+P328-4,net value of exploring in the first third: -0.791,True
+P328-5,hidden function: memory +0.033 +- 0.008,True

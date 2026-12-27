@@ -50,8 +50,10 @@ b.plot(g.index, g, color=INK, lw=1.0, marker="o", ms=2.5, label="bound for $V(t,
 for arm, name, colr, mk in (("myopic", "Bayes-myopic", ORANGE, "P"), ("kg", "KG", PINK, "*"), ("bkg", "block KG", AQUA, "x")):
     k = K.loc[arm].loc[["X40", "XN200", "X400", "X800", "X1600"]]
     b.errorbar(k.n, k.loss_levels, yerr=k.loss_hw, color=colr, lw=1.0, marker=mk, ms=4, elinewidth=0.6, label=name)
-k = T.loc[["X40", "XN200", "X400"]]
-b.plot([100, 200, 400], (E.O[k.index] - k.thompson_ideal) * np.array([1, 2, 4]), color=BLUE, lw=1.0, marker="v", ms=3, label="Thompson")
+H = pd.read_csv(R / "entrada329_threshold.csv").set_index(["arm", "cell"])
+for arm, name, colr, mk in (("thompson", "Thompson", BLUE, "v"), ("tr", "threshold rule", INK, "d")):
+    k = H.loc[arm].loc[["X40", "XN200", "X400", "X800", "X1600"]]
+    b.errorbar(k.n, k.loss_levels, yerr=k.loss_hw, color=colr, lw=0.9, ls="--" if arm == "tr" else "-", marker=mk, ms=3, mfc="white" if arm == "tr" else colr, elinewidth=0.6, label=name)
 b.set_xscale("log")
 b.set_xticks([100, 200, 400, 800, 1600, 3200])
 b.set_xticklabels(["100", "200", "400", "800", "1600", "3200"], fontsize=5.8)
