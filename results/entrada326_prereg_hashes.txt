@@ -1,0 +1,6 @@
+Entrada 326, 2026-12-26
+50ff7d8091f9c1f6c18886dbfbbf4642  pmsp/de_planted_phase.py
+60ac770415574c06331a894b9ecf0c91  tests/test_de_planted_phase_entrada326.py
+841666d1d6896218efbd78bf532efff5  experiment/run_d_phase_entrada326.py
+7339b6d9669ca92ec11af8a96f9ed65f  analysis/eval_entrada326.py
+16f28f57cd09a21dadc247f40b9cd405  results/entrada326_predictions.csv

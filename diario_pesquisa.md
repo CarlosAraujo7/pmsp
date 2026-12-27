@@ -7163,3 +7163,12 @@ Texto completo em `cec/prova_limites_inferiores_2026-12-26.md`, testes em `tests
 - Provas sem leitura externa.
 
 O v16 (8 páginas, a última quase vazia) traz as duas entradas. Auditoria 73/73. O limite que eu mesmo pus para o resumo na auditoria passou de 270 para 272 palavras.
+
+## 2026-12-26 — Entrada 326 (passo D, primeira parte): pré-registro do efeito plantado que muda com a fase
+
+**Pergunta:** o controle da Entrada 322 usa um efeito constante e grande. Os aprendizes ainda o detectam quando a cópia boa muda a cada terço da execução, e com doses menores?
+
+- **Desenho:** D = 20, T = 600, cinco cópias de rand/1/bin. A cópia boa muda nas gerações 200 e 400. Doses 0.25, 0.5, 0.75 e 0.9. O desenho constante ganha as doses 0.25 e 0.75; 0.5 e 0.9 vêm da Entrada 322, com as mesmas sementes.
+- **Aprendizes:** os sete do hospedeiro, crédito de sucesso. No desenho por fase, também seg_eps, seg_ucb e um explore-then-commit reiniciado em cada corte. Os três conhecem os cortes, então não são comparáveis aos sete em informação.
+- **Piloto:** só tempo de execução (0.25 a 0.34 s por execução). Nenhum resultado do desenho por fase foi visto, fora os testes (f1, instância 1, onde o reiniciado acerta mais a cópia boa que o ETC).
+- **Previsões:** cinco, em `results/entrada326_predictions.csv`.

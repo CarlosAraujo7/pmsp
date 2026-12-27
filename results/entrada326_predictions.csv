@@ -1,0 +1,6 @@
+id,prediction,rule
+P326-1,"A committing learner loses most of its efficiency when the good copy changes with the phase","ETC efficiency at delta 0.9: phase <= half of constant"
+P326-2,"The best of the seven learners is less efficient under the phase design at every dose","best efficiency phase < constant at the four doses"
+P326-3,"Restarting the exploration at the cuts repairs part of it","restarted ETC beats ETC, 90% interval above 0, phase, delta 0.9"
+P326-4,"At the weakest dose with phases the learners do not detect the effect","at most 1 of 7 beyond the margin"
+P326-5,"Detection grows with the dose","number of learners beyond the margin nondecreasing in the dose, both designs"
