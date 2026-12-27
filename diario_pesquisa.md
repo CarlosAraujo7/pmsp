@@ -7198,3 +7198,30 @@ Hashes conferidos. Ganho sobre a escolha aleatória, crédito de sucesso, 24 fun
 - **Oito funções juntas,** com a função oculta: mesma comparação.
 - **Visto antes:** duas execuções na instância 20, só para medir o tempo, os testes (f10, instância 101, com segmentos de 50 gerações) e a avaliação em ruído sintético. Reduzi de 500 para 300 instâncias pelo tempo.
 - **Limites do desenho:** só duas decisões por execução, e nenhuma exploração no primeiro terço. O resultado vale para essa classe de regras, não para o valor da memória em geral.
+
+## 2026-12-27 — Entrada 327: resultados, 5 de 6, com o controle REPROVADO
+
+Hashes conferidos. 2400 execuções bifurcadas, 1 processo, 2h24.
+
+- **P327-1, 2, 3 valeram.** Por função, a história acrescenta de -0.030 a +0.030 década ao estado (média -0.003; limite superior de 90% abaixo de 0.1 nas oito). O estado não passa da margem sobre a melhor continuação fixa em nenhuma.
+- **P327-5 e 6 valeram.** Com a função oculta, o estado ganha 0.965 ± 0.049 e a história acrescenta 0.010 ± 0.019. É provável que o estado revele a função; isso não foi testado.
+- **P327-4 FALHOU.** Memória plantada detectada em 2 de 8, com 0.30 do teto recuperado.
+
+**Defeito do meu controle.** Somei ±0.3 às duas melhores ações sem olhar a distância entre elas. Onde ela é grande, o bit não muda a decisão: em f7, f13 e f14 o teto, com o bit exato, foi zero.
+
+## 2026-12-27 — Entrada 327b (POST HOC): sensibilidade do estimador
+
+`analysis/lo_sens_entrada327b.py`. As duas melhores ações são igualadas em média antes de receber o bit. A leitura erra o bit em 16% das execuções. Três sorteios, quatro doses, só regras ridge.
+
+| dose | sorteios detectados: f2, f6, f7, f10, f11, f12, f13, f14 (de 3) |
+|---|---|
+| 0.1 | 1, 0, 0, 0, 3, 0, 1, 0 |
+| 0.2 | 1, 0, 0, 3, 3, 1, 3, 3 |
+| 0.3 | 2, 2, 0, 3, 3, 3, 3, 3 |
+| 0.5 | 3, 3, 0, 3, 3, 3, 3, 3 |
+
+Sem f7, a regra recupera em média 0.24, 0.39, 0.47 e 0.53 do teto. Regras da história sem a escolha interna do modelo também não ganham da continuação fixa além da margem.
+
+**Leitura.** Os limites superiores da Entrada 327 são da regra ajustada, não do valor da memória. O resultado torna improvável um valor grande (efeito de 0.3 década ou mais) em sete funções. Não exclui um pequeno, e nada diz sobre f7. Só há duas decisões por execução.
+
+**v16.** Parágrafo novo com o nulo, o controle reprovado e a sensibilidade; resumo e discussão ajustados. 8 páginas, auditoria 83/83. Contagem no registro: 122 de 142 (Entradas 300 a 327; a 325 não tinha previsões). O plano E, A, B, C, D da nona revisão está executado, menos a prova da camada Ω(n) sob deriva, que ficou aberta.

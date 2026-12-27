@@ -1,0 +1,7 @@
+id,observed,held
+P327-1,functions where the memory layer is below the margin (upper 90% limit < 0.1): 8 of 8,True
+P327-2,mean memory layer over the 8 functions: -0.003,True
+P327-3,functions where the state rule beats the schedule beyond the margin: 0 of 8,True
+P327-4,"planted memory: detected in 2 of 8, share recovered 0.30",False
+P327-5,hidden function: state over the pooled schedule +0.965 +- 0.049,True
+P327-6,hidden function: memory +0.010 +- 0.019,True

@@ -10,7 +10,7 @@ def run(check, f, T, held, Q):
     arms = [f"{m}|{c}" for m in HOST for c in CR]
     win = {d: [a for a in arms if X[d].gain[a] > 0.1 and X[d].gain[a] - X[d].hw[a] > 0] for d in X}
     n_win = {d: sum(a.endswith("|success") for a in win[d]) for d in X}
-    check("E322: six and four of seven with the success credit", (n_win[0.9], n_win[0.5]) == (6, 4), "six of the seven learners gain beyond the margin at the strong dose", "and four at the weak dose", "six of seven learners find it at a strong dose and four at a weak one")
+    check("E322: six and four of seven with the success credit", (n_win[0.9], n_win[0.5]) == (6, 4), "six of the seven learners gain beyond the margin at the strong dose", "and four at the weak dose", "Six of seven learners find a strong planted effect")
     eff = {d: X[d].efficiency[[f"{m}|success" for m in HOST]] for d in X}
     check("E322: oracle, best and median", (f(X[0.9].gain["oracle|success"]), f(X[0.5].gain["oracle|success"])) == ("1.54", "0.78") and all(eff[d].idxmax() == "etc|success" for d in X)
           and [f(eff[0.9].max()), f(eff[0.5].max()), f(eff[0.9].median()), f(eff[0.5].median())] == ["0.87", "0.84", "0.46", "0.16"],

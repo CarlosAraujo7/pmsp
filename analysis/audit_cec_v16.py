@@ -166,6 +166,8 @@ from analysis.audit_cec_v16_e322 import run as run322  # noqa: E402  (escrito de
 run322(check, f, T22, held(322), Q)
 from analysis.audit_cec_v16_e326 import run as run326  # noqa: E402
 run326(check, f, R)
+from analysis.audit_cec_v16_e327 import run as run327  # noqa: E402
+run327(check, f, R)
 
 # ---------------------------------------------------------------- RQ3 e controle de parametros (conferidos nas tabelas geradas antes)
 tp, td = (ROOT / "cec/tab_probe_v12.tex").read_text(encoding="utf-8"), (ROOT / "cec/tab_de_pc.tex").read_text(encoding="utf-8")
@@ -188,7 +190,7 @@ check("anonymous PDF: no identifying strings, also in the metadata", not re.sear
 check("anonymous PDF: no diary references and no unresolved marks", not re.search(r"Entr(y|ies) \d{3}|\?\?|\[\?\]", txt))
 log = (ROOT / "cec/cec2027_v16_anon.log").read_text(encoding="utf-8", errors="ignore")
 check("no undefined citation or reference", not re.search(r"(Citation|Reference) .* undefined", log))
-h = np.array([held(e) for e in range(300, 325)]).sum(axis=0)
-print(f"registered predictions, Entries 300-324 (log only, not in the text): {h[0]} of {h[1]}")
+h = np.array([held(e) for e in range(300, 328) if e != 325]).sum(axis=0)
+print(f"registered predictions, Entries 300-327 (log only, not in the text): {h[0]} of {h[1]}")
 print(f"\n{sum(ok)}/{len(ok)} checks OK")
 sys.exit(0 if all(ok) else 1)
