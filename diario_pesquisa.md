@@ -7115,3 +7115,7 @@ Hashes conferidos. `analysis/eval_entrada323.py` rodou sem alteração.
 - **Cortes:** tabelas de controle de parâmetros e da sondagem, escalonamento, roteamento e as contagens "x de y".
 - **Auditoria:** passa a conferir também o método (B* entre V(t,i) e o limite superior, malha, simulação).
 - **Pendente:** simulação da deriva em n = 400 na malha 1/3; o texto diz que o crescimento com 2 trocas não está certificado.
+
+## 2026-12-26 — Passo E fechado: deriva em n = 400
+
+Política na malha 1/3, 60.000 execuções: 2 trocas, valor 94.043 e simulação 94.030 ± 0.053; 8 trocas, 97.501 e 97.519 ± 0.037. Mesmo com o limite inferior simulado, a camada em n = 400 supera a de n = 100 nas duas doses. O crescimento com a deriva fica certificado (S é o melhor V(t,i) em 50 blocos nos dois tamanhos). Texto e auditoria do v16 atualizados.

@@ -93,8 +93,9 @@ D = csv("entrada323_drift.csv").set_index(["lam", "n"])
 s50 = E.B - F.ti
 check("drift, corrected", [f(D.layer[(a, n)]) for a in (2.0, 8.0) for n in (100, 400)] == ["1.77", "2.02", "1.27", "1.84"] and (f(s50["X40"]), f(s50["X400"])) == ("0.81", "0.46"), "grows from $1.77$ to $2.02$ and from $1.27$ to $1.84$ points for $n=100\\to400$, whereas without drift it falls from $0.81$ to $0.46$", detail=str(s50.round(3).tolist()))
 DM = csv("entrada323b_drift_mesh.csv")
-g1, g4 = DM[DM.h == 0.125], D.xs(400, level="n")
-check("METHOD: drift value against simulation", (g1.value - g1.sim).abs().max() < 0.01 and (f((g4.B - g4.sim).min()), f((g4.B - g4.sim).max())) == ("0.10", "0.15"), "within $0.01$ points at $n=100$; at $n=400$, on a coarser mesh, it is $0.10$ to $0.15$ lower", detail=str((g4.B - g4.sim).tolist()))
+g1 = DM.sort_values("h").groupby(["n", "lam"]).first()
+low = g1.sim - g1.sim_hw - D.S.swaplevel()[g1.index]                       # limite inferior simulado da camada
+check("METHOD: drift value against simulation; growth holds with the simulated lower bound", len(g1) == 4 and (g1.value - g1.sim).abs().max() < 0.02 and all(low[(400, a)] > D.layer[(a, 100)] for a in (2.0, 8.0)), "within $0.02$ points at $n=100$ and $400$", detail=str(low.round(3).to_dict()))
 check("METHOD: drift B* below the linear-grid upper bound", bool((D.B <= D.B_old).all()))
 W = csv("entrada310_table.csv")
 w = W[(W.truth == "both") & np.isclose(W.c, 0.25)].set_index("n").gap
