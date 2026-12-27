@@ -1,0 +1,9 @@
+Entrada 328, 2026-12-27
+9489eda2bb84658b1165816f8bcaebda  pmsp/de_memory.py
+a6153b5ada9889fcee771d4f9eeb6ca0  pmsp/de_memory_active.py
+97697f1268cbc44f4c12649122cd5817  experiment/run_c_active_entrada328.py
+d8066faf37c7099338d73ae40ff5ab21  analysis/eval_entrada327.py
+9d949497d4920fb07eea7cb7a46a371a  analysis/lo_sens_entrada327b.py
+60204f549f5b52f5330803eaea745420  analysis/eval_entrada328.py
+3f27bff08c02a99f2411a2cbb4918254  tests/test_step_c_entradas328_329.py
+cc3c79c4f3f15a6e3b15043122de2fb2  results/entrada328_predictions.csv

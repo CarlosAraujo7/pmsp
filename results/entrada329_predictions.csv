@@ -1,0 +1,5 @@
+id,prediction,rule
+P329-1,"The loss of the threshold rule grows slowly","loss(1600) - hw <= loss(800) + 1 level"
+P329-2,"The threshold rule beats KG at n = 1600","intervals do not overlap"
+P329-3,"The threshold rule is more conservative than block KG at n = 400","larger loss"
+P329-4,"Thompson loses less than linearly","loss(1600)/loss(400) < 2.5"

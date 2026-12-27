@@ -7246,3 +7246,11 @@ Carlos aprovou o plano A, B, C com os cortes. `cec/cec2027_v17.tex`; o v16 fica 
 - **Cortado:** D = 10, controle de parâmetros, RQ3, modelo mal especificado, contagens por crédito no controle plantado. Os números seguem no v16 e aqui.
 - **Proposição 4:** a lacuna apontada por R1 e R4 não existe na prova escrita: no evento usado, o aprendiz faz no máximo Kn tentativas, todas falhas, pare quando parar. O texto agora diz isso.
 - 8 páginas, mais de uma livre. Auditoria nova `analysis/audit_cec_v17.py`: 68/68.
+
+## 2026-12-27 — Entradas 328 e 329 (passo C da décima revisão): pré-registro
+
+**328, memória ativa no DE.** Repete a 327 (mesmas 8 funções, 300 instâncias e sementes) com um primeiro terço em rodízio das cinco estratégias. O histórico passa a ter o sucesso e a melhora por estratégia. O controle plantado é o corrigido da 327b, agora registrado, com dose 0.3. Também mede o valor líquido de explorar. Cinco previsões.
+
+**329, laboratório.** Regra de limiar (joga o RLS_2 enquanto a probabilidade a posteriori de ele ser o melhor for ao menos 1/n) e Thompson, até n = 1600, nas células e sementes da 324. Quatro previsões.
+
+**Visto antes:** uma execução da 328 (f10, instância 20) para medir o tempo; na 329, X40 com 20 mil execuções e outras sementes (regra 88.83, Thompson 88.61, isto é, perdas de 1.90 e 2.12 níveis). Os valores do Thompson até n = 400 já estavam na Entrada 300.

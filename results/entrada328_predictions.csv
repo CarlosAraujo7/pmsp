@@ -1,0 +1,6 @@
+id,prediction,rule
+P328-1,"The estimator finds planted memory of 0.3 decades","at least 6 of 8 functions, in at least 2 of 3 draws"
+P328-2,"Even after trying all strategies the history adds less than the margin to the state in most functions","upper 90% limit < 0.1 in at least 5 of 8"
+P328-3,"The mean memory layer is below the margin","mean < 0.1"
+P328-4,"Exploring in the first third costs more than its information returns","mean net value < 0"
+P328-5,"With the function hidden the history adds less than the margin","upper 90% limit < 0.1"
