@@ -15,6 +15,8 @@ import pandas as pd
 
 from analysis.make_tables_cec_v16 import ladder
 
+plt.rcParams["pdf.fonttype"] = 42      # TrueType: o PDF eXpress da IEEE recusa Type 3
+
 ROOT = Path(__file__).resolve().parent.parent
 R = ROOT / "results"
 plt.rcParams.update({"font.size": 6.5, "axes.linewidth": 0.5, "xtick.major.width": 0.5, "ytick.major.width": 0.5, "font.family": "serif", "mathtext.fontset": "dejavuserif"})

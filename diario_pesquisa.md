@@ -7282,3 +7282,12 @@ Hashes conferidos depois das execuções. 9 de 9 previsões (328: 5 de 5; 329: 4
 **329, laboratório (c = 0.4, n = 100 a 1600), perda em níveis.** Limiar 2.07, 2.30, 2.40, 2.87, 3.13; Thompson 2.25, 3.01, 3.77, 4.82, 4.23; KG em n = 1600: 10.35. Em n = 1600 as meias-larguras são de 0.8, então a queda do Thompson não quer dizer nada.
 
 **v17:** novo parágrafo do DE, resumo, Fig. 1b, auditoria 75/75, 8 páginas. Plano da décima revisão concluído. A partir daqui, só polimento.
+
+## 2027-01-01 — Polimento do v17 (conteúdo congelado)
+
+Releitura completa do texto e das provas das Proposições 5 a 7; nenhum erro achado nas provas (leitura só minha). Nenhum resultado novo.
+
+- **Condições:** orçamento curto explícito no resumo e nas contribuições; λ constante e valores possíveis de q conhecidos na Proposição 7.
+- **Texto:** discussão alinhada com as Proposições 6 e 7; referente corrigido na frase sobre a camada em níveis; legenda da Fig. 1b avisa que o Bayes-míope sai do quadro (29.8 níveis em n = 1600).
+- **Formato:** a Fig. 1 tinha fontes Type 3, que o PDF eXpress da IEEE costuma recusar; agora TrueType, com checagem nova na auditoria. O PDF está em A4; conferir o tamanho exigido quando sair o modelo do CEC.
+- 8 páginas, auditoria 76/76.

@@ -174,6 +174,8 @@ check("anonymous PDF has at most 8 pages", len(rd.pages) <= 8, detail=str(len(rd
 check("anonymous PDF is newer than the source", pdf.stat().st_mtime >= (ROOT / "cec/cec2027_v17.tex").stat().st_mtime)
 check("anonymous PDF: no identifying strings, also in the metadata", not re.search(r"Ara.jo|carlos|uece|vinic", txt + str(rd.metadata), flags=re.I))
 check("anonymous PDF: no diary references and no unresolved marks", not re.search(r"Entr(y|ies) \d{3}|\?\?|\[\?\]", txt))
+fonts = subprocess.run(["pdffonts", str(pdf)], capture_output=True, text=True).stdout.splitlines()[2:]
+check("anonymous PDF: all fonts embedded, none of Type 3", len(fonts) > 5 and not any("Type 3" in x for x in fonts) and all(x.split()[-5] == "yes" for x in fonts))
 log = (ROOT / "cec/cec2027_v17_anon.log").read_text(encoding="utf-8", errors="ignore")
 check("no undefined citation or reference", not re.search(r"(Citation|Reference) .* undefined", log))
 h = np.array([held(e) for e in range(300, 330) if e != 325]).sum(axis=0)

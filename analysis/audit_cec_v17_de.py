@@ -10,7 +10,7 @@ def run(check, f, R, T, ROOT):
     b = X.gain.idxmax()
     n1, n19 = int((X.gain + X.hw < 0).sum()), int((X.gain + X.hw_sim < 0).sum())
     check("paired: none beats random; 24 and 19 worse", len(X) == 27 and X.gain.max() < 0 and (n1, n19) == (24, 19) and (f(-X.gain[b]), f(X.hw[b])) == ("0.06", "0.17"),
-          "none of the $27$ configurations beats random choice", "The best is $0.06\\pm0.17$ decades behind; $24$ are worse with individual $90\\%$ intervals and $19$ with simultaneous ones (post hoc)", "none of $27$ online learner configurations beats random choice and $19$ are worse, with simultaneous intervals")
+          "none of the $27$ configurations beats random choice", "The best is $0.06\\pm0.17$ decades behind; $24$ are worse with individual $90\\%$ intervals and $19$ with simultaneous ones (post hoc)", "none of $27$ learner configurations beats random choice and $19$ are worse, with simultaneous intervals")
     P = {d: T[T.delta == d].set_index("arm") for d in (0.9, 0.5)}
     win = {d: sum(P[d].gain[f"{m}|success"] > 0.1 and P[d].gain[f"{m}|success"] > P[d].hw[f"{m}|success"] for m in HOST) for d in P}
     ef = {d: P[d].efficiency[[f"{m}|success" for m in HOST]] for d in P}
