@@ -1,0 +1,402 @@
+%% Self-contained proofs of Propositions 1-7 of cec/cec2027_v17.tex, for an external reader (2027-01-01).
+%% Build: bash cec/build_proofs_v17.sh        (named)   |   bash cec/build_proofs_v17.sh anon   (anonymous)
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{framed}
+\usepackage[hidelinks]{hyperref}
+\newif\ifanon \anonfalse
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem*{conditions}{Conditions}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\renewcommand{\thelemma}{\Alph{lemma}}
+\newcommand{\E}{\mathrm{E}}
+\renewcommand{\Pr}{\mathrm{P}}
+\newcommand{\Vti}{V(t,i)}
+\newcommand{\eps}{\varepsilon}
+\newenvironment{delicate}{\begin{leftbar}\noindent\textbf{Delicate point.}\ }{\end{leftbar}}
+
+\title{Complete proofs for ``When Does an Operator Selector Need Memory?''}
+\ifanon\author{Anonymous Authors}\else\author{Carlos Vinicio Dantas Ara\'ujo}\fi
+\date{Companion to draft v17, 1 January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent This note proves the seven propositions of the paper in full and in one notation. It can be read without the paper. \textbf{Status: these proofs have not yet been checked by an external reader.} Section~\ref{sec:guide} tells a reader where an error would be most likely and most harmful. The statements are those of the paper; some arguments are organised differently here (one coupling and one concentration lemma serve all of them).
+\end{abstract}
+
+\section{Guide for the reader}
+\label{sec:guide}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.6cm}p{6.1cm}p{3.3cm}p{4.6cm}@{}}
+\toprule
+& Statement & Main tool & Check first\\
+\midrule
+1 & With $q$ known, the greedy operator is optimal & coupling (Lemma~\ref{lem:mono}) & monotonicity of the kernel\\
+2 & $O-\Vti=O(\log n)$ & concentration, separated trajectories & separation from time $n\ln n$ on (Lemma~\ref{lem:sep})\\
+3 & $O-B^*=\Omega(\log n)$ & change of measure & the likelihood bound holds on \emph{every} path of $F$\\
+4 & KG and Bayes-myopic lose $\Omega(n)$ & constant probability of giving up & giving up is final\\
+5 & Time alone and level alone lose $\Omega(n)$ & the two qualities ask for opposite actions & part (b), the level policy\\
+6 & The threshold rule loses $O(\log n)$ & Ville, Bhattacharyya & the number of wrong trials\\
+7 & Drift: a learner loses $O(\sqrt{n\log n})$, a table with $K$ cells $\Omega(n/K)$ & overlap of histories & part (ii), steps 2 to 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+If time is short, we suggest Lemma~\ref{lem:mono}, Lemma~\ref{lem:sep}, Proposition~\ref{prop:threshold} and Proposition~\ref{prop:drift}(ii), in this order. Passages marked \emph{delicate point} are those where we think an objection is most likely.
+
+\section{Setting}
+\paragraph{Process.} The level $X_t\in\{0,\dots,n\}$ is the number of leading ones. At every step a policy chooses RLS$_1$ or RLS$_2$. At a level $i<n$ they improve with probability
+\[
+p_1=\frac1n,\qquad p_q(i)=\frac{2q}{n}\cdot\frac{n-i-1}{n-1},
+\]
+where $q>0$ is the hidden \emph{quality}. After an improvement the level becomes $\min(n,i+1+G)$ with $\Pr(G\ge g)=2^{-g}$, whatever the operator and the past; otherwise it does not change. Level $n$ is absorbing. The initial level is $\min(n,G)$. The budget is $T=cn^2$ with $c>0$ constant.
+
+\paragraph{Prior.} $q$ is drawn once per run from a prior $\pi$ on a finite set $Q$ of positive values. Neither $c$, $Q$ nor $\pi$ depends on $n$. Write $q_{\max}=\max Q$ and $\bar q=\max(1,2q_{\max})$, so every improvement probability is at most $\bar q/n$. We take $n\ge 2q_{\max}+1$. All constants below, including those in $O$, $\Omega$ and $o$, depend only on $c$, $Q$ and $\pi$ (and, in Proposition~\ref{prop:drift}, on $\lambda$), never on the policy.
+
+\paragraph{Notation.} $r_q(i)=\max(p_1,p_q(i))$ for $i<n$, and $r_q(n)=0$. The mean jump from level $i<n$ is
+\[
+J(i)=\E\min(n-i,1+G)=2-2^{-(n-i-1)}\in[1,2],
+\]
+and $g_q(i)=r_q(i)J(i)$ is the expected progress of a greedy step. The \emph{oracle} of $q$ plays an operator with probability $r_q(i)$ of improving. RLS$_2$ is strictly better for $q$ at $i$ if and only if $2q\frac{n-i-1}{n-1}>1$; in particular never if $2q\le1$.
+
+\paragraph{Values.} All values are expected final levels, averaged over the prior: $V(t)$, $V(i)$ and $\Vti$ are the suprema over (randomised) policies of the time, of the level and of both; $B^*$ is the supremum over all policies, which may use the whole history; $O$ is the value of the oracle that knows $q$. Clearly $\max\{V(t),V(i)\}\le\Vti\le B^*\le O$. The \emph{loss} of a policy is its distance to $O$, in levels.
+
+\begin{conditions}
+Propositions 3, 4, 5 and 7(ii) also assume
+\begin{itemize}\itemsep0pt
+\item[(H1)] $\pi$ gives positive probability to some $q_0<1/2$ and some $q_1>1/2$;
+\item[(H2)] $c<1/2$ (the budget is short: RLS$_1$ alone does not finish).
+\end{itemize}
+\end{conditions}
+
+\section{Three lemmas}
+
+\begin{lemma}[ordering and the cost of an error]\label{lem:mono}
+Let the quality follow any path $(q_t)$ that does not depend on the actions (constant, or changing with time). Let $Y$ follow the oracle that knows the current $q_t$, and let $X$ follow any policy, randomised and with memory, in the same run conditions, with $X_0\le Y_0$.
+\begin{enumerate}\itemsep0pt
+\item[(a)] The two can be coupled so that $X_t\le Y_t$ for all $t$.
+\item[(b)] If $X$ also follows the oracle from some time on, $\E[Y_t-X_t]$ does not increase from that time on.
+\item[(c)] If $X_0=Y_0$, and $p_{a_t}$ is the probability of improving of the action of $X$ at $t$, then
+\[\E[Y_T-X_T]\le 2\,\E\sum_{t<T}\bigl(r_{q_t}(X_t)-p_{a_t}(X_t)\bigr).\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $K_\rho(i,\cdot)$ be the law of the next level from $i$ when the probability of improving is $\rho$. For fixed $i$ it is stochastically increasing in $\rho$, since an improvement only raises the level and the jump has the same law. We show that $K_{r_q(i)}(i,\cdot)$ is stochastically smaller than $K_{r_q(i+1)}(i+1,\cdot)$. If $i+1=n$ this is clear. Otherwise let $i+2\le k\le n$; for $k\le i+1$ the second probability is $1$. We have
+\[
+\Pr(\text{next}\ge k\mid i)=r_q(i)2^{-(k-i-1)},\qquad \Pr(\text{next}\ge k\mid i+1)=r_q(i+1)2^{-(k-i-2)},
+\]
+so we need $r_q(i)\le2r_q(i+1)$. This holds because $r_q(i)-r_q(i+1)\le\frac{2q}{n(n-1)}\le\frac1n\le r_q(i+1)$ for $n\ge2q+1$. Hence, for $x\le y$ and $\rho\le r_q(x)$, $K_\rho(x,\cdot)\preceq K_{r_q(x)}(x,\cdot)\preceq K_{r_q(y)}(y,\cdot)$. Given the past up to $t$, the policy of $X$ induces a probability $\rho\le r_{q_t}(X_t)$, so an ordered coupling can be extended by one step.
+
+(b), (c) $r_q$ and $J$ are nonincreasing and nonnegative, hence so is $g_q$ (also at $n$, where it is $0$). By (a),
+\begin{align*}
+\E[Y_{t+1}-X_{t+1}]-\E[Y_t-X_t]&=\E\bigl[g_{q_t}(Y_t)-p_{a_t}(X_t)J(X_t)\bigr]\\
+&=\E\bigl[g_{q_t}(Y_t)-g_{q_t}(X_t)\bigr]+\E\bigl[(r_{q_t}(X_t)-p_{a_t}(X_t))J(X_t)\bigr].
+\end{align*}
+The first term is at most $0$ and $J\le2$. In (b) the second term is $0$.
+\end{proof}
+
+\begin{delicate}
+The coupling in (a) is step by step and uses only the kernel, so it holds for policies with memory and when the quality changes. It needs the probability of improving to fall slowly with the level ($r_q(i)\le2r_q(i+1)$); this is where $n\ge2q_{\max}+1$ enters.
+\end{delicate}
+
+\begin{lemma}[concentration]\label{lem:conc}
+Let $S_t$ be the sum over $j<t$ of increments $\Delta_j$ that are $0$ except with conditional probability at most $\rho/n$, and then at most a geometric jump $1+G$; let $M_t=S_t-\sum_{j<t}\E[\Delta_j\mid\mathcal F_j]$. There are $a,b>0$ that depend only on $\rho$ with
+\[
+\Pr\Bigl(\max_{j\le t}|M_j|\ge\eta\tfrac tn\Bigr)\le2e^{-\kappa(\eta)t/n},\qquad \kappa(\eta)=\min(a\eta^2,b\eta),\quad\text{for all }\eta>0,\ t\ge1.
+\]
+\end{lemma}
+\begin{proof}
+Let $|\theta|\le1/4$. Since $e^z\le1+z+\frac{z^2}2e^{|z|}$ and $C_J:=\frac12\E[(1+G)^2e^{(1+G)/4}]<\infty$ (because $e^{1/4}<2$), $\E[e^{\theta\Delta_j}\mid\mathcal F_j]\le1+\theta\E[\Delta_j\mid\mathcal F_j]+C_J\frac\rho n\theta^2$. So $\exp(\theta M_t-C_J\rho\theta^2t/n)$ is a supermartingale, and by the maximal inequality for nonnegative supermartingales $\Pr(\max_{j\le t}M_j\ge\eta t/n)\le\exp(-(\theta\eta-C_J\rho\theta^2)t/n)$ for $0<\theta\le1/4$. Take $\theta=\min(1/4,\eta/(2C_J\rho))$, and use $-\theta$ for the other side.
+\end{proof}
+
+\paragraph{Trajectories.} For $y\in\mathbb R$ let
+\[
+\beta_q(y)=\frac{4q}n\Bigl(1-\frac yn\Bigr),\qquad b_q(y)=\frac2n\max\Bigl(1,2q\bigl(1-\tfrac yn\bigr)\Bigr).
+\]
+These approximate the expected progress of RLS$_2$ and of the oracle. For a \emph{probe length} $s\ge0$ let $m_q(0)=0$, $m_q(t+1)=m_q(t)+\beta_q(m_q(t))$ for $t<s$ and $m_q(t+1)=m_q(t)+b_q(m_q(t))$ for $t\ge s$. Let $Z^q$ be the process that plays RLS$_2$ for $s$ steps and then follows the oracle of $q$.
+
+\begin{lemma}[the process follows its trajectory]\label{lem:fluid}
+Fix $\xi\in(0,1)$ and let $\sigma$ be the first time at which $Z^q$ is at level $(1-\xi)n$ or above. For every $\eta>0$ there are $C',\kappa>0$ with
+\[
+\Pr\bigl(t<\sigma,\ |Z^q_t-m_q(t)|\ge\eta\tfrac tn\bigr)\le C'e^{-\kappa t/n}\qquad\text{for all large }n\text{ and }n\le t\le cn^2,
+\]
+uniformly in $s$. The same holds, uniformly, when $q$ follows a given path and $b_q$ is replaced by $b_{q_t}$.
+\end{lemma}
+\begin{proof}
+Below level $(1-\xi)n$ the true expected progress differs from $\beta_q$ or $b_q$ at the same level by at most $C_1/n^2$, because $\frac{n-i-1}{n-1}-(1-\frac in)=-\frac i{n(n-1)}$ and $|J(i)-2|$ is exponentially small. Both functions are Lipschitz with constant $4q/n^2$. With $D_t=Z^q_t-m_q(t)$ and $t<\sigma$,
+\[
+|D_t|\le Z_0+|M_t|+\frac{C_1t}{n^2}+\frac{4q}{n^2}\sum_{j<t}|D_j|,
+\]
+so by Gronwall's inequality $|D_t|\le e^{4qc}\bigl(Z_0+\max_{j\le t}|M_{j\wedge\sigma}|+C_1t/n^2\bigr)$. The last term is at most $(C_1/n)\,t/n$, which is negligible; $Z_0$ has a geometric tail, and Lemma~\ref{lem:conc} bounds the martingale.
+\end{proof}
+
+\begin{lemma}[separation]\label{lem:sep}
+Let $q<q'$ be in $Q$ with $q'>1/2$. There is $\delta>0$ such that $m_{q'}(t)-m_q(t)\ge\delta t/n$ for all large $n$, all $t\le cn^2$ and all $s$.
+\end{lemma}
+\begin{proof}
+Let $f_q$ be $\beta_q$ or $b_q$, according to the phase, and $\Delta(t)=m_{q'}(t)-m_q(t)$. By induction $\Delta\ge0$, and
+\[
+\Delta(t+1)=\Delta(t)+\bigl[f_{q'}(m_{q'})-f_{q'}(m_q)\bigr]+\bigl[f_{q'}(m_q)-f_q(m_q)\bigr]
+\ge\Bigl(1-\frac{4q'}{n^2}\Bigr)\Delta(t)+\bigl[f_{q'}(m_q)-f_q(m_q)\bigr].
+\]
+The last bracket is nonnegative while $m_q\le n$; in the phase of the oracle it is so everywhere, and the probe does not reach $n$ because $\beta_q$ vanishes there. For $m_q\le\eps n$ with $\eps$ small it is at least $\delta_1/n$ for some $\delta_1>0$: in the probe it is $\frac4n(q'-q)(1-\frac{m_q}n)$, and afterwards $\frac2n[\max(1,2q'(1-\eps'))-\max(1,2q(1-\eps'))]$ with $\eps'\le\eps$, which is positive because $2q'(1-\eps)>1$. Since $m_q$ grows by at most $2\bar q/n$ per step, $m_q\le\eps n$ up to time $t_\eps=\eps n^2/(2\bar q)$. Therefore $\Delta(t)\ge(1-4q'/n^2)^{cn^2}\,\delta_1\min(t,t_\eps)/n$, and $\min(t,t_\eps)\ge t\min(1,\eps/(2\bar qc))$ for $t\le cn^2$.
+\end{proof}
+
+\section{A known quality}
+\begin{proposition}[known quality]\label{prop:greedy}
+If $q$ is known, the operator with the larger probability of improving at the current level maximises the expected final level for every horizon, over all randomised, history-dependent policies.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:mono}(a) with $X_0=Y_0$.
+\end{proof}
+\begin{remark}
+The condition $n\ge2q+1$ can be avoided: couple the two processes to visit the same sequence of levels, which is possible because the jumps do not depend on the operator. At each level the wait of the greedy policy is geometric with the largest possible rate, so it is stochastically smallest given the past.
+\end{remark}
+
+\begin{corollary}[when memory is worthless]
+$O=\Vti$ if and only if a single policy of time and level is optimal for every $q\in Q$; then $B^*=\Vti$.
+\end{corollary}
+\begin{proof}
+The value of a policy of time and level is linear in its randomisation at each pair $(t,i)$, which is used at most once per run, so the supremum is attained by one of finitely many deterministic policies. Write $O=\sum_q\pi(q)O_q$ and $\Vti=\max_\phi\sum_q\pi(q)V_q(\phi)$ with $V_q(\phi)\le O_q$. The two are equal if and only if some $\phi$ has $V_q(\phi)=O_q$ for every $q$. The rest follows from $\Vti\le B^*\le O$.
+\end{proof}
+
+\section{The lead of the oracle is logarithmic}
+\begin{proposition}\label{prop:upper}
+$O-\Vti=O(\log n)$ levels. Hence $B^*-\Vti=O(\log n)$.
+\end{proposition}
+\begin{proof}
+\emph{The policy.} Let $s=\lceil Cn\ln n\rceil$, with $C$ chosen below. Play RLS$_2$ up to time $s$. At $t\ge s$ and level $i$, let $\hat q$ be a value in $Q$ whose trajectory $m_{\hat q}(t)$ is closest to $i$, and play the operator of the oracle of $\hat q$. This depends on $(t,i)$ only.
+
+\emph{The probe costs $O(\log n)$.} Let $q$ be the true value, $Y$ its oracle and $Z=Z^q$. By Lemma~\ref{lem:mono}(a), $Z\le Y$, and $\E[Y_s-Z_s]\le\E[Y_s-Y_0]\le2\bar qs/n=O(\log n)$. By Lemma~\ref{lem:mono}(b) this does not grow after $s$.
+
+\emph{Readings.} Call it an \emph{error} if at some $t\ge s$ the operator chosen at $(t,Z_t)$ is worse for $q$ than the other one, and let $A$ be the event that an error occurs. The policy can be coupled to agree with $Z$ outside $A$ (up to ties, which cost nothing), and in $A$ it loses at most $n$ levels. So the loss is at most $O(\log n)+n\Pr(A)$.
+
+\emph{Errors are rare.} If $2q_{\max}\le1$ there are none. Otherwise, at levels $i\ge(1-\frac1{2q_{\max}})(n-1)$ RLS$_1$ is at least as good for all $q\in Q$, so there are no errors. Choose $\xi<\frac1{2q_{\max}}$ in Lemma~\ref{lem:fluid}; since the level never falls, an error at $t$ implies $t<\sigma$. An error also implies that $\hat q$ and $q$ have different oracles, so at least one of them exceeds $1/2$ and Lemma~\ref{lem:sep} gives $|m_{\hat q}(t)-m_q(t)|\ge\delta t/n$. As $m_{\hat q}(t)$ is at least as close to $Z_t$ as $m_q(t)$, $|Z_t-m_q(t)|\ge\frac\delta2\cdot\frac tn$. By Lemma~\ref{lem:fluid} with $\eta=\delta/2$,
+\[
+n\Pr(A)\le n\sum_{t\ge s}C'e^{-\kappa t/n}\le n\cdot O(n)\,e^{-\kappa s/n}=O(n^{2-\kappa C}),
+\]
+which is $O(1)$ for $C\ge2/\kappa$.
+\end{proof}
+
+\begin{delicate}
+$\delta$ and $\kappa$ do not depend on $C$ (the lemmas are uniform in $s$), so $C$ can be chosen last. The proof needs the trajectories of different oracles to be ordered in $q$. If $q$ helped one operator and hurt the other, they could cross and the argument would fail.
+\end{delicate}
+
+\section{The logarithm is necessary}
+We first record a consequence of (H2).
+
+\begin{lemma}[RLS$_1$ is left behind under $q_1$]\label{lem:behind}
+Assume (H1) and (H2). There are $\gamma,\eps_0>0$ such that, under $q_1$: (a) the oracle ends at level at least $(2c+2\gamma)n$, except with probability $e^{-\Omega(n)}$; (b) a policy that makes at most $\eps_0n^2$ trials of RLS$_2$ on an event $F$ ends at level at most $(2c+\gamma)n$ on $F$, except with probability $e^{-\Omega(n)}$. Hence its loss under $q_1$ is at least $\gamma n(\Pr_1(F)-e^{-\Omega(n)})$.
+\end{lemma}
+\begin{proof}
+(a) With $s=0$, $m_{q_1}$ grows by at least $2/n$ per step, and by $(2+\delta_2)/n$ for some $\delta_2>0$ while it is below a constant share of $n$, because $2q_1>1$. So $m_{q_1}(T)\ge(2c+4\gamma)n$ for some $\gamma>0$, which we also take below $(1-2c)/4$. By Lemma~\ref{lem:fluid} with $\xi=1-2c-2\gamma$, either $T\ge\sigma$, and the level is at least $(1-\xi)n=(2c+2\gamma)n$, or it is within $\gamma n$ of the trajectory.
+(b) The steps of RLS$_1$ advance at most $(2c+\gamma/3)n$ levels in total and the first $\eps_0n^2$ trials of RLS$_2$ at most $(4q_1\eps_0+\gamma/3)n$, each except with probability $e^{-\Omega(n)}$, by Lemma~\ref{lem:conc}; the initial level is at most $\gamma n/6$ with the same exception. Take $4q_1\eps_0\le\gamma/6$.
+The last claim follows because, in the coupling of Lemma~\ref{lem:mono}(a), $Y_T-X_T\ge0$ everywhere, so the loss is at least $\E_1[(Y_T-X_T)1_F]$.
+\end{proof}
+
+\begin{lemma}[the cost of trials under $q_0$]\label{lem:cost}
+Assume (H1) and (H2). If a policy makes $N$ trials of RLS$_2$ (before level $n$), its loss under $q_0$ is at least $\frac{2(1-2q_0)}n\E_0[N]-e^{-\Omega(n)}$.
+\end{lemma}
+\begin{proof}
+Under $q_0$ every probability of improving is at most $1/n$ and the oracle $Y$ plays RLS$_1$. By Lemma~\ref{lem:conc}, $Y_T\le(1-\zeta)n$ for some $\zeta>0$ except with probability $e^{-\Omega(n)}$, because $2c<1$; the same holds for $X\le Y$. Outside that event all mean jumps are $2-e^{-\Omega(n)}$. As in Lemma~\ref{lem:mono}, the loss is
+\[
+\E_0\sum_{t<T}\Bigl[\tfrac1nJ(Y_t)-\tfrac1nJ(X_t)\Bigr]+\E_0\sum_{t:\,a_t=2}\Bigl(\tfrac1n-p_{q_0}(X_t)\Bigr)J(X_t),
+\]
+where terms at level $n$ are zero. The first sum is at least $-e^{-\Omega(n)}$, and in the second each bracket is at least $(1-2q_0)/n$.
+\end{proof}
+
+\begin{proposition}\label{prop:lower}
+Under (H1) and (H2), $O-B^*=\Omega(\log n)$. With Proposition~\ref{prop:upper}, $O-B^*$ and $O-\Vti$ are both $\Theta(\log n)$.
+\end{proposition}
+\begin{proof}
+Take any policy, with $N$ trials of RLS$_2$, and $a=\frac1{16(q_1-q_0)}$.
+
+\emph{Case 1: $\E_0[N]>an\ln n$.} By Lemma~\ref{lem:cost} the loss under $q_0$ is $\Omega(\log n)$.
+
+\emph{Case 2: $\E_0[N]\le an\ln n$.} Let $F=\{N\le2an\ln n\}$. By Markov's inequality $\Pr_0(F)\ge1/2$. The laws of a run under $q_1$ and under $q_0$ differ only in the outcomes of the trials of RLS$_2$; the jumps, the steps of RLS$_1$ and the randomness of the policy have the same law. In the likelihood ratio $d\Pr_1/d\Pr_0$ a success contributes $q_1/q_0>1$, and a failure at level $i$
+\[
+\frac{1-p_{q_1}(i)}{1-p_{q_0}(i)}=1-\frac{p_{q_1}(i)-p_{q_0}(i)}{1-p_{q_0}(i)}\ge\exp\Bigl(-(1+o(1))\frac{2(q_1-q_0)}n\Bigr).
+\]
+On every path in $F$ there are at most $2an\ln n$ failures, so $d\Pr_1/d\Pr_0\ge n^{-(4+o(1))a(q_1-q_0)}=n^{-1/4-o(1)}$ and
+\[
+\Pr_1(F)=\E_0\Bigl[1_F\frac{d\Pr_1}{d\Pr_0}\Bigr]\ge\tfrac12n^{-1/4-o(1)}.
+\]
+For large $n$, $2an\ln n\le\eps_0n^2$, so by Lemma~\ref{lem:behind} the loss under $q_1$ is at least $\gamma n(\Pr_1(F)-e^{-\Omega(n)})\ge n^{3/4-o(1)}$.
+
+In both cases the loss averaged over $\pi$ is $\Omega(\log n)$, with constants that do not depend on the policy.
+\end{proof}
+
+\begin{delicate}
+The usual form of this argument (Lai and Robbins) controls the likelihood ratio with high probability. Here it is bounded from below on every path of $F$, because successes can only raise it. No law of large numbers is needed.
+\end{delicate}
+
+\section{One observation at a time is not enough}
+Let $w$ be the posterior of $q$, $\mu=\sum_qw(q)q$ its mean and $\mu(i)=2\mu\frac{n-i-1}{n(n-1)}$ the posterior-mean probability of improving with RLS$_2$. The \emph{Bayes-myopic} learner plays RLS$_2$ if $\mu(i)>p_1$. The \emph{knowledge gradient} (KG) plays it if
+\[
+\mu(i)+H\cdot\bigl(\E[\max(\mu'(i),p_1)]-\max(\mu(i),p_1)\bigr)>p_1,
+\]
+where $H$ is the remaining budget and $\mu'(i)$ is the same quantity after one more trial at level $i$.
+
+\begin{proposition}\label{prop:kg}
+Under (H1) and (H2), KG and the Bayes-myopic learner, with the true process and prior, lose $\Omega(n)$ levels to the oracle, and hence to the best policy of time and level.
+\end{proposition}
+\begin{proof}
+\emph{Giving up is final.} Let $s=\sum_qw(q)q^2/\sum_qw(q)q$ be the posterior mean after one more success. It is at least $\mu$, and the mean after a failure is at most $\mu$. If $2s<1$ then $\mu(i)<p_1$ now and after either outcome, at every level. The gain from one observation is exactly $0$, so both learners play RLS$_1$, for every $H$. RLS$_1$ does not change $w$, so this lasts until the end.
+
+\emph{A linear number of failures suffices.} Let $E_K$ be the event that the first $\lceil Kn\rceil$ trials of RLS$_2$ (or all of them, if there are fewer) fail. During those trials only RLS$_1$ advances, so the level stays below $(2c+\eps)n$ with $2c+\eps<1$, except with probability $e^{-\Omega(n)}$. Let $q_{\min}=\min Q<1/2$. A failure multiplies the odds of $q$ against $q_{\min}$ by at most $\exp(-(p_q(i)-p_{q_{\min}}(i)))\le\exp\bigl(-2(q-q_{\min})(1-2c-\eps-o(1))/n\bigr)$. After $\lceil Kn\rceil$ failures the odds have fallen by a factor $e^{-\Omega(K)}$, so for a large constant $K$ the value of $s$ is close enough to $q_{\min}$ that $2s<1$. Hence on $E_K$, outside the exceptional event, the learner makes at most $\lceil Kn\rceil$ trials, however it interleaves them with RLS$_1$.
+
+\emph{This has constant probability under $q_1$.} Each trial succeeds with probability at most $2q_1/n$ whatever the past, so $\Pr_1(E_K)\ge(1-2q_1/n)^{\lceil Kn\rceil}\to e^{-2q_1K}>0$. Lemma~\ref{lem:behind} gives a loss of at least $\gamma n(e^{-2q_1K}-o(1))$ under $q_1$. The last claim follows from Proposition~\ref{prop:upper}.
+\end{proof}
+
+\section{Neither coordinate is enough}
+\begin{proposition}\label{prop:implicit}
+Under (H1) and (H2), $O-V(t)=\Omega(n)$ and $O-V(i)=\Omega(n)$. With Proposition~\ref{prop:upper}, $\Vti-\max\{V(t),V(i)\}=\Theta(n)$ levels.
+\end{proposition}
+\begin{proof}
+\emph{(a) Schedules.} Let $N$ be the number of steps up to $T$ at which the schedule plays RLS$_2$; its law does not depend on $q$. If $\E[N]\ge\eps n^2$, Lemma~\ref{lem:cost} gives a loss of $\Omega(n)$ under $q_0$ (there level $n$ is reached with probability $e^{-\Omega(n)}$ only, so counting steps after absorption changes nothing). If $\E[N]<\eps n^2$, the expected level at $T$ under $q_1$ is at most $2cn+4q_1\eps n+O(1)$, and that of the oracle is at least $(2c+2\gamma)n-o(n)$ by Lemma~\ref{lem:behind}(a). For $\eps\le\gamma/(4q_1)$ the loss is at least $\gamma n-o(n)$.
+
+\emph{(b) Policies of the level.} Let $u(i)$ be the probability of RLS$_2$ at level $i$, and $U(y)=\frac1n\sum_{i<yn}u(i)$.
+
+\emph{Time to pass a level.} The jumps are geometric with parameter $1/2$, so each level below $n$ is visited with probability $1/2$, independently of the others, and the waits at the visited levels are independent and geometric with the rate $\rho(i)$ of that level. Let $T_y$ be the time spent at levels below $yn$. Then $\E T_y=\frac12\sum_{i<yn}\rho(i)^{-1}$. For a constant $y<1$ the rates below $yn$ are at least a constant over $n$, so the variance of $T_y$ is $O(n^3)$ and $T_y=\E T_y+o(n^2)$ with probability $1-o(1)$, uniformly in $u$.
+
+\emph{Under $q_0$.} Here $\rho(i)\le\frac1n(1-(1-2q_0)u(i))$, so $\rho(i)^{-1}\ge n(1+(1-2q_0)u(i))$ and
+\[
+\E T_y\ge\frac{n^2}2\bigl[y+(1-2q_0)U(y)\bigr]-O(n).
+\]
+Suppose that the loss under $q_0$ is at most $\delta n$. The oracle's expected level is $2cn-o(n)$, so that of the policy is at least $(2c-\delta)n-o(n)$. Take $y=2c-2\delta$. If $\E T_y\ge(c+\eta)n^2$ for a constant $\eta>0$, the level at $T=cn^2$ would be at most $yn$ with probability $1-o(1)$, and its mean at most $yn+o(n)$, a contradiction. So $\E T_y\le(c+o(1))n^2$, that is, $U(2c-2\delta)\le\frac{2\delta}{1-2q_0}+o(1)$, and since $u\le1$, $U(2c)\le C_1\delta+o(1)$ with $C_1=2+\frac2{1-2q_0}$.
+
+\emph{Under $q_1$.} Here $\rho(i)\le\frac1n(1+2q_1u(i))$, so $\rho(i)^{-1}\ge n(1-2q_1u(i))$ and $\E T_{2c}\ge n^2[c-q_1U(2c)]-O(n)\ge n^2[c-q_1C_1\delta]-o(n^2)$. With probability $1-o(1)$ the policy is therefore still below $2cn$ when at most $(q_1C_1\delta+o(1))n^2$ steps remain. Each advances at most $4q_1/n$ levels on average, so its expected final level is at most $(2c+4q_1^2C_1\delta)n+o(n)$. If $\delta\le\gamma/(4q_1^2C_1)$, this is at least $\gamma n-o(n)$ below the oracle, by Lemma~\ref{lem:behind}(a).
+
+So the loss exceeds $\delta n$ under $q_0$ or is at least $\gamma n-o(n)$ under $q_1$, and both values have positive prior probability. The last claim follows from Proposition~\ref{prop:upper}.
+\end{proof}
+
+\begin{delicate}
+In (b) the function $u$ may depend on $n$ and be irregular. Only its sum over the levels below $2cn$ matters, and all error terms are uniform in $u$.
+\end{delicate}
+
+\section{A simple rule with memory is enough}
+\emph{Threshold rule:} at level $i$, play RLS$_2$ if the posterior probability of $Q_i=\{q'\in Q:p_{q'}(i)>p_1\}$ is at least $1/n$, and RLS$_1$ otherwise.
+
+\begin{proposition}\label{prop:threshold}
+For every $c>0$, without (H1) or (H2), the threshold rule loses $O(\log n)$ levels to the oracle.
+\end{proposition}
+\begin{proof}
+Fix the true value $q$, and let $w_t$ be the posterior and $L_t(q')$ the likelihood ratio of $q'$ against $q$ at time $t$, so $w_t(q')/w_t(q)=\frac{\pi(q')}{\pi(q)}L_t(q')$. By Lemma~\ref{lem:mono}(c) the loss under $q$ is at most $2\,\E_q\sum_t(r_q-p_{a_t})$, and only wrong decisions contribute.
+
+\emph{Wrong RLS$_1$} ($q\in Q_i$ but RLS$_1$ is played). Then $w_t(q)<1/n$. Under $\Pr_q$,
+\[
+\frac1{w_t(q)}=\sum_{q'}\frac{\pi(q')}{\pi(q)}L_t(q')
+\]
+is a nonnegative martingale that starts at $1/\pi(q)$. By Ville's inequality it ever exceeds $n$ with probability at most $\frac1{\pi(q)n}$. On that event the sum of all costs is at most $T\bar q/n=O(n)$. The contribution is $O(1)$.
+
+\emph{Wrong RLS$_2$} ($p_q(i)<p_1$ but RLS$_2$ is played). Each costs at most $2/n$. Some $q'\in Q_i$ has $w_t(q')\ge\frac1{|Q|n}$; then $q'>q$ and
+\[
+L_t(q')=\frac{\pi(q)w_t(q')}{\pi(q')w_t(q)}\ge\frac{c_0}n,\qquad c_0=\frac{\min_Q\pi}{|Q|}.
+\]
+Fix $q'$ and count the trials of RLS$_2$ at levels with $q'\in Q_i$. At such a level $p_{q'}(i)>\frac1n$, $p_q(i)=\frac q{q'}p_{q'}(i)$, and one trial multiplies the conditional mean of $\sqrt{L}$ by the Bhattacharyya coefficient
+\[
+\sqrt{p_qp_{q'}}+\sqrt{(1-p_q)(1-p_{q'})}\le1-\tfrac12\bigl(\sqrt{p_{q'}}-\sqrt{p_q}\bigr)^2\le1-\frac\kappa n,\qquad\kappa=\tfrac12\Bigl(1-\sqrt{q/q'}\Bigr)^2 .
+\]
+At other levels the coefficient is at most $1$. So just before the $m$-th counted trial $\E_q\sqrt L\le(1-\kappa/n)^{m-1}$, and by Markov's inequality
+\[
+\Pr_q\bigl(\text{the }m\text{-th counted trial occurs with }L\ge c_0/n\bigr)\le\min\Bigl(1,\sqrt{n/c_0}\;e^{-\kappa(m-1)/n}\Bigr).
+\]
+Summing over $m$, the expected number of wrong trials due to $q'$ is at most $\frac n{2\kappa}\ln\frac n{c_0}+O(n)$. There are at most $|Q|$ values $q'$, so the contribution is $O(\log n)$.
+\end{proof}
+
+\begin{delicate}
+Lemma~\ref{lem:mono}(c) turns the loss into a sum over decisions, so the two kinds of error can be bounded separately, although they occur in the same run. The level at which a trial is made is random and depends on the past; this is why $\sqrt L$ is handled as a supermartingale and not as a product of independent factors.
+\end{delicate}
+
+\section{Drift}
+\emph{Process with drift.} $q$ starts from $\pi$ and is redrawn from $\pi$ at every step with probability $\lambda/T$, for a constant $\lambda>0$. $O$ now knows the current $q$; by Lemma~\ref{lem:mono}(a) its greedy policy is optimal for every path of $q$.
+
+\begin{proposition}\label{prop:drift}
+(i) For every $c>0$, a learner that knows $Q$ loses $O(\sqrt{n\log n})$ levels to $O$.
+(ii) Under (H1) and (H2), consider a policy of time and level that is constant (possibly a fixed mixture of the two operators) on each cell of a partition of time $\times$ level into $K$ rectangles. It loses $\Omega(n/K)$ levels to $O$, with a constant that depends neither on $n$, nor on $K=o(\sqrt n/\log n)$, nor on the policy.
+\end{proposition}
+\begin{proof}[Proof of (i)]
+If $2q_{\max}\le1$ play RLS$_1$. Otherwise let $i^*=(1-\frac1{2q_{\max}})(n-1)$. From level $i^*$ on, RLS$_1$ is at least as good for all $q$; play it there. Below $i^*$, divide the run into blocks of $\ell=\lceil n^{3/2}\sqrt{\ln n}\rceil$ steps, and start each with a probe of $s=\lceil Cn\ln n\rceil$ trials of RLS$_2$. Estimate $q$ by the number of successes in the probe divided by $\sum2\frac{n-i-1}{n(n-1)}$ over its trials; this sum is at least a constant times $C\ln n$ below $i^*$. In the rest of the block play the oracle of the value of $Q$ closest to the estimate.
+
+If $q$ does not change during the probe, the argument of Lemma~\ref{lem:conc}, applied to the number of successes, shows that the closest value is wrong with probability at most $n^{-2}$, for a large constant $C$. By Lemma~\ref{lem:mono}(c) a wrong decision costs at most $2\bar q/n$ levels. There are $O(n^2/\ell)$ blocks.
+\begin{itemize}\itemsep0pt
+\item Probes cost $O\bigl(\frac{n^2}\ell\cdot s\cdot\frac1n\bigr)=O(\sqrt{n\log n})$.
+\item A block in which $q$ is redrawn costs $O(\ell/n)=O(\sqrt{n\log n})$, and the expected number of redraws is $\lambda$.
+\item Misread probes cost $O\bigl(\frac{n^2}\ell\cdot n^{-2}\cdot\frac\ell n\bigr)=o(1)$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of (ii)]
+Time is measured as $\tau=t/n^2\in[0,c]$ and level as $x=i/n$.
+
+\emph{Step 0: an early window.} Choose a constant $c'>0$ so small that $2c'<c$, $4q_1c'<1-\frac1{2q_1}$ and $8q_1c'+2(c-2c')<1$; the last is possible because $2c<1$. Up to $2c'$ the level is below $8q_1c'n+o(n)$ when $q\in\{q_0,q_1\}$. Up to $c'$, RLS$_1$ is better under $q_0$ and RLS$_2$ under $q_1$, both by at least $\gamma_0/n$ for some $\gamma_0>0$. Exceptions have probability $e^{-\Omega(n)}$.
+
+\emph{Step 1: histories.} Let $H$ be the event that $q$ starts at $q_0$ or $q_1$ and that in $[0,c']$ it is redrawn at most once, and then to the other of the two values. On $H$, each of the orders $q_0\to q_1$ and $q_1\to q_0$ occurs with a switching time $\varsigma$ that has density at least some $c_1>0$ on $[0,c']$ (up to the discretisation of time, which is $o(1)$). Let $W$ be the number of wrong decisions of the policy up to $c'$, and write $\E[W;H]=\delta n^2$. All couplings below are those of Lemma~\ref{lem:mono}, given the path of $q$.
+
+\emph{Step 2: wrong decisions are not recovered.} The loss is at least $\kappa_0\delta n-e^{-\Omega(n)}$, for a constant $\kappa_0>0$. Given a path of $q$ in $H$, let $d(t)=\E[Y_t-X_t]$. In the window $g_q$ falls by at most $\frac{4q_1}{n^2}(1+o(1))$ per level, so by the identity in the proof of Lemma~\ref{lem:mono}
+\[
+d(t+1)\ge\Bigl(1-\frac{4q_1+o(1)}{n^2}\Bigr)d(t)+\frac{2\gamma_0}n\Pr(\text{wrong at }t)-e^{-\Omega(n)},
+\]
+and $d(c'n^2)\ge e^{-4q_1c'-o(1)}\,2\gamma_0\,\E[W\mid\text{path}]/n-e^{-\Omega(n)}$. Given the run up to $c'$, with at least a constant probability the next redraw falls in $(c',2c']$, gives $q_0$, and is the last one. Until that redraw $d$ falls by at most another constant factor. After it the oracle plays RLS$_1$, no probability of improving exceeds $1/n$ and level $n$ is not reached, so $d$ does not fall by more than $e^{-\Omega(n)}$. As $Y_T-X_T\ge0$ always, the other histories cannot compensate.
+
+\emph{Step 3: with few wrong decisions the policy stays close to the oracle.} Given the path of $q$, the oracle's level divided by $n$ stays within $\eps/2$ of a deterministic curve $z(\tau)$, except with probability $o(1)$ uniformly over $H$, provided $\eps\sqrt n\to\infty$ (Lemmas~\ref{lem:conc} and~\ref{lem:fluid}; here $\kappa(\eta)\ge a\eta^2$ for small $\eta$). By Lemma~\ref{lem:mono}(c), applied up to time $t$, $\E[Y_t-X_t;H]\le4q_1\,\E[W;H]/n=4q_1\delta n$. With Markov's inequality, for every $t\le c'n^2$,
+\[
+\Pr\bigl(H,\ |X_t/n-z(\tau)|>\eps\bigr)\le\frac{8q_1\delta}\eps+o(1).
+\]
+
+\emph{Step 4: both qualities are found at the same place.} Let $Z(\tau)=1-e^{-4q_1\tau}$ be the curve of $q_1$ from the start; $Z(\tau)>2\tau$ on $(0,c']$, since $Z'=4q_1(1-Z)>2$ there. Fix $\tau\le c'$ and let the switching time $\varsigma$ vary in $[0,\tau]$.
+\begin{itemize}\itemsep0pt
+\item $q_0\to q_1$: the current quality is $q_1$, and $z(\tau)$ moves continuously from $Z(\tau)$ (at $\varsigma=0$) to $2\tau$ (at $\varsigma=\tau$).
+\item $q_1\to q_0$: the current quality is $q_0$, and $z(\tau)=Z(\varsigma)+2(\tau-\varsigma)$ moves continuously from $2\tau$ to $Z(\tau)$.
+\end{itemize}
+Both maps $\varsigma\mapsto z(\tau)$ are Lipschitz with some constant $\Lambda$. A Lipschitz map that covers an interval $I\subset[2\tau,Z(\tau)]$ needs a set of $\varsigma$ of length at least $|I|/\Lambda$. So, with $c_2=c_1/\Lambda$,
+\[
+\Pr(H,\,z(\tau)\in I,\,q=q_0)\ge c_2|I|-o(1)\quad\text{and}\quad\Pr(H,\,z(\tau)\in I,\,q=q_1)\ge c_2|I|-o(1),
+\]
+where the $o(1)$ comes from the discretisation of $\varsigma$ and is $O(n^{-2})$ per interval.
+
+\emph{Step 5: a cell cannot tell them apart.} Fix $\tau$. The vertical line at $\tau$ crosses at most $K$ cells, which cut $[2\tau,Z(\tau)]$ into intervals $I_1,\dots,I_k$, $k\le K$. In $I_j$ the policy plays RLS$_2$ with a fixed probability $\phi_j$. It is wrong with probability $\phi_j$ if $q=q_0$ and $1-\phi_j$ if $q=q_1$. If $z(\tau)$ is in $I_j$ and at least $\eps$ away from its ends, then $X_t/n\in I_j$ unless $|X_t/n-z(\tau)|>\eps$. Since $\phi_j+(1-\phi_j)=1$, adding over the disjoint intervals gives
+\begin{align*}
+\Pr(\text{wrong at }t,\,H)&\ge\sum_{j\le k}c_2(|I_j|-2\eps)-\Pr\bigl(H,|X_t/n-z(\tau)|>\eps\bigr)-o(1)\\
+&\ge c_2(Z(\tau)-2\tau)-2c_2K\eps-\frac{8q_1\delta}\eps-o(1).
+\end{align*}
+Integrate over $\tau\in[0,c']$, with $A=\int_0^{c'}(Z(\tau)-2\tau)\,d\tau>0$:
+\[
+\delta\ge c_2A-2c_2c'K\eps-\frac{8q_1c'\delta}\eps-o(1).
+\]
+With $\eps=\frac A{4c'K}$ the second term is $\frac{c_2A}2$, and $\eps\sqrt n\to\infty$ because $K=o(\sqrt n/\log n)$. Hence $\delta\bigl(1+32q_1c'^2K/A\bigr)\ge\frac{c_2A}2-o(1)$, that is, $\delta=\Omega(1/K)$. By Step 2 the loss is $\Omega(n/K)$.
+\end{proof}
+
+\begin{delicate}
+In Step 5 the bound compares two masses in the \emph{same} cell at the \emph{same} time, and Step 3 is used for the policy itself, not for the oracle. The argument is not circular: $\delta$ is the number the policy has, the inequality before the last one holds for every value of it, and it is solved for $\delta$ at the end.
+\end{delicate}
+
+\begin{remark}[what (ii) does not say]
+The bound does not cover arbitrary policies of time and level. A policy that changes from one level to the next could use the low digits of the level as a memory, and we believe, without a proof, that some such policy loses only $o(n)$. The values of $\Vti$ computed under drift in the paper use $50$ time blocks and every level, so (ii) does not apply to them.
+\end{remark}
+
+\section{What is not proved}
+\begin{itemize}\itemsep2pt
+\item That the memory layer $B^*-\Vti$ itself grows with $n$ when $q$ is fixed. Proposition~\ref{prop:lower} bounds $O-B^*$.
+\item That the block version of KG loses only $O(\log n)$. The simulations up to $n=1600$ agree with it. Proposition~\ref{prop:threshold} is about the threshold rule.
+\item That every policy of time and level loses $\Omega(n)$ under drift (see the remark above).
+\item Lower bounds for $c\ge1/2$.
+\item The constants. $\kappa$ in Lemma~\ref{lem:fluid} is not computed, and the constant that Proposition~\ref{prop:threshold} yields is far above the losses seen in simulation (about $2$ to $3$ levels).
+\end{itemize}
+
+\section{Background}
+Proposition~\ref{prop:greedy} is the fixed-budget counterpart of known results on the optimisation time of LeadingOnes (B\"ottcher, Doerr and Neumann, PPSN 2010; Doerr, Doerr and Yang, \emph{Theoretical Computer Science} 801, 2020); the fixed-budget view is due to Jansen and Zarges (\emph{Theoretical Computer Science} 545, 2014). Proposition~\ref{prop:lower} follows the change of measure of Lai and Robbins (\emph{Advances in Applied Mathematics} 6, 1985). That the value of one observation can mislead is known (Frazier and Powell, \emph{Decision Analysis} 7, 2010); Proposition~\ref{prop:kg} is an instance of it in this process.
+
+\end{document}

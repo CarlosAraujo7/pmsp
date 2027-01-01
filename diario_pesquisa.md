@@ -7291,3 +7291,12 @@ Releitura completa do texto e das provas das Proposições 5 a 7; nenhum erro ac
 - **Texto:** discussão alinhada com as Proposições 6 e 7; referente corrigido na frase sobre a camada em níveis; legenda da Fig. 1b avisa que o Bayes-míope sai do quadro (29.8 níveis em n = 1600).
 - **Formato:** a Fig. 1 tinha fontes Type 3, que o PDF eXpress da IEEE costuma recusar; agora TrueType, com checagem nova na auditoria. O PDF está em A4; conferir o tamanho exigido quando sair o modelo do CEC.
 - 8 páginas, auditoria 76/76.
+
+## 2027-01-01 — Nota com as provas completas (para leitura externa)
+
+`cec/proofs_v17.pdf` (10 páginas, inglês; `build_proofs_v17.sh anon` gera a versão anônima, não enviada ao repositório). Enunciados iguais aos do v17; o artigo não mudou.
+
+- **Reorganização:** um acoplamento passo a passo (Lema A) dá a Proposição 1, o custo de cada decisão errada e o caso com deriva; uma desigualdade de concentração com prova própria (Lema B) e a separação das trajetórias (Lema D) substituem as duas fases da prova da Proposição 2.
+- **Guia do leitor:** o que conferir primeiro, pontos delicados marcados e uma seção com o que não está provado.
+- **Testes:** `tests/test_proofs_note_v17.py`, 6 de 6 (monotonia do núcleo, custo dos erros com e sem deriva, visita a cada nível com probabilidade 1/2, Bhattacharyya, separação, varredura das duas histórias). Testes checam casos, não provam.
+- **Situação:** ainda sem leitura externa.
