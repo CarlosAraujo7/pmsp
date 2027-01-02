@@ -748,8 +748,80 @@ EXTRA += r"""
   doi     = {10.1016/j.tcs.2013.06.007}
 }
 """
+EXTRA += r"""
+@inproceedings{OlivetoEtal2026,
+  author    = {Pietro S. Oliveto and Zhenyu Wang and Peizhou Wu and Mengqing Xu},
+  title     = {On the runtime analysis of reinforcement learning hyper-heuristics},
+  booktitle = {Parallel Problem Solving from Nature (PPSN 2026)},
+  year      = {2026},
+  note      = {arXiv:2607.22036}
+}
+
+@inproceedings{AlanaziLehre2016,
+  author    = {Fawaz Alanazi and Per Kristian Lehre},
+  title     = {Limits to learning in reinforcement learning hyper-heuristics},
+  booktitle = {Evolutionary Computation in Combinatorial Optimization (EvoCOP 2016)},
+  pages     = {170--185},
+  year      = {2016},
+  doi       = {10.1007/978-3-319-30698-8_12}
+}
+
+@article{DoerrOlivetoWarwicker2026,
+  author  = {Benjamin Doerr and Pietro S. Oliveto and John Alasdair Warwicker},
+  title   = {Selection hyper-heuristics can automatically adjust the learning period to optimally solve pseudo-{Boolean} problems},
+  journal = {Artificial Intelligence},
+  volume  = {357},
+  pages   = {104560},
+  year    = {2026},
+  doi     = {10.1016/j.artint.2026.104560}
+}
+
+@inproceedings{FialhoGongCai2010,
+  author    = {{\'A}lvaro Fialho and Wenyin Gong and Zhihua Cai},
+  title     = {Probability matching-based adaptive strategy selection vs. uniform strategy selection within differential evolution},
+  booktitle = {GECCO 2010 Companion},
+  pages     = {1527--1534},
+  year      = {2010},
+  doi       = {10.1145/1830761.1830769}
+}
+
+@misc{SharmaEtal2020,
+  author       = {Mudita Sharma and Manuel L{\'o}pez-Ib{\'a}{\~n}ez and Dimitar Kazakov},
+  title        = {Unified framework for the adaptive operator selection of discrete parameters},
+  year         = {2020},
+  howpublished = {arXiv:2005.05613}
+}
+
+@misc{PanagantiKalathil2020,
+  author       = {Kishan Panaganti and Dileep Kalathil},
+  title        = {Bounded regret for finitely parameterized multi-armed bandits},
+  year         = {2020},
+  howpublished = {arXiv:2003.01328}
+}
+
+@inproceedings{KaufmannCappeGarivier2012,
+  author    = {Emilie Kaufmann and Olivier Capp{\'e} and Aur{\'e}lien Garivier},
+  title     = {On {Bayesian} upper confidence bounds for bandit problems},
+  booktitle = {Proc. 15th Int. Conf. on Artificial Intelligence and Statistics (AISTATS)},
+  pages     = {592--600},
+  year      = {2012}
+}
+
+@article{Doerr2019,
+  author  = {Benjamin Doerr},
+  title   = {Analyzing randomized search heuristics via stochastic domination},
+  journal = {Theoretical Computer Science},
+  volume  = {773},
+  pages   = {115--137},
+  year    = {2019},
+  doi     = {10.1016/j.tcs.2018.09.024}
+}
+"""
 out = "\n\n".join(entries[k] for k in sorted(cited) if k in entries) + "\n" + EXTRA
 out = out.replace("{P}||{C}max", "{P}$||${C}max")
 out = re.sub(r",\s*note\s*=\s*\{Report date.*?1982 report\}", "", out, flags=re.S)
+for key, pg in (("Thierens2005", "1539--1546"), ("BiedenkappEtal2022", "766--775"), ("CoviniEtal2025", "37--48")):      # paginas conferidas no Crossref (2027-01-01)
+    out, k = re.subn(r"(@inproceedings\{" + key + r",\n)(?![^@]*?pages)", r"\g<1>  pages     = {" + pg + "},\n", out)
+    assert k == 1, key
 (HERE / "refs_cec.bib").write_text(out, encoding="utf-8")
 print(len(cited), "chaves;", len([k for k in cited if k in entries]), "de refs.bib + novas")

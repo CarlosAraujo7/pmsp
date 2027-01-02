@@ -392,6 +392,7 @@ The bound does not cover arbitrary policies of time and level. A policy that cha
 \item That the memory layer $B^*-\Vti$ itself grows with $n$ when $q$ is fixed. Proposition~\ref{prop:lower} bounds $O-B^*$.
 \item That the block version of KG loses only $O(\log n)$. The simulations up to $n=1600$ agree with it. Proposition~\ref{prop:threshold} is about the threshold rule.
 \item That every policy of time and level loses $\Omega(n)$ under drift (see the remark above).
+\item That coarse tables behave better when $q$ is fixed. With a number of cells that does not grow with $n$, a table may also lose $\Omega(n)$ levels for a fixed $q$, because near the start the trajectories of different values of $q$ are close; so Proposition~\ref{prop:drift}(ii) alone does not separate drift from a fixed quality.
 \item Lower bounds for $c\ge1/2$.
 \item The constants. $\kappa$ in Lemma~\ref{lem:fluid} is not computed, and the constant that Proposition~\ref{prop:threshold} yields is far above the losses seen in simulation (about $2$ to $3$ levels).
 \end{itemize}

@@ -63,9 +63,11 @@ old = pd.Series({c: json.loads((R / f"entrada318_{c}.json").read_text())["bstar"
 check("METHOD: V(t,i) <= B* <= linear-grid upper bound and B* <= O", bool((E.B >= E.Vti).all() and (E.B <= old).all() and (E.B <= E.O).all()))
 T = csv("entrada300_table.csv").set_index("cell")
 B4 = csv("entrada324_table.csv").set_index(["arm", "cell"])
-best = np.maximum(B4["mean"]["myopic"], T.thompson_ideal)[E.index]
+TH = csv("entrada329_threshold.csv").set_index(["arm", "cell"])["mean"]["thompson"]
+best = np.maximum(B4["mean"]["myopic"], TH)[E.index]
 d = best - E.Vti
-check("myopic/Thompson at most 0.07 above, a tenth, below for n>=200", f(d.max()) == "0.07" and (d / mem).max() < 0.1 and d["XN200"] < 0 and d["X400"] < 0, "at most $0.07$ points above it, and below it for $n\\ge200$", detail=str(d.round(3).tolist()))
+check("Thompson below V(t,i) everywhere; block KG within 0.06 of B*", bool((TH[E.index] < E.Vti).all()) and (B4["mean"]["bkg"][E.index] - E.B).abs().max() < 0.06, "its value is within $0.06$ points of $B^*$ in all of them", "ends within $0.06$ points of the optimum up to $n=400$")
+check("myopic/Thompson at most 0.07 above, a tenth, below for n>=200", f(d.max()) == "0.07" and (d / mem).max() < 0.1 and d["XN200"] < 0 and d["X400"] < 0, "Bayes-myopic is at most $0.07$ points above it, and below it for $n\\ge200$; Thompson is below it in every cell", detail=str(d.round(3).tolist()))
 gen = np.maximum(T.ctx_ts, T.ctx_eb)[E.index]
 check("generic learners below the schedule", (gen < E.Vt).all(), "The generic learners stay below the schedule in all cells")
 K = csv("entrada321_kg_precise.csv").set_index("cell")
@@ -108,7 +110,7 @@ check("METHOD: drift value against simulation; growth holds with the simulated l
 check("METHOD: drift B* below the linear-grid upper bound", bool((D.B <= D.B_old).all()))
 W = csv("entrada310_table.csv")
 w = W[(W.truth == "both") & np.isclose(W.c, 0.25)].set_index("n").gap
-check("E310: bound fails when q acts on both operators in opposite directions", w[1600] > w[100] and held(310) == (3, 5), "the bound of Proposition~2 fails")
+check("E310: bound fails when q acts on both operators in opposite directions", w[1600] > w[100] and held(310) == (3, 5), "the proof of Proposition~2 fails; whether its bound does is open")
 S = csv("entrada323b_diagnostic.csv").query("N == 500").set_index("cell").H_new
 s1, s30 = S[S.index.str.endswith("s1.5")], S[S.index.str.endswith("s30")]
 check("spread, corrected", f(s1.max(), 1) == "0.3" and (f(s30.min()), f(s30.max())) == ("1.05", "1.61"), "from at most $0.3$ points at $s=1.5$ to $1.05$--$1.61$ at $s=30$", detail=str((s1.max(), s30.min(), s30.max())))

@@ -24,7 +24,7 @@ BLUE, ORANGE, AQUA, PINK, INK, GRID = "#257de0", "#f47230", "#00a383", "#c2185b"
 fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.16, 2.05), gridspec_kw=dict(width_ratios=[1.25, 1.0, 1.0]))
 
 E = ladder()
-T = pd.read_csv(R / "entrada300_table.csv").set_index("cell")
+TH = pd.read_csv(R / "entrada329_threshold.csv").set_index(["arm", "cell"])["mean"]["thompson"]
 K = pd.read_csv(R / "entrada324_table.csv").set_index(["arm", "cell"])
 cells = list(E.index)
 x = np.arange(len(cells))
@@ -33,7 +33,7 @@ a.text(4.42, 0.1, "$V(t)$", fontsize=5.4, ha="right", va="bottom")
 for col, name, ls, mk in (("O", "oracle $O$", ":", "D"), ("B", "whole history $B^*$", "--", "s"), ("Vti", "time and level $V(t,i)$", "-", "o"), ("Vi", "level only $V(i)$", "-.", "^")):
     a.plot(x, E[col] - E.Vt, ls=ls, color=INK, lw=0.8, marker=mk, ms=3, mfc=INK if mk == "o" else "white", label=name, zorder=3)
 for col, name, colr, mk, dx in (("thompson_ideal", "Thompson", BLUE, "v", -0.16), ("myopic_ideal", "Bayes-myopic", ORANGE, "P", 0.16)):
-    y = K["mean"]["myopic"][cells] if col == "myopic_ideal" else T.loc[cells, col]
+    y = K["mean"]["myopic"][cells] if col == "myopic_ideal" else TH[cells]
     a.scatter(x + dx, y - E.Vt, color=colr, marker=mk, s=15, edgecolor="white", linewidth=0.4, label=name, zorder=4)
 a.scatter(x, K["mean"]["kg"][cells] - E.Vt, color=PINK, marker="*", s=34, edgecolor="white", linewidth=0.4, label="KG", zorder=5)
 a.scatter(x, K["mean"]["bkg"][cells] - E.Vt, color=AQUA, marker="x", s=14, linewidth=1.0, label="block KG", zorder=6)

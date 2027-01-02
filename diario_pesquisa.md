@@ -7300,3 +7300,15 @@ Releitura completa do texto e das provas das Proposições 5 a 7; nenhum erro ac
 - **Guia do leitor:** o que conferir primeiro, pontos delicados marcados e uma seção com o que não está provado.
 - **Testes:** `tests/test_proofs_note_v17.py`, 6 de 6 (monotonia do núcleo, custo dos erros com e sem deriva, visita a cada nível com probabilidade 1/2, Bhattacharyya, separação, varredura das duas histórias). Testes checam casos, não provam.
 - **Situação:** ainda sem leitura externa.
+
+## 2027-01-01 — Revisão interna do v17 e correções (grupos A e B)
+
+Quatro agentes abertos neste projeto (teoria, experimentos, clareza, novidade; não cegos, sem nota) leram o PDF anônimo. Nenhuma proposição falsa. Lista em `revisao_interna_v17_2027-01-01.md`; A e B corrigidos, C (apresentação) e D (trabalho novo) esperam a revisão externa.
+
+- **Afirmações reduzidas:** a comparação "tabelas de tamanho fixo perdem, comprovadamente, sob deriva" saiu do resumo e da discussão, porque uma tabela com poucas células também pode perder Ω(n) com q fixo (argumento lido, não escrito); com q em sentidos opostos é a prova que falha, não necessariamente o limite; KG em bloco "a menos de 0.06 ponto do ótimo", no lugar de "não se distingue do ótimo"; o crescimento com C = 4 ilustra o logaritmo, não o demonstra.
+- **DE:** dito no texto e no resumo que nenhuma política que desconhece a função é detectavelmente melhor que a aleatória; só a programação por função é (+0.95 ± 0.56). Mediana negativa nas 27 configurações, Wilcoxon p < 0.1 em 26; p exato da correlação 0.14 (era 0.12, aproximado); custo de explorar sem a f7: -0.07.
+- **Erro de descrição:** a política do limite calculado lê a qualidade mais provável dado o nível, não a trajetória mais próxima. Os valores não mudam.
+- **Thompson:** Tabela I e Fig. 1a passam a usar a Entrada 329 (60 a 200 mil execuções), como a Fig. 1b. Fica abaixo de V(t,i) nas cinco células.
+- **Simulação nova, post hoc** (`analysis/rev11_giveup.py`, q = 1, c = 0.4): probabilidade total de abandonar o RLS_2 ainda melhor: KG 0.153, 0.132, 0.126, 0.122, 0.123 (n = 100 a 1600); Bayes-míope 0.398 a 0.358. O 0.05 do texto era só a sequência inicial de falhas.
+- **Referências:** entraram Oliveto et al. 2026 (lido o texto), Alanazi e Lehre 2016, Doerr, Oliveto e Warwicker 2026, Fialho, Gong e Cai 2010, Sharma et al. 2020, Panaganti e Kalathil 2020, Kaufmann et al. 2012, Garivier e Moulines 2011, Doerr 2019; saíram 10 para caber. **Fialho, Gong e Cai não foi lido:** o PDF público não abriu; o artigo só diz que a comparação existe. Yuan et al. 2014: só o resumo foi visto, e a citação foi ajustada a ele.
+- 8 páginas, auditoria 81/81; nota de provas com uma ressalva a mais, testes 6/6.
